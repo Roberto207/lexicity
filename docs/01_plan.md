@@ -14,7 +14,7 @@ Since 2026-12-13 the vision, hypotheses and data sources live in `specs/BRAINSTO
 Each phase must stand alone as a portfolio piece, so stopping at any point leaves something usable. Phase 1 (lexical graph) is in `specs/`.
 
 ### Phase 2: LLM-generated content, validated (about 2 weeks)
-- Pre-generate scenes, example sentences and grammar notes with Claude or a local model, cached in the database.
+- Pre-generate scenes, example sentences and grammar notes with an open model (free GPU or local), cached in the database. No paid LLM API (decided 2026-12-14).
 - Validate every generated translation, synonym and antonym against the graph. This reuses the anti-hallucination validation layer from the Block 2 project.
 - Publish the measured hallucination rate in `eval/`. This partly closes Block 4.
 - Add a grammar-question feature and compare vector RAG against graph RAG on it (a small `graphrag_vs_vector_bench`).

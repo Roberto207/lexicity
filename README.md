@@ -2,7 +2,7 @@
 
 A language-learning platform built on a **lexical knowledge graph**. The user picks a target language and explores a city (2D first, 3D maybe later). Clicking a place shows the words for that context with translation, meaning, synonyms, antonyms, CEFR level and grammar notes. A tutor agent decides what to teach next, and the user can ask the LLM questions inside the app.
 
-> Status: **Phase 1 (lexical graph) implemented** (2026-12-13): Neo4j graph with WordNet 3.0, per-sense CEFR levels and Portuguese translations, a CLI and a Streamlit page. Spec in `specs/`, measured coverage in [eval/fase1_cobertura.md](eval/fase1_cobertura.md). The name "Lexicity" is a placeholder and can be renamed.
+> Status: **Phase 1 (lexical graph) implemented** (2026-12-13): Neo4j graph with WordNet 3.0, per-sense CEFR levels and Portuguese translations, a CLI and a Streamlit page. Spec in `specs/`, measured coverage in [eval/fase1_cobertura.md](eval/fase1_cobertura.md). Phase 2 in progress: steps 1 and 2 done (graph vs vector benchmark, validator for generated content); generation is paused until an open model is chosen, see `specs/DESIGN.md` "Onde paramos". The name "Lexicity" is a placeholder and can be renamed.
 
 ## How to run (Phase 1)
 
@@ -59,6 +59,7 @@ Full context in [docs/00_context.md](docs/00_context.md).
 
 - **Target language for v1: English** (decided 2026-10-02). More languages can come later.
 - **Compute: external GPUs, free first** (Kaggle, Colab, Lightning AI), with paid options as fallback. The local machine has no NVIDIA GPU. See [docs/04_compute.md](docs/04_compute.md).
+- **No paid LLM API** (decided 2026-12-14). Generated content comes from an open model on a free GPU or locally.
 - Generic Docker and CI/CD courses are skipped in favor of learning them inside this project (see the next-steps file for the one optional course).
 
 ## Status of `jurisprudente` (undecided)

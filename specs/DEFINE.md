@@ -1,6 +1,6 @@
 # DEFINE: Lexicity, Fase 2 (conteúdo gerado por LLM, validado pelo grafo)
 
-**Status:** em execução (fluxo contínuo autorizado por Roberto em 2026-12-14; sem portão por fase)
+**Status:** R1 a R8 entregues; R9 a R12 parados até a escolha do modelo aberto (ver `DESIGN.md`, "Onde paramos")
 **Data:** 2026-12-14
 **Base:** `BRAINSTORM.md` e `SHIPPED.md` (Fase 1). Números medidos em 2026-12-14 no grafo da Fase 1.
 
@@ -47,5 +47,5 @@ DEVE:
 
 NÃO DEVE:
 - chamar o LLM ao vivo nas consultas (todo conteúdo é pré-gerado e guardado);
-- gastar com API sem a escolha de modelo e orçamento feita por Roberto;
+- usar API paga de LLM (decisão de Roberto em 2026-12-14): a geração roda em modelo aberto, em GPU gratuita ou localmente;
 - incluir notas de gramática nem palavras funcionais (ficam para a Fase 2b, depois que R9 a R12 estiverem medidos).
