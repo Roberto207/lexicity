@@ -1,0 +1,64 @@
+"""Comando `lexicity`: as etapas de terminal separadas da Fase 1 (baixar, ingerir, consultar, medir).
+Existe porque a convenção dos projetos de estudo exige cada etapa acionável sozinha, sobre a mesma lógica do Streamlit."""
+import argparse
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from neo4j import GraphDatabase
+
+from lexicity import ingest, queries
+
+REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
+
+
+def driver():
+    """Conexão com o Neo4j do docker-compose, com URI e senha lidas do .env."""
+    load_dotenv()
+    uri = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+    return GraphDatabase.driver(uri, auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="lexicity")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("download", help="baixa omw-en, omw-pt e o CEFR do Zenodo; confere o MD5")
+    sub.add_parser("ingest", help="carrega tudo no Neo4j (idempotente)")
+    p_word = sub.add_parser("word", help="sentidos, nível, sinônimos, antônimos, hiperônimos e PT de um lema")
+    p_word.add_argument("lemma")
+    p_hypo = sub.add_parser("hyponyms", help="palavras abaixo de um synset, filtradas por nível CEFR")
+    p_hypo.add_argument("synset_id", help="ex.: omw-en-04105893-n (o comando `word` mostra os ids)")
+    p_hypo.add_argument("--depth", type=int, default=2)
+    p_hypo.add_argument("--max-level", default="B1", choices=queries.LEVELS)
+    sub.add_parser("stats", help=f"grava a cobertura em {REPORT.relative_to(REPORT.parents[1])}")
+    args = parser.parse_args()
+
+    if args.cmd == "download":
+        ingest.download()
+        return
+    with driver() as d:
+        if args.cmd == "ingest":
+            ingest.ingest(d)
+        elif args.cmd == "word":
+            senses = queries.word_info(d, args.lemma)
+            if not senses:
+                print(f"'{args.lemma}' não está no grafo.")
+            for s in senses:
+                print(f"\n{s['lemma']} [{s['pos']}] {s['synset_id']}  {queries.fmt_levels(s['cefr'])}")
+                print(f"  {s['definition']}")
+                for label, key in (("sinônimos", "synonyms"), ("antônimos", "antonyms"),
+                                   ("hiperônimos", "hypernyms"), ("PT", "pt")):
+                    print(f"  {label}: {', '.join(s[key]) or '-'}")
+        elif args.cmd == "hyponyms":
+            rows = queries.hyponyms(d, args.synset_id, args.depth, args.max_level)
+            for r in rows:
+                print(f"{r['depth']}  {r['lemma']:<20} {queries.fmt_levels(r['cefr']):<8} {', '.join(r['pt']) or '-'}")
+            print(f"\n{len(rows)} sentidos")
+        elif args.cmd == "stats":
+            s = queries.stats(d)
+            queries.write_report(s, REPORT)
+            print(s, f"\ngravado em {REPORT}", sep="")
+
+
+if __name__ == "__main__":
+    main()

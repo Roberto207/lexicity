@@ -1,0 +1,17 @@
+services:
+  neo4j:
+    image: neo4j:2026.11.0-community
+    ports:
+      - "7474:7474"   # Neo4j Browser
+      - "7687:7687"   # Bolt (driver Python)
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?defina NEO4J_PASSWORD no .env}
+      # A máquina tem 7,4 GB de RAM: limites explícitos evitam que o Neo4j reserve metade dela.
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  neo4j_data:

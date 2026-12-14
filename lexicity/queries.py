@@ -1,0 +1,103 @@
+"""Consultas da Fase 1 sobre o grafo léxico (specs/DEFINE.md, R7 a R9 e R11).
+Existe para que o CLI e o Streamlit chamem exatamente a mesma lógica, sem Cypher espalhado nas interfaces."""
+from pathlib import Path
+
+LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+MAX_DEPTH = 5
+
+# COLLECT { } (subconsulta) evita o produto cartesiano de vários OPTIONAL MATCH.
+Q_WORD = """
+MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
+WHERE w.id STARTS WITH 'en|' + $lemma + '|'
+RETURN w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS synset_id,
+       y.pos AS pos, y.definition AS definition, s.cefr AS cefr,
+       COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(o:Word {lang: 'en'})
+                 WHERE toLower(o.lemma) <> toLower(w.lemma) RETURN DISTINCT o.lemma } AS synonyms,
+       COLLECT { MATCH (s)-[:ANTONYM]-(:Sense)<-[:HAS_SENSE]-(a:Word) RETURN DISTINCT a.lemma } AS antonyms,
+       COLLECT { MATCH (y)-[:HYPERNYM]->(:Synset)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(h:Word {lang: 'en'})
+                 RETURN DISTINCT h.lemma } AS hypernyms,
+       COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'})
+                 RETURN DISTINCT p.lemma } AS pt
+ORDER BY s.id
+"""
+# A profundidade entra no texto (validada): Cypher não aceita parâmetro no limite de caminho variável.
+Q_HYPONYMS = """
+MATCH p = (:Synset {{id: $root}})<-[:HYPERNYM*1..{depth}]-(y:Synset)
+WITH y, min(length(p)) AS depth
+MATCH (y)<-[:IN_SYNSET]-(s:Sense {{lang: 'en'}})<-[:HAS_SENSE]-(w:Word)
+WHERE any(l IN s.cefr WHERE l <= $max_level)
+RETURN w.lemma AS lemma, s.id AS sense_id, s.cefr AS cefr, depth,
+       COLLECT {{ MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {{lang: 'pt'}})
+                 RETURN DISTINCT p.lemma }} AS pt
+ORDER BY depth, lemma, sense_id
+"""
+Q_COVERAGE = """
+MATCH (s:Sense {lang: 'en'})-[:IN_SYNSET]->(y) WHERE s.cefr IS NOT NULL
+RETURN count(s) AS com_cefr,
+       count(CASE WHEN EXISTS { (y)<-[:IN_SYNSET]-(:Sense {lang: 'pt'}) } THEN 1 END) AS com_traducao_pt,
+       count(CASE WHEN EXISTS { (s)-[:ANTONYM]-() } THEN 1 END) AS com_antonimo,
+       count(CASE WHEN EXISTS { (y)-[:HYPERNYM]->() } THEN 1 END) AS com_hiperonimo
+"""
+Q_BY_LEVEL = """
+MATCH (s:Sense {lang: 'en'}) WHERE s.cefr IS NOT NULL
+UNWIND s.cefr AS nivel
+RETURN nivel, count(*) AS sentidos ORDER BY nivel
+"""
+
+
+def fmt_levels(cefr: list[str] | None) -> str:
+    """Texto do nível para exibição; sentido sem rótulo no TSV aparece como 'sem nível' (R8), nunca inferido."""
+    return ", ".join(cefr) if cefr else "sem nível"
+
+
+def word_info(driver, lemma: str) -> list[dict]:
+    """Tudo o que o grafo sabe de um lema inglês, um dicionário por sentido (R7)."""
+    records, _, _ = driver.execute_query(Q_WORD, lemma=lemma, routing_="r")
+    return [r.data() for r in records]
+
+
+def hyponyms(driver, synset_id: str, depth: int, max_level: str) -> list[dict]:
+    """Sentidos abaixo de um synset até `depth` níveis, com algum nível CEFR <= max_level (R9)."""
+    if not 1 <= depth <= MAX_DEPTH:
+        raise ValueError(f"depth deve estar entre 1 e {MAX_DEPTH}")
+    if max_level not in LEVELS:
+        raise ValueError(f"max_level deve ser um de {LEVELS}")
+    # Os rótulos A1 < A2 < B1 < ... < C2 já ficam em ordem na comparação de strings.
+    records, _, _ = driver.execute_query(
+        Q_HYPONYMS.format(depth=depth), root=synset_id, max_level=max_level, routing_="r"
+    )
+    return [r.data() for r in records]
+
+
+def stats(driver) -> dict:
+    """Cobertura dos sentidos com CEFR: tradução PT, antônimo, hiperônimo e contagem por nível (R11)."""
+    coverage = driver.execute_query(Q_COVERAGE, routing_="r").records[0].data()
+    by_level = {r["nivel"]: r["sentidos"] for r in driver.execute_query(Q_BY_LEVEL, routing_="r").records}
+    return {**coverage, "por_nivel": by_level}
+
+
+def write_report(s: dict, path: Path) -> None:
+    """Grava eval/fase1_cobertura.md: o resultado medido que a Fase 1 publica."""
+    total = s["com_cefr"]
+    pct = lambda n: f"{n} ({100 * n / total:.1f}%)"
+    lines = [
+        "# Fase 1: cobertura do grafo léxico",
+        "",
+        "Gerado por `lexicity stats`. Base: sentidos ingleses com nível CEFR (Zenodo 17395388).",
+        "",
+        "| Medida | Sentidos |",
+        "|---|---|",
+        f"| Com nível CEFR | {total} |",
+        f"| Com tradução PT (omw-pt:1.4) | {pct(s['com_traducao_pt'])} |",
+        f"| Com antônimo | {pct(s['com_antonimo'])} |",
+        f"| Com hiperônimo | {pct(s['com_hiperonimo'])} |",
+        "",
+        "Por nível (um sentido com dois rótulos conta nos dois):",
+        "",
+        "| Nível | Sentidos |",
+        "|---|---|",
+        *[f"| {lvl} | {n} |" for lvl, n in s["por_nivel"].items()],
+        "",
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines), encoding="utf-8")

@@ -1,0 +1,17 @@
+Lexicity baixa e carrega dados de terceiros. Nenhum desses dados é versionado neste repositório;
+quem redistribuir o grafo gerado (por exemplo, um dump do Neo4j) precisa respeitar as licenças abaixo.
+
+1. WordNet 3.0, via OMW English Wordnet (omw-en:1.4)
+   WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+   Licença: https://wordnet.princeton.edu/license-and-commercial-use
+   "WordNet" é marca registrada da Princeton University; nenhum endosso é implícito.
+
+2. CEFR-Annotated WordNet (Zenodo, doi:10.5281/zenodo.17395388)
+   Kikuchi, Ono, Soga, Tanabe e Ozono (2025). CEFR-Annotated WordNet: LLM-Based Proficiency-Guided
+   Semantic Database for Language Learning. LREC 2026.
+   Licença dos rótulos CEFR: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+   As sense keys seguem a licença do WordNet 3.0 acima.
+
+3. OpenWN-PT, via omw-pt:1.4
+   Licença: CC BY-SA (https://creativecommons.org/licenses/by-sa/). Dados derivados que incluam
+   lemas em português devem ser distribuídos sob a mesma licença.
