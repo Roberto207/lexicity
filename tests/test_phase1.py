@@ -1,4 +1,4 @@
-"""Testes de aceite da Fase 1 contra um Neo4j já ingerido (specs/DEFINE.md, R1 a R9 e R11).
+"""Testes de aceite da Fase 1 contra um Neo4j já ingerido (specs/SHIPPED.md, R1 a R9 e R11).
 Travam as contagens das fontes de versão fixa: se uma fonte ou a ingestão mudar, o CI quebra."""
 import pytest
 

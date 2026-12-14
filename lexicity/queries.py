@@ -1,4 +1,4 @@
-"""Consultas da Fase 1 sobre o grafo léxico (specs/DEFINE.md, R7 a R9 e R11).
+"""Consultas da Fase 1 sobre o grafo léxico (specs/SHIPPED.md, R7 a R9 e R11).
 Existe para que o CLI e o Streamlit chamem exatamente a mesma lógica, sem Cypher espalhado nas interfaces."""
 from pathlib import Path
 

@@ -2,7 +2,7 @@
 
 Recommendation from the 2026-10-02 session: build a language-learning platform whose core is a **lexical knowledge graph**.
 
-Since 2026-12-13 the vision, hypotheses and data sources live in `specs/BRAINSTORM.md`, and Phase 1 is specified in `specs/DEFINE.md` and `specs/DESIGN.md`. This file keeps only the details of Phases 2 to 5 until each one gets its own spec.
+Since 2026-12-13 the vision, hypotheses and data sources live in `specs/BRAINSTORM.md`, and Phase 1 shipped as described in `specs/SHIPPED.md` (full spec in the `fase-1` git tag). This file keeps only the details of Phases 2 to 5 until each one gets its own spec.
 
 ## Fixed choices
 

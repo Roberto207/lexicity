@@ -2,7 +2,7 @@
 
 Nothing here has been run yet. These were saved on 2026-10-02 so they can be picked up later.
 
-**2026-12-13:** Roberto decided not to study graphs now. Phase 1 starts without the study folder or the courses, learning Neo4j while building it (see `specs/DESIGN.md`). Items 1 and 2 stay here as optional.
+**2026-12-13:** Roberto decided not to study graphs now. Phase 1 starts without the study folder or the courses, learning Neo4j while building it (shipped 2026-12-13, see `specs/SHIPPED.md`). Items 1 and 2 stay here as optional.
 
 ## 1. Run `criar-estudo` for Neo4j and graphs
 

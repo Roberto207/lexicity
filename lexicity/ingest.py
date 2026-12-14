@@ -1,4 +1,4 @@
-"""Baixa as fontes da Fase 1 e carrega o grafo léxico no Neo4j (specs/DEFINE.md, R1 a R6).
+"""Baixa as fontes da Fase 1 e carrega o grafo léxico no Neo4j (specs/SHIPPED.md, R1 a R6).
 Existe para que o grafo seja reconstruível do zero com dois comandos, a partir de fontes de versão fixa."""
 import hashlib
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import wn
 
-# Versões fixas: trocar qualquer uma muda as contagens esperadas em specs/DEFINE.md.
+# Versões fixas: trocar qualquer uma muda as contagens esperadas em specs/SHIPPED.md e nos testes.
 EN, PT = "omw-en:1.4", "omw-pt:1.4"
 ZENODO_URL = "https://zenodo.org/api/records/17395388/files/CEFR-Annotated%20WordNet.zip/content"
 ZENODO_MD5 = "e92707225747f54dc15f943e2d9a9685"
@@ -143,7 +143,7 @@ def ingest(driver) -> dict[str, int]:
     missing = sorted(set(cefr) - found)
     _log(f"CEFR: {len(found)} chaves gravadas, {len(missing)} sem sentido no {EN}: {missing}")
 
-    # PT entra no synset inglês de mesmo ILI; o synset PT não vira nó (specs/DESIGN.md).
+    # PT entra no synset inglês de mesmo ILI; o synset PT não vira nó (specs/SHIPPED.md).
     en_by_ili = {y.ili: y.id for y in synsets if y.ili}
     pt_rows = [
         _sense_row(s, "pt", en_by_ili[y.ili])

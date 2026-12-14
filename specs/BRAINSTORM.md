@@ -2,7 +2,7 @@
 
 **Status:** aprovado em 2026-12-13
 **Data:** 2026-12-13
-**Escopo deste documento:** o projeto inteiro (visão). `DEFINE.md` e `DESIGN.md` detalham só a Fase 1.
+**Escopo deste documento:** o projeto inteiro (visão). A Fase 1 foi entregue: ver `SHIPPED.md` (spec completa na tag `fase-1`).
 
 Substitui a visão e a Fase 1 de `docs/01_plan.md`, que agora guarda só os detalhes das Fases 2 a 5. A seção de caveats continua em `docs/03_caveats.md`.
 

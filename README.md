@@ -39,8 +39,7 @@ Full context in [docs/00_context.md](docs/00_context.md).
 | File | What it holds |
 |---|---|
 | [specs/BRAINSTORM.md](specs/BRAINSTORM.md) | Vision of the whole project, hypotheses, risks, data measured on 2026-12-13 |
-| [specs/DEFINE.md](specs/DEFINE.md) | Phase 1 requirements (EARS) and the DEVE / NÃO DEVE list |
-| [specs/DESIGN.md](specs/DESIGN.md) | Phase 1 graph model, files, line budget, implementation steps |
+| [specs/SHIPPED.md](specs/SHIPPED.md) | Phase 1 as delivered: requirements R1-R12 and how each is tested, deviations, what moves to Phase 2. Full spec (DEFINE/DESIGN) in the `fase-1` tag |
 | [eval/fase1_cobertura.md](eval/fase1_cobertura.md) | Phase 1 measured result: CEFR, translation, antonym and hypernym coverage |
 | [docs/00_context.md](docs/00_context.md) | What Roberto wanted, where his NLP studies stopped, what already exists on this machine |
 | [docs/01_plan.md](docs/01_plan.md) | Details of Phases 2 to 5 (until each gets a spec), alternatives considered |
