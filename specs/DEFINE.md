@@ -29,7 +29,7 @@ Evidência que define o desenho:
 - **R5.** QUANDO um item de cena proposto for validado ENTÃO o sistema DEVE classificá-lo como `aprovado`, `fora_do_lexico` (lema inexistente mesmo após lematização), `sentido_invalido` (sentido escolhido não pertence ao lema) ou `sem_nivel` (sentido sem CEFR).
 - **R6.** QUANDO uma frase de exemplo for validada ENTÃO o sistema DEVE reprová-la SE ela não contiver o lema do sentido nem uma forma flexionada dele, ou SE tiver mais de 20 palavras.
 - **R7.** QUANDO uma frase de exemplo for validada ENTÃO o sistema DEVE registrar a fração das palavras de conteúdo da frase com nível CEFR acima do nível do sentido, sem reprovar por isso.
-- **R8.** SE a tradução PT proposta para um sentido não estiver entre os lemas PT normalizados do synset ENTÃO o sistema DEVE marcá-la `pt_divergente`, e NÃO DEVE contá-la como alucinação sem auditoria manual.
+- **R8.** SE a tradução PT proposta para um sentido não estiver entre os lemas PT normalizados do synset ENTÃO o sistema DEVE marcá-la `pt_divergente`, e NÃO DEVE contá-la como alucinação sem auditoria manual. SE o synset não tiver nenhum lema PT ENTÃO o sistema DEVE marcá-la `pt_ausente_no_grafo` (22% dos sentidos com CEFR), separada da divergência.
 
 ### Geração (depende do LLM)
 

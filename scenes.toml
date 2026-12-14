@@ -1,0 +1,42 @@
+# Cenas da Fase 2 (specs/DEFINE.md, R9). Cada cena ancora num synset do WordNet 3.0;
+# o vocabulário é proposto pelo LLM e validado contra o grafo (relações do WordNet não montam cenas).
+
+[kitchen]
+name = "Kitchen"
+anchor = "omw-en-03619890-n"
+
+[bathroom]
+name = "Bathroom"
+anchor = "omw-en-02807731-n"
+
+[bedroom]
+name = "Bedroom"
+anchor = "omw-en-02821627-n"
+
+[living_room]
+name = "Living room"
+anchor = "omw-en-03679712-n"
+
+[classroom]
+name = "Classroom"
+anchor = "omw-en-03038685-n"
+
+[restaurant]
+name = "Restaurant"
+anchor = "omw-en-04081281-n"
+
+[supermarket]
+name = "Supermarket"
+anchor = "omw-en-04358707-n"
+
+[park]
+name = "Park"
+anchor = "omw-en-08615149-n"
+
+[hospital]
+name = "Hospital"
+anchor = "omw-en-03540595-n"
+
+[airport]
+name = "Airport"
+anchor = "omw-en-02692232-n"
