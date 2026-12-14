@@ -53,5 +53,5 @@ Rodado localmente com o pacote `wn` 1.1.1 e o arquivo do Zenodo (MD5 conferido):
 ## Perguntas em aberto
 
 1. Frequência de palavras (EFLLex ou `wordfreq`) entra em que fase? EFLLex só declara "livre para pesquisa e ensino", sem licença explícita.
-2. A cena "cozinha" é definida por relações do WordNet (hipônimos e merônimos de *kitchen*) ou escrita à mão e depois ligada ao grafo?
-3. Grafias ruidosas do PT são limpas na ingestão (Fase 1) ou na validação (Fase 2)?
+2. A cena "cozinha" é definida por relações do WordNet (hipônimos e merônimos de *kitchen*) ou escrita à mão e depois ligada ao grafo? **Respondida em 2026-12-14:** relações não servem (0 palavras com CEFR na vizinhança de *kitchen* e de *park*); o LLM propõe e o grafo valida (`DEFINE.md`, R5).
+3. Grafias ruidosas do PT são limpas na ingestão (Fase 1) ou na validação (Fase 2)? **Respondida em 2026-12-14:** na exibição, sem alterar o grafo (`DEFINE.md`, R1 e R2).

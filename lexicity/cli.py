@@ -31,6 +31,7 @@ def main() -> None:
     p_hypo.add_argument("--depth", type=int, default=2)
     p_hypo.add_argument("--max-level", default="B1", choices=queries.LEVELS)
     sub.add_parser("stats", help=f"grava a cobertura em {REPORT.relative_to(REPORT.parents[1])}")
+    sub.add_parser("bench", help="grafo vs busca vetorial; grava eval/fase2_grafo_vs_vetor.md (requer [bench])")
     args = parser.parse_args()
 
     if args.cmd == "download":
@@ -57,6 +58,10 @@ def main() -> None:
             for r in rows:
                 print(f"{r['depth']}  {r['lemma']:<20} {queries.fmt_levels(r['cefr']):<8} {', '.join(r['pt']) or '-'}")
             print(f"\n{len(rows)} sentidos")
+        elif args.cmd == "bench":
+            from lexicity import bench  # importa torch: só quando pedido
+            for qtype, r in bench.run(d, REPORT.parent / "fase2_grafo_vs_vetor.md").items():
+                print(qtype, r)
         elif args.cmd == "stats":
             s = queries.stats(d)
             queries.write_report(s, REPORT)

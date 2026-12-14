@@ -16,6 +16,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Instale antes o torch de CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+bench = ["sentence-transformers>=3", "numpy>=2"]
 
 [project.scripts]
 lexicity = "lexicity.cli:main"

@@ -30,6 +30,7 @@ RETURN i, w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS 
        COLLECT { MATCH (s)-[:ANTONYM]-(:Sense)<-[:HAS_SENSE]-(a:Word) RETURN DISTINCT a.lemma } AS antonyms,
        COLLECT { MATCH (y)-[:HYPERNYM]->(:Synset)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(h:Word {lang: 'en'})
                  RETURN DISTINCT h.lemma } AS hypernyms,
+       EXISTS { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {lang: 'en'}) WHERE e.lemma =~ '[A-Z].*' } AS proper,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'})
                  RETURN DISTINCT p.lemma } AS pt
 ORDER BY i, s.id
@@ -41,6 +42,7 @@ WITH y, min(length(p)) AS depth
 MATCH (y)<-[:IN_SYNSET]-(s:Sense {{lang: 'en'}})<-[:HAS_SENSE]-(w:Word)
 WHERE any(l IN s.cefr WHERE l <= $max_level)
 RETURN w.lemma AS lemma, s.id AS sense_id, s.cefr AS cefr, depth,
+       EXISTS {{ MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {{lang: 'en'}}) WHERE e.lemma =~ '[A-Z].*' }} AS proper,
        COLLECT {{ MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {{lang: 'pt'}})
                  RETURN DISTINCT p.lemma }} AS pt
 ORDER BY depth, lemma, sense_id
@@ -59,6 +61,27 @@ RETURN nivel, count(*) AS sentidos ORDER BY nivel
 """
 
 
+def clean_pt(lemmas: list[str], proper: bool) -> list[str]:
+    """Lemas PT para exibição: sem duplicata de caixa e sem maiúscula indevida (Fase 2, R1).
+    Existe porque 13% dos lemas do OpenWN-PT vêm capitalizados; o grafo mantém o original (R2)."""
+    out, seen = [], set()
+    for lemma in lemmas:
+        # Só baixa a inicial de palavra capitalizada ("Nutrientes"), nunca de sigla ("DNA").
+        if not proper and len(lemma) > 1 and lemma[0].isupper() and lemma[1].islower():
+            lemma = lemma[0].lower() + lemma[1:]
+        if lemma.lower() not in seen:
+            seen.add(lemma.lower())
+            out.append(lemma)
+    return out
+
+
+def _with_clean_pt(record) -> dict:
+    """Linha de resultado pronta para exibir: sem colunas auxiliares e com o PT normalizado (R1)."""
+    row ={k: v for k, v in record.data().items() if k not in ("i", "proper")}
+    row["pt"] = clean_pt(row["pt"], record["proper"])
+    return row
+
+
 def fmt_levels(cefr: list[str] | None) -> str:
     """Texto do nível para exibição; sentido sem rótulo no TSV aparece como 'sem nível' (R8), nunca inferido."""
     return ", ".join(cefr) if cefr else "sem nível"
@@ -71,7 +94,7 @@ def word_info(driver, word: str) -> list[dict]:
     if not found:
         return []
     records, _, _ = driver.execute_query(Q_WORD, lemmas=found, routing_="r")
-    return [{k: v for k, v in r.data().items() if k != "i"} for r in records]
+    return [_with_clean_pt(r) for r in records]
 
 
 def lemmas(driver, form: str) -> list[str]:
@@ -93,7 +116,7 @@ def hyponyms(driver, synset_id: str, depth: int, max_level: str) -> list[dict]:
     records, _, _ = driver.execute_query(
         Q_HYPONYMS.format(depth=depth), root=synset_id, max_level=max_level, routing_="r"
     )
-    return [r.data() for r in records]
+    return [_with_clean_pt(r) for r in records]
 
 
 def stats(driver) -> dict:

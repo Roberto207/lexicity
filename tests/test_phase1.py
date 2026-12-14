@@ -2,19 +2,13 @@
 Travam as contagens das fontes de versão fixa: se uma fonte ou a ingestão mudar, o CI quebra."""
 import pytest
 
-from lexicity import cli, ingest, queries
+from lexicity import ingest, queries
 
 EXPECTED_COUNTS = {  # R1 (medido no wn) e arestas da primeira ingestão de 2026-12-13
     "Synset": 117659, "Word": 156584 + 54932, "Sense": 206978 + 74012,
     "HAS_SENSE": 280990, "IN_SYNSET": 280990, "HYPERNYM": 89089, "ANTONYM": 7979,
 }
 ROOM = "omw-en-04105893-n"
-
-
-@pytest.fixture(scope="module")
-def driver():
-    with cli.driver() as d:
-        yield d
 
 
 def _one(driver, query):
