@@ -66,6 +66,10 @@ Dos 10.644 sentidos com nível CEFR: 77,8% têm tradução PT, 69,2% têm hiper�
 - **Hiperônimos:** a ingestão usa `get_related("hypernym")` e não `hypernyms()` do `wn`, que também percorre `instance_hypernym`. O exemplo de R9 foi recalculado e continua com 13 sentidos.
 - **`cli.py`:** foi adiantado do passo 2 para o passo 1, para que a ingestão pudesse ser verificada.
 
+## Mudanças após a entrega
+
+- **2026-12-14, formas flexionadas:** `word` aceita formas flexionadas (`went` → `go`, `mice` → `mouse`, `better` → `better`, `good`, `well`). Formas regulares saem das regras do Morphy (`wn.morphy`, sem wordnet, instantâneo), e o grafo descarta candidatos que não existem. As irregulares vêm da nova propriedade `Word.forms`, gravada na ingestão a partir de `word.forms()` do `omw-en:1.4` (3.254 palavras, 4.677 formas). Teste: `test_inflected_forms_find_their_lemmas`.
+
 ## O que NÃO mudou (fora da Fase 1)
 
 Nenhuma chamada a LLM, cena, tutor, interface da cidade, frequência de palavras ou FastAPI. Os lemas PT ruidosos (`quartodebanho`, `Classe escolar`) continuam como vieram da fonte.

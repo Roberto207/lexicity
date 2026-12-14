@@ -43,6 +43,9 @@ def main() -> None:
             senses = queries.word_info(d, args.lemma)
             if not senses:
                 print(f"'{args.lemma}' não está no grafo.")
+            other = sorted({s["lemma"] for s in senses} - {args.lemma})
+            if other:
+                print(f"'{args.lemma}' também é forma de: {', '.join(other)}")
             for s in senses:
                 print(f"\n{s['lemma']} [{s['pos']}] {s['synset_id']}  {queries.fmt_levels(s['cefr'])}")
                 print(f"  {s['definition']}")

@@ -61,6 +61,16 @@ def test_r7_word_info(driver):
     assert "kitchen" not in kitchen["synonyms"]
 
 
+def test_inflected_forms_find_their_lemmas(driver):
+    assert queries.lemmas(driver, "went") == ["go"]        # irregular, via Word.forms
+    assert queries.lemmas(driver, "children") == ["child"]
+    assert queries.lemmas(driver, "kitchens") == ["kitchen"]  # regular, via regra do Morphy
+    assert queries.lemmas(driver, "better")[0] == "better"
+    assert {"good", "well"} <= set(queries.lemmas(driver, "better"))
+    assert queries.lemmas(driver, "the") == []
+    assert {s["lemma"] for s in queries.word_info(driver, "went")} == {"go"}
+
+
 def test_r8_no_level_is_not_inferred(driver):
     unlabeled = [s for s in queries.word_info(driver, "hot") if s["cefr"] is None]
     assert unlabeled

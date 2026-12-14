@@ -23,6 +23,9 @@ with col_word:
     senses = queries.word_info(driver, lemma) if lemma else []
     if lemma and not senses:
         st.info(f"'{lemma}' não está no grafo.")
+    other = sorted({s["lemma"] for s in senses} - {lemma})
+    if other:
+        st.caption(f"'{lemma}' também é forma de: {', '.join(other)}")
     for s in senses:
         st.markdown(f"**{s['lemma']}** · `{s['pos']}` · **{queries.fmt_levels(s['cefr'])}** · `{s['synset_id']}`")
         st.markdown(

@@ -2,14 +2,28 @@
 Existe para que o CLI e o Streamlit chamem exatamente a mesma lógica, sem Cypher espalhado nas interfaces."""
 from pathlib import Path
 
+from wn.morphy import Morphy
+
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 MAX_DEPTH = 5
+# Morphy sem wordnet: só as regras regulares (kitchens → kitchen), instantâneo. Os candidatos
+# inexistentes (running → runn) somem na consulta ao grafo; os irregulares vêm de Word.forms.
+_REGULAR = Morphy()
 
+Q_LEMMAS = """
+UNWIND $candidates AS c
+MATCH (w:Word) WHERE w.id STARTS WITH 'en|' + c + '|'
+RETURN w.lemma AS lemma
+UNION
+MATCH (w:Word {lang: 'en'}) WHERE $form IN w.forms
+RETURN w.lemma AS lemma
+"""
 # COLLECT { } (subconsulta) evita o produto cartesiano de vários OPTIONAL MATCH.
 Q_WORD = """
+UNWIND range(0, size($lemmas) - 1) AS i
 MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
-WHERE w.id STARTS WITH 'en|' + $lemma + '|'
-RETURN w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS synset_id,
+WHERE w.id STARTS WITH 'en|' + $lemmas[i] + '|'
+RETURN i, w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS synset_id,
        y.pos AS pos, y.definition AS definition, s.cefr AS cefr,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(o:Word {lang: 'en'})
                  WHERE toLower(o.lemma) <> toLower(w.lemma) RETURN DISTINCT o.lemma } AS synonyms,
@@ -18,7 +32,7 @@ RETURN w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS syn
                  RETURN DISTINCT h.lemma } AS hypernyms,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'})
                  RETURN DISTINCT p.lemma } AS pt
-ORDER BY s.id
+ORDER BY i, s.id
 """
 # A profundidade entra no texto (validada): Cypher não aceita parâmetro no limite de caminho variável.
 Q_HYPONYMS = """
@@ -50,10 +64,23 @@ def fmt_levels(cefr: list[str] | None) -> str:
     return ", ".join(cefr) if cefr else "sem nível"
 
 
-def word_info(driver, lemma: str) -> list[dict]:
-    """Tudo o que o grafo sabe de um lema inglês, um dicionário por sentido (R7)."""
-    records, _, _ = driver.execute_query(Q_WORD, lemma=lemma, routing_="r")
-    return [r.data() for r in records]
+def word_info(driver, word: str) -> list[dict]:
+    """Tudo o que o grafo sabe de uma palavra inglesa, um dicionário por sentido (R7).
+    Aceita forma flexionada (went): busca todos os lemas que lemmas() encontrar."""
+    found = lemmas(driver, word)
+    if not found:
+        return []
+    records, _, _ = driver.execute_query(Q_WORD, lemmas=found, routing_="r")
+    return [{k: v for k, v in r.data().items() if k != "i"} for r in records]
+
+
+def lemmas(driver, form: str) -> list[str]:
+    """Lemas do grafo para uma palavra possivelmente flexionada (went → go; better → better, good, well).
+    Existe porque o WordNet guarda só a forma de dicionário; a própria forma vem primeiro se for lema."""
+    candidates = sorted({c for group in _REGULAR(form).values() for c in group})
+    records, _, _ = driver.execute_query(Q_LEMMAS, candidates=candidates, form=form, routing_="r")
+    found = {r["lemma"] for r in records}
+    return [form] * (form in found) + sorted(found - {form})
 
 
 def hyponyms(driver, synset_id: str, depth: int, max_level: str) -> list[dict]:

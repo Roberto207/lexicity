@@ -32,7 +32,8 @@ SET y.ili = r.ili, y.pos = r.pos, y.definition = r.definition
 Q_SENSES = """
 UNWIND $rows AS r
 MERGE (w:Word {id: r.word_id})
-SET w.lemma = r.lemma, w.lang = r.lang, w.pos = r.pos
+SET w.lemma = r.lemma, w.lang = r.lang, w.pos = r.pos,
+    w.forms = CASE WHEN size(r.forms) > 0 THEN r.forms END
 MERGE (s:Sense {id: r.id})
 SET s.lang = r.lang, s.sense_key = r.sense_key, s.cefr = r.cefr
 MERGE (w)-[:HAS_SENSE]->(s)
@@ -104,6 +105,8 @@ def _sense_row(sense, lang: str, synset_id: str, sense_key=None, cefr=None) -> d
     return {
         "id": sense.id, "word_id": f"{lang}|{word.lemma()}|{word.pos}", "lemma": word.lemma(),
         "pos": word.pos, "lang": lang, "synset_id": synset_id, "sense_key": sense_key, "cefr": cefr,
+        # Formas irregulares que o WordNet lista para o lema (go → went, gone); só no inglês.
+        "forms": word.forms()[1:] if lang == "en" else [],
     }
 
 
