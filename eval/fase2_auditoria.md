@@ -5,13 +5,13 @@ Anote depois de cada item, após `->`: `ok`, `pt` (tradução da palavra errada)
 ## A. Tradução da palavra marcada como divergente (50 de 687)
 
 1. **unpack**: remove from its packing
-   [desempacotar] Please unpack the boxes in the hallway and put the items away. / Por favor, desempacote as caixas no corredor e guarde os itens. -> 
+   [desempacotar] Please unpack the boxes in the hallway and put the items away. / Por favor, desempacote as caixas no corredor e guarde os itens. -> Nao esta errado e nao diverge.
 
 2. **confused**: mentally confused; unable to think with clarity or act intelligently
-   [confuso] I was so confused by the complicated instructions that I didn't know where to start. / Eu estava tão confuso pelas instruções complicadas que não sabia por onde começar. -> 
+   [confuso] I was so confused by the complicated instructions that I didn't know where to start. / Eu estava tão confuso pelas instruções complicadas que não sabia por onde começar. -> Traducao correta, nao diverge. 
 
 3. **apologize**: acknowledge faults or shortcomings or failing
-   [pedir desculpas] You should apologize to your friend for being late to the meeting. / Você deveria pedir desculpas ao seu amigo por chegar atrasado à reunião. -> 
+   [pedir desculpas] You should apologize to your friend for being late to the meeting. / Você deveria pedir desculpas ao seu amigo por chegar atrasado à reunião. ->  Traducao correta, nao diverge. 
 
 4. **great**: very good
    [ótimo] This is a great book for students. / Este é um ótimo livro para estudantes. -> 

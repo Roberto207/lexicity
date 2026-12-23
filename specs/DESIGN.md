@@ -74,7 +74,7 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 | 2. Validador e cenas | Entregue, CI verde | commit `88588c6`, `lexicity/validate.py`, `scenes.toml` |
 | Piloto de modelo | Gemma 4 12B escolhido | `eval/fase2_piloto.md`, `eval/fase2_leitura_humana.md` |
 | 3a. Frases (R9, R10, R12) | Entregue: 4.032 itens, 99,2% aprovados | `lexicity/generate.py`, `eval/fase2_validacao.md` |
-| 3b. Relatório (R11) | Falta a auditoria manual | `eval/fase2_auditoria.md` |
+| 3b. Relatório (R11) | Entregue, com auditoria parcial por pessoa | `eval/fase2_validacao.md` |
 | 3c. Cenas (R9) | Não começou | prompt novo, testar antes |
 
 **Decisão (Roberto, 2026-12-14): não usaremos API paga de LLM.**

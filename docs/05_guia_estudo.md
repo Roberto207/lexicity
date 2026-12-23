@@ -8,7 +8,7 @@ Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivo
 
 **Leitura às cegas concluída em 23/12. Modelo escolhido: Gemma 4 12B** ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
 
-O lote de 4.032 frases foi gerado, validado e gravado no grafo ([eval/fase2_validacao.md](../eval/fase2_validacao.md)): 99,2% aprovadas. Próximo: **a sua auditoria** em [eval/fase2_auditoria.md](../eval/fase2_auditoria.md) e, depois, as cenas.
+O lote de 4.032 frases foi gerado, validado e gravado no grafo ([eval/fase2_validacao.md](../eval/fase2_validacao.md)): 99,2% aprovadas. A auditoria não achou erro grave. Próximo: as cenas.
 
 **Cuidado:** rodar `pilot/score.py` de novo sobrescreve o `leitura.md` e apaga as anotações; recupere pelo git se acontecer.
 

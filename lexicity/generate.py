@@ -14,6 +14,7 @@ PILOT = Path(__file__).resolve().parent.parent / "pilot"
 BUILD = PILOT.parent / "data" / "kaggle_generate.py"
 REPORT = PILOT.parent / "eval" / "fase2_validacao.md"
 AUDIT = REPORT.with_name("fase2_auditoria.md")
+AUDIT_RESULT = REPORT.with_name("fase2_auditoria_resultado.md")  # escrito à mão, entra no relatório
 CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já validou
 # Nome -> (repositório, arquivo, commit no Hugging Face). O commit fixo mantém os pesos reproduzíveis.
 GEMMA = {"gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf",
@@ -107,6 +108,7 @@ def report(driver) -> None:
     first = rows[0]["x"]
     texts = Counter(r["x"]["text"] for r in rows if "text" in r["x"])
     shared = [n for n in texts.values() if n > 1]
+    result = [AUDIT_RESULT.read_text(encoding="utf-8")] if AUDIT_RESULT.exists() else []
     REPORT.write_text("\n".join([
         "# Fase 2: validação das frases geradas", "",
         f"Gerado por `lexicity generate report`. {total} itens, modelo `{first['model']}`, "
@@ -117,6 +119,7 @@ def report(driver) -> None:
         "palavra é o menor entre os sentidos dela, sem saber qual a frase usou.", "",
         "`pt_divergente` não é erro comprovado (o PT do grafo é incompleto); a taxa corrigida sai da auditoria "
         f"em `{AUDIT.name}`. O validador não confere se a frase usa o sentido certo.", "",
+        *result,
     ]), encoding="utf-8")
     if AUDIT.exists():
         return
