@@ -293,7 +293,7 @@ Todo o Cypher de leitura fica aqui. O CLI (linha de comando) e o Streamlit (a p�
 | Via | Como funciona | Exemplo |
 |---|---|---|
 | Regular | O Morphy (algoritmo do WordNet) aplica regras de sufixo e gera candidatos; o que não existe no grafo some na consulta | `kitchens` → `kitchen`; `running` → `runn`, `runne` (nenhum existe) |
-| Irregular | A propriedade `Word.forms`, gravada na ingestão com as exceções do WordNet | `go` tem `gone`, `went`; `mouse` tem `mice` |
+| Irregular | A propriedade `Word.forms`, gravada na ingestão com as exceções do WordNet, lida uma vez por conexão e guardada em memória | `go` tem `gone`, `went`; `mouse` tem `mice` |
 
 A resposta pode ter mais de um lema: `better` é forma de `good` e de `well`, além de ser palavra própria.
 
@@ -688,7 +688,7 @@ Os subcomandos estão definidos em [lexicity/cli.py](../lexicity/cli.py#L22).
 | `.venv/bin/python pilot/sample.py` | Consulta o grafo, sorteia 100 sentidos, grava `senses.jsonl` e monta `pilot/out/kaggle_pilot.py` |
 | No Kaggle: File > Import Notebook; GPU T4 x2; internet ligada; Save Version > Save & Run All | Baixa o llama.cpp e os modelos, gera os itens, grava um `.jsonl` por modelo |
 | Baixar os `.jsonl` para `pilot/out/` | Traz o resultado de volta |
-| `.venv/bin/python pilot/score.py` | Valida os itens contra o grafo e grava `eval/fase2_piloto.md`, `leitura.md` e `gabarito.txt`. Demora mais de 2 minutos, porque consulta o banco para quase cada palavra de cada frase. **Sobrescreve suas anotações no `leitura.md`** |
+| `.venv/bin/python pilot/score.py` | Valida os itens contra o grafo e grava `eval/fase2_piloto.md`, `leitura.md` e `gabarito.txt`. Consulta o banco para quase cada palavra de cada frase. **Sobrescreve suas anotações no `leitura.md`** |
 
 ### 8.4 Desligar e ver o grafo
 

@@ -1,5 +1,6 @@
 """Consultas da Fase 1 sobre o grafo léxico (specs/SHIPPED.md, R7 a R9 e R11).
 Existe para que o CLI e o Streamlit chamem exatamente a mesma lógica, sem Cypher espalhado nas interfaces."""
+from functools import lru_cache
 from pathlib import Path
 
 from wn.morphy import Morphy
@@ -14,9 +15,11 @@ Q_LEMMAS = """
 UNWIND $candidates AS c
 MATCH (w:Word) WHERE w.id STARTS WITH 'en|' + c + '|'
 RETURN w.lemma AS lemma
-UNION
-MATCH (w:Word {lang: 'en'}) WHERE $form IN w.forms
-RETURN w.lemma AS lemma
+"""
+Q_FORMS = """
+MATCH (w:Word {lang: 'en'}) WHERE w.forms IS NOT NULL
+UNWIND w.forms AS form
+RETURN form, collect(w.lemma) AS lemmas
 """
 # COLLECT { } (subconsulta) evita o produto cartesiano de vários OPTIONAL MATCH.
 Q_WORD = """
@@ -98,12 +101,19 @@ def word_info(driver, word: str) -> list[dict]:
     return [_with_clean_pt(r) for r in records]
 
 
+@lru_cache(maxsize=None)
+def _irregular(driver) -> dict[str, list[str]]:
+    """Forma irregular -> lemas, lida uma vez por conexão: procurar em Word.forms a cada palavra varre
+    o grafo inteiro, o que dominava o tempo da carga das frases."""
+    return {r["form"]: r["lemmas"] for r in driver.execute_query(Q_FORMS, routing_="r").records}
+
+
 def lemmas(driver, form: str) -> list[str]:
     """Lemas do grafo para uma palavra possivelmente flexionada (went → go; better → better, good, well).
     Existe porque o WordNet guarda só a forma de dicionário; a própria forma vem primeiro se for lema."""
     candidates = sorted({c for group in _REGULAR(form).values() for c in group})
-    records, _, _ = driver.execute_query(Q_LEMMAS, candidates=candidates, form=form, routing_="r")
-    found = {r["lemma"] for r in records}
+    records, _, _ = driver.execute_query(Q_LEMMAS, candidates=candidates, routing_="r")
+    found = {r["lemma"] for r in records} | set(_irregular(driver).get(form, ()))
     return [form] * (form in found) + sorted(found - {form})
 
 
