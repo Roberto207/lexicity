@@ -8,7 +8,7 @@ Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivo
 
 **Leitura às cegas concluída em 23/12. Modelo escolhido: Gemma 4 12B** ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
 
-Próximo: escrever a geração das frases (`lexicity generate`), rodar o lote de 4.032 itens no Kaggle, depois as cenas e o relatório.
+A geração das frases está escrita e ensaiada ([lexicity/generate.py](../lexicity/generate.py)): carregar as 100 saídas do Gemma no grafo repetiu os números do piloto. Próximo: rodar o lote de 4.032 itens no Kaggle, depois as cenas e o relatório.
 
 **Cuidado:** rodar `pilot/score.py` de novo sobrescreve o `leitura.md` e apaga as anotações; recupere pelo git se acontecer.
 
@@ -111,7 +111,7 @@ A regra que atravessa tudo: **o LLM nunca é a fonte de verdade**. A referência
 - **Synset** (conjunto de sinônimos) é **um conceito**: uma definição e todas as palavras que o nomeiam.
 - **Sentido** (*sense*) é o par **uma palavra + um synset**: "esta palavra, usada com este significado".
 
-A palavra `car` tem vários sentidos, porque aparece em vários synsets:
+Exemplo: A palavra `car` tem vários sentidos, porque aparece em vários synsets:
 
 | Sentido | Definição do synset | Outras palavras no synset | CEFR deste sentido |
 |---|---|---|---|
@@ -673,6 +673,8 @@ Cria um ambiente virtual (bibliotecas isoladas deste projeto) e instala o pacote
 | `.venv/bin/lexicity word went` | O mesmo, partindo de uma forma flexionada |
 | `.venv/bin/lexicity hyponyms omw-en-04105893-n --depth 2 --max-level B1` | Tipos de `room` até B1 (o id vem do comando `word`) |
 | `.venv/bin/lexicity stats` | Recalcula a cobertura e grava `eval/fase1_cobertura.md` |
+| `.venv/bin/lexicity generate export` | Monta `data/kaggle_generate.py` com os 4.032 sentidos, para rodar no Kaggle |
+| `.venv/bin/lexicity generate load <arquivo.jsonl>` | Valida cada frase gerada e grava no grafo, inclusive as reprovadas |
 | `.venv/bin/lexicity bench` | Benchmark da seção 5 (exige as dependências `[bench]`, ver [README.md](../README.md)) |
 | `.venv/bin/streamlit run app.py` | A página web das mesmas consultas ([app.py](../app.py)) |
 | `.venv/bin/pytest -q -m "not slow"` | Testes, pulando o que reingere o banco |
@@ -720,12 +722,10 @@ Repositório: https://github.com/Roberto207/lexicity
 
 **Para fechar a Fase 2** (R9 a R12 são os requisitos do [DEFINE.md](../specs/DEFINE.md))
 
-1. Escrever `lexicity/generate.py`: frases A1 a B1 e vocabulário das cenas, gravando no grafo cada item com modelo, versão do prompt, `run_id`, data e status (R9 e R10). Assim dá para saber de onde veio cada frase e refazer só um lote.
-2. Fixar a revisão (o commit) dos arquivos dos modelos no Hugging Face, o site de onde são baixados. Hoje o script baixa a versão mais recente, o que atrapalha a reprodução.
-3. Publicar `eval/fase2_validacao.md` com as taxas e a auditoria manual de 50 itens (R11).
-4. Esconder das consultas os itens reprovados (R12).
-5. Testar o prompt de cenas (novo) com `/prompt-engineering`; o de frases fica como está.
-6. Atualizar o README.
+1. Rodar o lote de frases e escrever o vocabulário das cenas, gravando no grafo cada item com modelo, versão do prompt, `run_id`, data e status (R9 e R10). Assim dá para saber de onde veio cada frase e refazer só um lote.
+2. Publicar `eval/fase2_validacao.md` com as taxas e a auditoria manual de 50 itens (R11).
+3. Testar o prompt de cenas (novo) com `/prompt-engineering`; o de frases fica como está.
+4. Atualizar o README ao fim da fase.
 
 **Depois:** notas de gramática (2b), Fase 3 (ML), Fase 4 (tutor), Fase 5 (interface).
 

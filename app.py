@@ -35,6 +35,8 @@ with col_word:
             f"hiperônimos: {', '.join(s['hypernyms']) or '-'}  \n"
             f"PT: {', '.join(s['pt']) or '-'}"
         )
+        for x in s["examples"]:
+            st.caption(f"{x['text']} / {x['pt']}")
 
 with col_hypo:
     st.subheader("Palavras abaixo de um conceito")

@@ -32,7 +32,8 @@ RETURN i, w.lemma AS lemma, s.id AS sense_id, s.sense_key AS sense_key, y.id AS 
                  RETURN DISTINCT h.lemma } AS hypernyms,
        EXISTS { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {lang: 'en'}) WHERE e.lemma =~ '[A-Z].*' } AS proper,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'})
-                 RETURN DISTINCT p.lemma } AS pt
+                 RETURN DISTINCT p.lemma } AS pt,
+       COLLECT { MATCH (s)<-[:ILLUSTRATES]-(x:Example {status: 'aprovado'}) RETURN x {.text, .pt} ORDER BY x.at DESC } AS examples
 ORDER BY i, s.id
 """
 # A profundidade entra no texto (validada): Cypher não aceita parâmetro no limite de caminho variável.

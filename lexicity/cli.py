@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import ingest, queries
+from lexicity import generate, ingest, queries
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -32,6 +32,12 @@ def main() -> None:
     p_hypo.add_argument("--max-level", default="B1", choices=queries.LEVELS)
     sub.add_parser("stats", help=f"grava a cobertura em {REPORT.relative_to(REPORT.parents[1])}")
     sub.add_parser("bench", help="grafo vs busca vetorial; grava eval/fase2_grafo_vs_vetor.md (requer [bench])")
+    p_gen = sub.add_parser("generate", help="frases de exemplo por LLM, em duas etapas (Kaggle)")
+    gen = p_gen.add_subparsers(dest="step", required=True)
+    p_exp = gen.add_parser("export", help="monta o arquivo que roda no Kaggle")
+    p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
+    p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
+    p_load.add_argument("file", type=Path)
     args = parser.parse_args()
 
     if args.cmd == "download":
@@ -40,6 +46,12 @@ def main() -> None:
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
+        elif args.cmd == "generate" and args.step == "export":
+            senses = generate.targets(d)[: args.limit]
+            generate.build_script(senses, generate.GEMMA, generate.BUILD)
+            print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
+        elif args.cmd == "generate":
+            generate.load(d, args.file)
         elif args.cmd == "word":
             senses = queries.word_info(d, args.lemma)
             if not senses:
@@ -53,6 +65,8 @@ def main() -> None:
                 for label, key in (("sinônimos", "synonyms"), ("antônimos", "antonyms"),
                                    ("hiperônimos", "hypernyms"), ("PT", "pt")):
                     print(f"  {label}: {', '.join(s[key]) or '-'}")
+                for x in s["examples"]:
+                    print(f"  exemplo: {x['text']} / {x['pt']}")
         elif args.cmd == "hyponyms":
             rows = queries.hyponyms(d, args.synset_id, args.depth, args.max_level)
             for r in rows:

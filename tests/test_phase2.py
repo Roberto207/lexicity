@@ -1,8 +1,11 @@
 """Testes da Fase 2 (specs/DEFINE.md). Os de banco exigem o grafo da Fase 1 ingerido."""
+import json
 import tomllib
 from pathlib import Path
 
-from lexicity import validate
+import pytest
+
+from lexicity import generate, validate
 from lexicity.queries import clean_pt, word_info
 
 
@@ -55,3 +58,35 @@ def test_scene_anchors_exist(driver):
     ids = [s["anchor"] for s in scenes.values()]
     found = driver.execute_query("MATCH (y:Synset) WHERE y.id IN $ids RETURN count(y) AS n", ids=ids).records[0]["n"]
     assert len(scenes) == 10 and found == 10
+
+
+@pytest.fixture
+def loaded(driver, tmp_path):
+    """Carrega um item bom, um reprovado e um sem JSON sob um modelo de teste, e apaga os três no fim."""
+    items = [
+        {"sense_id": FRIDGE, "text": "The milk is in the fridge.", "pt": "O leite está na geladeira.", "word_pt": "geladeira"},
+        {"sense_id": KITCHEN, "text": "Close the door, please.", "pt": "Feche a porta, por favor.", "word_pt": "cozinha"},
+        {"sense_id": COLANDER, "raw": "{cortado"},
+    ]
+    path = tmp_path / "modelo-de-teste.jsonl"
+    path.write_text("".join(json.dumps(i) + "\n" for i in items), encoding="utf-8")
+    yield path, generate.load(driver, path)
+    driver.execute_query("MATCH (x:Example {model: 'modelo-de-teste'}) DETACH DELETE x")
+
+
+Q_TEST_EXAMPLES = "MATCH (x:Example {model: 'modelo-de-teste'})-[:ILLUSTRATES]->() RETURN x ORDER BY x.id"
+
+
+def test_r10_load_records_provenance_and_is_idempotent(driver, loaded):
+    path, written = loaded
+    assert written == 3 and generate.load(driver, path) == 3
+    nodes = [dict(r["x"]) for r in driver.execute_query(Q_TEST_EXAMPLES).records]
+    assert len(nodes) == 3  # recarregar não duplica
+    assert all(n["prompt_version"] == generate.prompt_version() and n["run_id"] and n["at"] for n in nodes)
+    assert sorted(n.get("motivo") or n["status"] for n in nodes) == ["aprovado", "json_invalido", "sem_o_lema"]
+
+
+def test_r12_only_approved_examples_are_shown(driver, loaded):
+    shown = lambda word: [x["text"] for s in word_info(driver, word) for x in s["examples"]]
+    assert "The milk is in the fridge." in shown("fridge")
+    assert "Close the door, please." not in shown("kitchen")

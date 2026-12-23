@@ -1,16 +1,14 @@
-# Piloto da Fase 2 no Kaggle (T4 x2, internet ligada): baixa o llama.cpp, roda os dois modelos
-# nos mesmos 100 sentidos e grava /kaggle/working/<modelo>.jsonl. PROMPT e SENSES vêm do sample.py.
-import json, os, subprocess, time, urllib.request
+# Geração no Kaggle (T4 x2, internet ligada): baixa o llama.cpp, roda cada modelo de MODELS nos SENSES
+# e grava /kaggle/working/<modelo>.jsonl. PROMPT, PROMPT_VERSION, MODELS e SENSES vêm do cabeçalho
+# montado por lexicity/generate.py (usado pelo piloto e pelo lote).
+import json, os, subprocess, time, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import hf_hub_download
 
-MODELS = {
-    "qwen3.5-9b-q8": ("unsloth/Qwen3.5-9B-GGUF", "Qwen3.5-9B-Q8_0.gguf"),
-    "gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf"),
-}
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["text", "pt", "word_pt"],
           "properties": {k: {"type": "string"} for k in ("text", "pt", "word_pt")}}
 URL = "http://127.0.0.1:8080"
+RUN_ID = str(uuid.uuid4())
 
 def sh(cmd):
     subprocess.run(cmd, shell=True, check=True)
@@ -34,18 +32,19 @@ def generate(sense):
             "temperature": 0.7, "seed": 42, "max_tokens": 300,
             "response_format": {"type": "json_schema", "json_schema": {"name": "example", "strict": True, "schema": SCHEMA}}}
     req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    reply = json.load(urllib.request.urlopen(req, timeout=600))
-    content = reply["choices"][0]["message"]["content"]
-    try:
+    tokens, content = 0, ""
+    try:  # um pedido que falha vira item reprovado na carga, sem derrubar o lote inteiro
+        reply = json.load(urllib.request.urlopen(req, timeout=600))
+        content, tokens = reply["choices"][0]["message"]["content"], reply["usage"]["completion_tokens"]
         item = json.loads(content)
-    except json.JSONDecodeError:
-        item = {"raw": content}
-    return {"sense_id": sense["sense_id"], "tokens": reply["usage"]["completion_tokens"], **item}
+    except (OSError, ValueError) as e:
+        item = {"raw": content or repr(e)}
+    return {"sense_id": sense["sense_id"], "tokens": tokens, **item}
 
-for name, (repo, file) in MODELS.items():
+for name, (repo, file, revision) in MODELS.items():
     try:
         print(name, "baixando", flush=True)
-        path = hf_hub_download(repo, file)
+        path = hf_hub_download(repo, file, revision=revision)
         print(name, "carregando", flush=True)
         log = open(f"/kaggle/working/{name}.server.log", "w")
         server = subprocess.Popen([SERVER, "-m", path, "-ngl", "99", "-c", "8192",
@@ -63,15 +62,18 @@ for name, (repo, file) in MODELS.items():
         if sum(map(int, used)) < 5000:
             raise RuntimeError("o modelo não está na GPU")
         start, items = time.time(), []
-        with ThreadPoolExecutor(4) as pool:
+        provenance = {"model": name, "model_revision": revision, "prompt_version": PROMPT_VERSION, "run_id": RUN_ID}
+        # Cada item é gravado assim que chega: uma sessão interrompida não perde o que já saiu.
+        with ThreadPoolExecutor(4) as pool, open(f"/kaggle/working/{name}.jsonl", "w") as f:
             for item in pool.map(generate, SENSES):
+                item |= provenance | {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
                 items.append(item)
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+                f.flush()
                 if len(items) % 10 == 0:
                     print(name, len(items), f"itens em {time.time() - start:.0f} s", flush=True)
         seconds = time.time() - start
         gpu = subprocess.check_output("nvidia-smi --query-gpu=memory.used --format=csv,noheader", shell=True, text=True).split("\n")
-        with open(f"/kaggle/working/{name}.jsonl", "w") as f:
-            f.writelines(json.dumps(i, ensure_ascii=False) + "\n" for i in items)
         meta = {"model": name, "llama_cpp": BUILD, "seconds": round(seconds, 1),
                 "tokens": sum(i["tokens"] for i in items), "gpu_mem": [g for g in gpu if g]}
         print(json.dumps(meta))

@@ -114,7 +114,9 @@ def counts(driver) -> dict[str, int]:
     """Contagem de nós por rótulo e de arestas por tipo: é o que R1 e R4 comparam."""
     nodes, _, _ = driver.execute_query("MATCH (n) RETURN labels(n)[0] AS k, count(*) AS c")
     rels, _, _ = driver.execute_query("MATCH ()-[r]->() RETURN type(r) AS k, count(*) AS c")
-    return {rec["k"]: rec["c"] for rec in [*nodes, *rels] if rec["k"] != "Ingest"}
+    # Fora da conta: o registro da carga e o conteúdo gerado na Fase 2, que não vem das fontes.
+    skip = {"Ingest", "Example", "ILLUSTRATES"}
+    return {rec["k"]: rec["c"] for rec in [*nodes, *rels] if rec["k"] not in skip}
 
 
 def _git_sha() -> str | None:
