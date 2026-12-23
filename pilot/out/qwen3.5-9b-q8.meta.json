@@ -1,0 +1,1 @@
+{"model": "qwen3.5-9b-q8", "llama_cpp": "b13638", "seconds": 146.1, "tokens": 4952, "gpu_mem": ["4231 MiB", "4803 MiB"]}

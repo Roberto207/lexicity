@@ -1,0 +1,1 @@
+{"model": "gemma-4-12b-q8", "llama_cpp": "b13638", "seconds": 211.6, "tokens": 5824, "gpu_mem": ["7119 MiB", "7573 MiB"]}
