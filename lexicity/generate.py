@@ -2,7 +2,9 @@
 O LLM roda no Kaggle e o Neo4j é local, então há duas etapas: exportar o arquivo de GPU e carregar o resultado."""
 import hashlib
 import json
+import random
 import uuid
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -10,6 +12,8 @@ from lexicity import validate
 
 PILOT = Path(__file__).resolve().parent.parent / "pilot"
 BUILD = PILOT.parent / "data" / "kaggle_generate.py"
+REPORT = PILOT.parent / "eval" / "fase2_validacao.md"
+AUDIT = REPORT.with_name("fase2_auditoria.md")
 CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já validou
 # Nome -> (repositório, arquivo, commit no Hugging Face). O commit fixo mantém os pesos reproduzíveis.
 GEMMA = {"gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf",
@@ -29,6 +33,13 @@ MERGE (x:Example {id: r.id})
 SET x += r.props
 MERGE (x)-[:ILLUSTRATES]->(s)
 RETURN count(x) AS n
+"""
+
+
+Q_ALL = """
+MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)<-[:ILLUSTRATES]-(x:Example {prompt_version: $version})
+MATCH (s)-[:IN_SYNSET]->(y:Synset)
+RETURN x {.*} AS x, w.lemma AS lemma, y.definition AS definition ORDER BY x.id
 """
 
 
@@ -79,3 +90,46 @@ def load(driver, path: Path) -> int:
         written += driver.execute_query(Q_EXAMPLES, rows=rows).records[0]["n"]
         print(f"[{datetime.now():%H:%M:%S}] {written}/{len(items)} itens gravados", flush=True)
     return written
+
+
+def report(driver) -> None:
+    """Grava as taxas de cada status (R11) e sorteia os itens da auditoria manual.
+    A auditoria não é sobrescrita se já existir, porque recebe anotações à mão."""
+    rows = [r.data() for r in driver.execute_query(Q_ALL, version=prompt_version(), routing_="r").records]
+    total = len(rows)
+
+    def table(title, key):
+        counts = Counter(r["x"].get(key) for r in rows if r["x"].get(key))
+        return [f"| {title} | Itens | % |", "|---|---|---|",
+                *[f"| `{k}` | {n} | {100 * n / total:.1f}% |" for k, n in counts.most_common()], ""]
+
+    above = [r["x"]["acima_do_nivel"] for r in rows if "acima_do_nivel" in r["x"]]
+    first = rows[0]["x"]
+    texts = Counter(r["x"]["text"] for r in rows if "text" in r["x"])
+    shared = [n for n in texts.values() if n > 1]
+    REPORT.write_text("\n".join([
+        "# Fase 2: validação das frases geradas", "",
+        f"Gerado por `lexicity generate report`. {total} itens, modelo `{first['model']}`, "
+        f"revisão `{first['model_revision']}`, prompt `{first['prompt_version']}`.", "",
+        *table("Frase", "status"), *table("Motivo da reprovação", "motivo"), *table("Tradução da palavra", "pt_status"),
+        f"Frases repetidas: {len(shared)} textos servem a mais de um sentido ({sum(shared)} itens).", "",
+        f"Fração média de palavras acima do nível: {100 * sum(above) / len(above):.1f}%. Superestima: o nível de cada "
+        "palavra é o menor entre os sentidos dela, sem saber qual a frase usou.", "",
+        "`pt_divergente` não é erro comprovado (o PT do grafo é incompleto); a taxa corrigida sai da auditoria "
+        f"em `{AUDIT.name}`. O validador não confere se a frase usa o sentido certo.", "",
+    ]), encoding="utf-8")
+    if AUDIT.exists():
+        return
+    rng = random.Random(42)
+    groups = [("A. Tradução da palavra marcada como divergente", [r for r in rows if r["x"].get("pt_status") == "pt_divergente"]),
+              ("B. Aprovados em geral", [r for r in rows if r["x"]["status"] == "aprovado" and r["x"].get("pt_status") != "pt_divergente"])]
+    lines = ["# Fase 2: auditoria manual", "",
+             "Anote depois de cada item, após `->`: `ok`, `pt` (tradução da palavra errada), `sentido` "
+             "(a frase usa outro sentido) ou `portugues` (tradução da frase ruim). Pode combinar.", ""]
+    for title, pool in groups:
+        lines += [f"## {title} (50 de {len(pool)})", ""]
+        for n, r in enumerate(rng.sample(pool, min(50, len(pool))), 1):
+            x = r["x"]
+            lines += [f"{n}. **{r['lemma']}**: {r['definition']}",
+                      f"   [{x['word_pt']}] {x['text']} / {x['pt']} -> ", ""]
+    AUDIT.write_text("\n".join(lines), encoding="utf-8")

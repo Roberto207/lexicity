@@ -55,8 +55,11 @@ def pt_status(driver, sense_id: str, pt: str) -> str:
     return "pt_ok" if pt.strip().lower() in graph_pt else "pt_divergente"
 
 
-def _contains(driver, tokens: list[str], lemma: str) -> bool:
+def _contains(driver, text: str, tokens: list[str], lemma: str) -> bool:
     """A frase usa o lema, com a última palavra podendo estar flexionada (opened, fridges, living rooms)?"""
+    # Lema com hífen ou ponto (well-known, A.M.) não sobrevive à separação em tokens: procura no texto.
+    if "-" in lemma or "." in lemma:
+        return bool(re.search(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE))
     parts = lemma.lower().split()
     *head, last = parts
     for i in range(len(tokens) - len(parts) + 1):
@@ -73,7 +76,7 @@ def example(driver, sense_id: str, text: str) -> dict:
     tokens = TOKEN.findall(text)
     if len(tokens) > MAX_WORDS:
         status, reason = "reprovado", "longa"
-    elif not _contains(driver, tokens, sense["lemma"]):
+    elif not _contains(driver, text, tokens, sense["lemma"]):
         status, reason = "reprovado", "sem_o_lema"
     else:
         status, reason = "aprovado", None

@@ -34,6 +34,14 @@ def test_r5_scene_item_statuses(driver):
     assert validate.scene_item(driver, "colander", COLANDER) == "sem_nivel"
 
 
+def test_r6_lemmas_with_hyphen_or_dot_are_found(driver):
+    ids = {w: word_info(driver, w)[0]["sense_id"] for w in ("well-known", "e-mail", "A.M.")}
+    assert validate.example(driver, ids["well-known"], "Paris is a well-known city.")["status"] == "aprovado"
+    assert validate.example(driver, ids["e-mail"], "I sent two e-mails today.")["status"] == "aprovado"
+    assert validate.example(driver, ids["A.M."], "The class starts at 9 A.M.")["status"] == "aprovado"
+    assert validate.example(driver, ids["well-known"], "Paris is well known.")["motivo"] == "sem_o_lema"
+
+
 def test_r6_example_must_use_the_lemma_and_be_short(driver):
     assert validate.example(driver, FRIDGE, "The milk is in the fridges.")["status"] == "aprovado"
     assert validate.example(driver, FRIDGE, "Close the door, please.")["motivo"] == "sem_o_lema"

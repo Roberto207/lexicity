@@ -38,6 +38,7 @@ def main() -> None:
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
+    gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
     args = parser.parse_args()
 
     if args.cmd == "download":
@@ -50,8 +51,11 @@ def main() -> None:
             senses = generate.targets(d)[: args.limit]
             generate.build_script(senses, generate.GEMMA, generate.BUILD)
             print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
-        elif args.cmd == "generate":
+        elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
+        elif args.cmd == "generate":
+            generate.report(d)
+            print(f"gravados {generate.REPORT} e {generate.AUDIT}")
         elif args.cmd == "word":
             senses = queries.word_info(d, args.lemma)
             if not senses:

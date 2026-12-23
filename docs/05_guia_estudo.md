@@ -8,7 +8,7 @@ Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivo
 
 **Leitura às cegas concluída em 23/12. Modelo escolhido: Gemma 4 12B** ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
 
-A geração das frases está escrita e ensaiada ([lexicity/generate.py](../lexicity/generate.py)): carregar as 100 saídas do Gemma no grafo repetiu os números do piloto. Próximo: rodar o lote de 4.032 itens no Kaggle, depois as cenas e o relatório.
+O lote de 4.032 frases foi gerado, validado e gravado no grafo ([eval/fase2_validacao.md](../eval/fase2_validacao.md)): 99,2% aprovadas. Próximo: **a sua auditoria** em [eval/fase2_auditoria.md](../eval/fase2_auditoria.md) e, depois, as cenas.
 
 **Cuidado:** rodar `pilot/score.py` de novo sobrescreve o `leitura.md` e apaga as anotações; recupere pelo git se acontecer.
 
@@ -436,7 +436,7 @@ Entrada real de um dos modelos (sentido `picture`, nível A1):
 | Não usa o lema nem uma forma flexionada | `reprovado`, motivo `sem_o_lema` |
 | Senão | `aprovado` |
 
-[`_contains`](../lexicity/validate.py#L58) usa `lemmas()` para aceitar flexões (`broke` conta como `break`) e trata expressões (`living rooms`): as primeiras palavras têm de bater exatamente e a última pode estar flexionada.
+[`_contains`](../lexicity/validate.py#L58) usa `lemmas()` para aceitar flexões (`broke` conta como `break`) e trata expressões (`living rooms`): as primeiras palavras têm de bater exatamente e a última pode estar flexionada. Lemas com hífen ou ponto (`well-known`, `e-mail`, `A.M.`) são procurados direto no texto; antes dessa correção, o lote teve 16 reprovações falsas por causa deles.
 
 No piloto houve reprovação no sentido "também não" de `either`: a frase usava **nor** ou **neither** no lugar da palavra pedida. É boa em inglês e não serve como exemplo de `either`: é exatamente o que a regra deve pegar.
 
