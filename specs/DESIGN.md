@@ -66,23 +66,18 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 2. **Validador e cenas** (sem LLM, ~260 linhas), testado com itens escritos à mão, incluindo casos que devem reprovar.
 3. **Geração** (LLM, ~190 linhas): prompts testados com `/prompt-engineering` em uma amostra pequena; depois o lote no modelo escolhido; relatório R11 com auditoria manual.
 
-## Onde paramos (2026-12-14)
+## Onde paramos (2026-12-23)
 
 | Passo | Estado | Onde |
 |---|---|---|
 | 1. PT normalizado e benchmark | Entregue, CI verde | commit `3b20896`, `eval/fase2_grafo_vs_vetor.md` |
 | 2. Validador e cenas | Entregue, CI verde | commit `88588c6`, `lexicity/validate.py`, `scenes.toml` |
-| 3. Geração (R9 a R12) | **Parado**: falta escolher o modelo aberto e onde ele roda | nada escrito ainda |
+| Piloto de modelo | Gemma 4 12B escolhido | `eval/fase2_piloto.md`, `eval/fase2_leitura_humana.md` |
+| 3. Geração (R9 a R12) | Em andamento | frases primeiro, cenas depois |
 
-**Decisão (Roberto, 2026-12-14): não usaremos API paga de LLM.** A geração roda em modelo aberto. O que já se sabe para escolher:
+**Decisão (Roberto, 2026-12-14): não usaremos API paga de LLM.**
 
-- Máquina local: sem GPU NVIDIA, cerca de 2 GB de RAM livres com o Neo4j no ar, sem Ollama instalado. Modelo local só pequeno e lento.
-- GPU gratuita: Kaggle primeiro, Colab e Lightning AI como reserva (`docs/04_compute.md`; limites ainda não conferidos nas páginas oficiais). Exige a conta do Roberto.
-- O validador não depende do modelo: o lote gerado volta como JSON e passa por `validate.py` localmente, contra o grafo.
-
-Resultado já medido no passo 1: a busca vetorial perde nas perguntas de relação (hipônimos: R-precision 15,8%; antônimos: 30,0%) e quase empata em sinônimos (74,0%), número inflado porque sinônimos compartilham a mesma definição no corpus.
-
-Para retomar: escolher modelo e ambiente; rodar `/basico-bem-feito` (modo `antes`) para o servidor com decodificação restrita; testar os prompts com `/prompt-engineering` numa amostra; então o lote. Antes de tudo, `pytest -m "not slow"` confirma que o grafo e o validador seguem de pé.
+**Mudança no fluxo:** o LLM roda no Kaggle e o Neo4j é local, então `generate` vira dois comandos: `generate export` (monta o arquivo do Kaggle) e `generate load` (valida e grava o resultado).
 
 ## Pilares de produção
 
