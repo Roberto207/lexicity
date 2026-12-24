@@ -10,3 +10,5 @@ Cópias baixadas do Kaggle, com a saída de cada execução. São registro: o c�
 | `5_cenas_palavras.ipynb` | palavras das 21 cenas (versão 2, com o prompt corrigido) |
 | `6_cenas_sentidos.ipynb` | sentido de cada palavra das cenas, escolhido numa lista do grafo |
 | `7_frases_b2c2_teste.ipynb` | teste do prompt de frases em 100 sentidos B2 a C2 |
+| `8_frases_parte3.ipynb`, `9_frases_parte4.ipynb` | as 7.263 frases de B2 a C2 e dos sentidos das cenas |
+| `10_frases_parte5.ipynb` | frases das 106 palavras novas da Fase 2b |

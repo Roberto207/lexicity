@@ -142,7 +142,7 @@ def report(driver) -> None:
         above = [r["x"]["acima_do_nivel"] for r in rows if "acima_do_nivel" in r["x"]]
         return [f"## Frases {title}: {len(rows)}", "", *table("Frase", "status"), *table("Motivo da reprovação", "motivo"),
                 *table("Tradução da palavra no grafo", "pt_status"), *table("Tradução da palavra fora da frase", "pt_fora_da_frase"),
-                f"Fração média de palavras acima do nível: {100 * sum(above) / len(above):.1f}%.", ""]
+                *([f"Fração média de palavras acima do nível: {100 * sum(above) / len(above):.1f}%.", ""] if rows[0]["cefr"] else [])]
 
     first = rows[0]["x"]
     texts = Counter(r["x"]["text"] for r in rows if "text" in r["x"])
@@ -155,8 +155,8 @@ def report(driver) -> None:
         "# Fase 2: validação do conteúdo gerado", "",
         f"Gerado por `lexicity generate report`. {len(rows)} frases, modelo `{first['model']}`, "
         f"revisão `{first['model_revision']}`, prompt `{first['prompt_version']}`.", "",
-        "**Quem revisou:** as cenas, as palavras novas e as frases de B2 a C2 foram revisadas pelo Claude, não por uma "
-        "pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.", "",
+        "**Quem revisou:** as cenas, as palavras novas e uma amostra de 100 frases de B2 a C2 foram revisadas pelo Claude, "
+        "não por uma pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.", "",
         *[line for title, group in bands.items() if group for line in band(title, group)],
         "## Como ler", "",
         "- `pt_divergente` não é erro comprovado: o português do grafo é incompleto.",

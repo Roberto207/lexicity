@@ -1,6 +1,6 @@
 # DESIGN: Lexicity, Fase 2
 
-**Status:** passos 1 e 2 entregues; passo 3 (geração) parado, ver "Onde paramos"
+**Status:** Fase 2 encerrada em 2026-12-23; a 2b está em `FASE_2B.md`
 **Data:** 2026-12-14
 **Implementa:** `DEFINE.md` (Fase 2, R1 a R12)
 
@@ -54,7 +54,7 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 | `lexicity/queries.py` | `clean_pt` (R1) aplicada em `word_info` e `hyponyms` | +20 |
 | `lexicity/bench.py` | Âncoras, consulta por grafo e por vetor, métricas, relatório | 120 |
 | `lexicity/validate.py` | Funções de validação de R5 a R8 | 100 |
-| `scenes.toml` | 10 cenas com synset âncora | 40 |
+| `scenes.toml` | 21 cenas com synset âncora | 99 |
 | `lexicity/generate.py` | Prompts, lotes, structured outputs, gravação com proveniência | 160 |
 | `lexicity/cli.py` | Subcomandos `bench`, `generate`, `stats2` | +30 |
 | `tests/test_phase2.py` | R1, R2, R5 a R8 com itens de exemplo fixos; R12 | 120 |
@@ -73,9 +73,9 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 | 1. PT normalizado e benchmark | Entregue, CI verde | commit `3b20896`, `eval/fase2_grafo_vs_vetor.md` |
 | 2. Validador e cenas | Entregue, CI verde | commit `88588c6`, `lexicity/validate.py`, `scenes.toml` |
 | Piloto de modelo | Gemma 4 12B escolhido | `eval/fase2_piloto.md`, `eval/fase2_leitura_humana.md` |
-| 3a. Frases (R9, R10, R12) | Entregue: 4.032 itens, 99,2% aprovados | `lexicity/generate.py`, `eval/fase2_validacao.md` |
+| 3a. Frases (R9, R10, R12) | Entregue: 11.401 itens, de A1 a C2, 99% aprovados | `lexicity/generate.py`, `eval/fase2_validacao.md` |
 | 3b. Relatório (R11) | Entregue, com auditoria parcial por pessoa | `eval/fase2_validacao.md` |
-| 3c. Cenas (R9) | Vocabulário entregue: 21 cenas, 1.643 itens válidos, ao menos 32 por classe; faltam as frases de 892 sentidos | `lexicity/scenes.py`, `scenes.toml`, `lexico_extra.jsonl` (108 palavras que o WordNet não tem, `source = llm`), `eval/fase2_cenas_revisao.tsv` (revisão feita pelo Claude) |
+| 3c. Cenas (R9) | Entregue: 21 cenas, 1.643 itens válidos, ao menos 32 por classe, todos com frase gerada | `lexicity/scenes.py`, `scenes.toml`, `lexico_extra.jsonl` (108 palavras que o WordNet não tem, `source = llm`), `eval/fase2_cenas_revisao.tsv` (revisão feita pelo Claude) |
 
 **Decisão (Roberto, 2026-12-14): não usaremos API paga de LLM.**
 
@@ -93,6 +93,5 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 
 | Item | Entra quando |
 |---|---|
-| Notas de gramática e palavras funcionais (`a`/`an`, preposições) | Fase 2b, depois de R11 medido |
-| Frases para B2 a C2 (6.612 sentidos) | Se a taxa de aprovação de A1-B1 for boa e a cota gratuita de GPU couber |
+| Conferir o sentido de cada frase automaticamente | Se os 5% de erro sério da leitura (`eval/fase2_leitura_b2c2.md`) atrapalharem o tutor |
 | Embeddings no Neo4j (índice vetorial nativo) | Se o tutor (Fase 4) precisar de busca semântica em produção |

@@ -6,9 +6,18 @@ Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivo
 
 ## 0. Onde paramos
 
-**Leitura às cegas concluída em 23/12. Modelo escolhido: Gemma 4 12B** ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
+**Fase 2 e Fase 2b encerradas em 23/12/2026.** Próxima: Fase 3 (ML).
 
-O lote de 4.032 frases foi gerado, validado e gravado no grafo ([eval/fase2_validacao.md](../eval/fase2_validacao.md)): 99,2% aprovadas. A auditoria não achou erro grave. Próximo: as cenas.
+| O que existe no grafo | Quanto | Onde ver |
+|---|---|---|
+| Frases de exemplo com tradução, de A1 a C2 | 11.401, 99% aprovadas pelo validador | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
+| Cenas | 21, com ao menos 30 substantivos e 30 verbos cada | `lexicity scene kitchen` |
+| Palavras que o WordNet não tem | 108 na Fase 2 (software, IA, casa) e 106 na 2b (conectivos, phrasal verbs, expressões) | [lexico_extra.jsonl](../lexico_extra.jsonl) |
+| Notas de gramática | 14, sobre artigos e preposições | [grammar.toml](../grammar.toml), `lexicity word in` |
+
+**O que os 99% não dizem:** o validador confere se a palavra está na frase, não se o sentido é o certo. Na leitura de 100 frases de B2 a C2, 5 tinham erro sério e o validador aprovou as 5 ([eval/fase2_leitura_b2c2.md](../eval/fase2_leitura_b2c2.md)). Essa leitura foi feita pelo Claude, não por uma pessoa.
+
+O modelo que escreveu as frases é o Gemma 4 12B, escolhido na sua leitura às cegas ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
 
 **Cuidado:** rodar `pilot/score.py` de novo sobrescreve o `leitura.md` e apaga as anotações; recupere pelo git se acontecer.
 
@@ -35,7 +44,8 @@ E serve de peça de portfólio. O argumento não é "fiz um app de vocabulário"
 | [docs/01_plan.md](01_plan.md) | Detalhe das Fases 2 a 5 |
 | [specs/SHIPPED.md](../specs/SHIPPED.md) | Fase 1 como foi entregue (requisitos e testes) |
 | [specs/DEFINE.md](../specs/DEFINE.md) | Requisitos da Fase 2 (R1 a R12) |
-| [specs/DESIGN.md](../specs/DESIGN.md) | Como a Fase 2 é construída. A seção "Onde paramos" é de 14/12, **anterior ao piloto** |
+| [specs/DESIGN.md](../specs/DESIGN.md) | Como a Fase 2 é construída. |
+| [specs/FASE_2B.md](../specs/FASE_2B.md) | Fase 2b: notas de gramática, `a`/`an` e palavras novas, com fontes e licenças |
 | [docs/03_caveats.md](03_caveats.md) | Riscos e limites |
 | [docs/04_compute.md](04_compute.md) | Plano de GPU externa (anterior ao piloto; parte está desatualizada) |
 
@@ -481,7 +491,7 @@ Cena: kitchen. Palavra proposta: "stove". Escolha o sentido:
 | `sentido_invalido` | O id escolhido não é um sentido dessa palavra |
 | `sem_nivel` | Existe, mas sem CEFR |
 
-As 10 cenas estão em [scenes.toml](../scenes.toml), cada uma ancorada num synset. **Essa parte ainda não foi usada:** o piloto testou só as frases.
+As 21 cenas estão em [scenes.toml](../scenes.toml), cada uma ancorada num synset. O LLM propõe as palavras, o grafo lista os sentidos de cada uma e o LLM escolhe um da lista. Assim ele não consegue inventar um sentido. As correções da revisão ficam em [eval/fase2_cenas_revisao.tsv](../eval/fase2_cenas_revisao.tsv) e são reaplicadas a cada carga.
 
 ### 6.5 O que o validador NÃO confere
 
@@ -675,6 +685,11 @@ Cria um ambiente virtual (bibliotecas isoladas deste projeto) e instala o pacote
 | `.venv/bin/lexicity stats` | Recalcula a cobertura e grava `eval/fase1_cobertura.md` |
 | `.venv/bin/lexicity generate export` | Monta `data/kaggle_generate.py` com os 4.032 sentidos, para rodar no Kaggle |
 | `.venv/bin/lexicity generate load <arquivo.jsonl>` | Valida cada frase gerada e grava no grafo, inclusive as reprovadas |
+| `.venv/bin/lexicity generate export --missing` | O mesmo, só para os sentidos que ainda não têm frase |
+| `.venv/bin/lexicity scene kitchen --max-level B1` | Palavras de uma cena até um nível |
+| `.venv/bin/lexicity scenes extra` | Grava as palavras novas de `lexico_extra.jsonl` |
+| `.venv/bin/lexicity grammar` | Grava as notas de `grammar.toml`; depois, `lexicity word in` as mostra |
+| `.venv/bin/lexicity article hour` | `an hour`: escolhe pelo som, com o dicionário de pronúncia CMUdict |
 | `.venv/bin/lexicity bench` | Benchmark da seção 5 (exige as dependências `[bench]`, ver [README.md](../README.md)) |
 | `.venv/bin/streamlit run app.py` | A página web das mesmas consultas ([app.py](../app.py)) |
 | `.venv/bin/pytest -q -m "not slow"` | Testes, pulando o que reingere o banco |
@@ -710,6 +725,7 @@ Lê-se: partindo da palavra `kitchen`, siga o sentido, o conceito e até dois "�
 
 - [tests/test_phase1.py](../tests/test_phase1.py): aceite da Fase 1 contra um Neo4j real. Fixa as contagens esperadas, então uma mudança nas fontes ou na ingestão quebra o teste.
 - [tests/test_phase2.py](../tests/test_phase2.py): limpeza do PT e validador, com itens escritos à mão que devem passar e que devem reprovar.
+- [tests/test_phase2b.py](../tests/test_phase2b.py): `a`/`an` pelo som, notas completas e ligadas às palavras, e classes novas no léxico extra.
 - [.github/workflows/ci.yml](../.github/workflows/ci.yml): **CI** (integração contínua). A cada push, o GitHub cria uma máquina limpa, sobe um Neo4j, ingere tudo do zero e roda os testes. Prova que o projeto funciona fora da sua máquina.
 
 O `pilot/` não tem teste.
@@ -720,16 +736,15 @@ Repositório: https://github.com/Roberto207/lexicity
 
 ## 10. O que falta
 
-**Para fechar a Fase 2** (R9 a R12 são os requisitos do [DEFINE.md](../specs/DEFINE.md))
+**Fase 3 (ML), Fase 4 (tutor) e Fase 5 (interface).** A Fase 3 ainda não tem spec.
 
-1. Rodar o lote de frases e escrever o vocabulário das cenas, gravando no grafo cada item com modelo, versão do prompt, `run_id`, data e status (R9 e R10). Assim dá para saber de onde veio cada frase e refazer só um lote.
-2. Publicar `eval/fase2_validacao.md` com as taxas e a auditoria manual de 50 itens (R11).
-3. Testar o prompt de cenas (novo) com `/prompt-engineering`; o de frases fica como está.
-4. Atualizar o README ao fim da fase.
+Pendências conhecidas das Fases 2 e 2b:
 
-**Depois:** notas de gramática (2b), Fase 3 (ML), Fase 4 (tutor), Fase 5 (interface).
+- Cerca de 5% das frases de B2 a C2 têm erro sério de sentido, tradução ou inglês, e não se sabe quais: só a leitura as encontra.
+- Os 2.829 verbos compostos do WordNet não têm nível, então não receberam frase. Falta uma lista de frequência para escolher os que valem a pena.
+- O nível das palavras novas e das notas é estimado, não medido.
 
-**Pergunta em aberto para a Fase 4:** o tutor precisa de um LLM respondendo ao vivo, e sua máquina não tem GPU. O [04_compute.md](04_compute.md) ainda supõe uma API paga, o que contraria a decisão de não pagar.
+**Pergunta em aberto para a Fase 4:** o tutor precisa de um LLM respondendo ao vivo, sem API paga e sem GPU na sua máquina. As opções estão em [04_compute.md](04_compute.md).
 
 ---
 

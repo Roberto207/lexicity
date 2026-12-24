@@ -1,6 +1,6 @@
 # DEFINE: Lexicity, Fase 2 (conteúdo gerado por LLM, validado pelo grafo)
 
-**Status:** R1 a R8 entregues; R9 a R12 parados até a escolha do modelo aberto (ver `DESIGN.md`, "Onde paramos")
+**Status:** R1 a R12 entregues em 2026-12-23; o R11 com auditoria feita pelo Claude
 **Data:** 2026-12-14
 **Base:** `BRAINSTORM.md` e `SHIPPED.md` (Fase 1). Números medidos em 2026-12-14 no grafo da Fase 1.
 
