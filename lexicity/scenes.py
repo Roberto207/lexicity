@@ -14,6 +14,7 @@ from lexicity.queries import lemmas
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = tomllib.loads((ROOT / "scenes.toml").read_text(encoding="utf-8"))
 REVIEW = ROOT / "eval" / "fase2_cenas_revisao.tsv"  # palavras que não pertencem à cena: scene, pos, lemma, motivo
+EXTRA = ROOT / "lexico_extra.jsonl"  # palavras que o WordNet não tem: scenes, pos, lemma, definition, pt, hypernym, cefr_est, model
 POS = {"noun": "n", "verb": "v"}
 ASKED = {"noun": 45, "verb": 35}  # pedidos por cena; a meta é sobrarem ao menos 30 de cada (R9)
 MAX_SENSES = 20  # 39 palavras do WordNet têm mais que isso; as com CEFR vêm primeiro
@@ -36,6 +37,25 @@ MERGE (c:Scene {id: r.scene}) SET c.name = r.name, c.anchor = r.anchor
 CREATE (c)-[:HAS_ITEM]->(i:SceneItem) SET i = r.props
 WITH i, r MATCH (s:Sense {id: r.sense_id})
 CREATE (i)-[:OF_SENSE]->(s)
+"""
+
+# source = 'llm' separa estes nós dos do WordNet: é o que permite contá-los à parte e apagá-los de uma vez.
+# cefr_est é estimativa do LLM e não vai para s.cefr, que só tem nível de fonte publicada.
+Q_EXTRA = """
+UNWIND $rows AS r
+MATCH (h:Synset {id: r.hypernym, pos: r.pos})
+MERGE (y:Synset {id: r.id}) SET y.pos = r.pos, y.definition = r.definition, y.source = 'llm', y.model = r.model
+MERGE (y)-[:HYPERNYM]->(h)
+MERGE (w:Word {id: 'en|' + r.lemma + '|' + r.pos})
+  ON CREATE SET w.lemma = r.lemma, w.lang = 'en', w.pos = r.pos, w.source = 'llm'
+MERGE (s:Sense {id: r.id}) SET s.lang = 'en', s.source = 'llm', s.cefr_est = r.cefr_est
+MERGE (w)-[:HAS_SENSE]->(s) MERGE (s)-[:IN_SYNSET]->(y)
+WITH r, y UNWIND r.pt AS pt
+MERGE (p:Word {id: 'pt|' + pt + '|' + r.pos})
+  ON CREATE SET p.lemma = pt, p.lang = 'pt', p.pos = r.pos, p.source = 'llm'
+MERGE (t:Sense {id: r.id + '|' + pt}) SET t.lang = 'pt', t.source = 'llm'
+MERGE (p)-[:HAS_SENSE]->(t) MERGE (t)-[:IN_SYNSET]->(y)
+RETURN count(DISTINCT y) AS n
 """
 
 
@@ -88,6 +108,22 @@ def build_senses(driver, words: Path, path: Path) -> int:
     return len(items)
 
 
+def _extra() -> list[dict]:
+    """Palavras novas do EXTRA, com o id que elas têm no grafo."""
+    rows = _read(EXTRA) if EXTRA.exists() else []
+    return [r | {"pos": POS[r["pos"]], "id": f"llm-{r['lemma'].replace(' ', '_')}-{POS[r['pos']]}"} for r in rows]
+
+
+def load_extra(driver) -> int:
+    """Grava no grafo as palavras que o WordNet não tem, escritas por LLM e revisadas, para as cenas poderem usá-las.
+    Falha se algum hiperônimo não existir, porque a palavra ficaria de fora sem aviso."""
+    rows = _extra()
+    written = driver.execute_query(Q_EXTRA, rows=rows).records[0]["n"]
+    if written != len(rows):
+        raise SystemExit(f"{len(rows) - written} palavras com hiperônimo inexistente ou de outra classe em {EXTRA.name}")
+    return written
+
+
 def _status(driver, lemma: str, answer: dict | None) -> tuple[str, str | None]:
     """Status (R5) e sentido de uma palavra, a partir da resposta do LLM; None = não havia sentido a escolher."""
     if answer is None:
@@ -111,10 +147,14 @@ def load(driver, words: Path, senses: Path) -> Counter:
         with REVIEW.open(encoding="utf-8") as f:
             removed = {(r["scene"], r["pos"], r["lemma"]): r["motivo"] for r in csv.DictReader(f, delimiter="\t")}
     run = {"run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
+    extra = {(c, r["pos"], r["lemma"]): r["id"] for r in _extra() for c in r["scenes"]}
     rows = []
     for key in proposed(words):
         scene, pos, lemma = key
         status, sense_id = _status(driver, lemma, answers.get(key))
+        if status in ("fora_do_lexico", "sem_sentido_na_cena") and (scene, POS[pos], lemma) in extra:
+            sense_id = extra[scene, POS[pos], lemma]
+            status = validate.scene_item(driver, lemma, sense_id)
         if key in removed:
             status = "fora_da_cena"
         origin = answers.get(key, {})

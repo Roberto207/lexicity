@@ -45,6 +45,7 @@ def main() -> None:
     sc.add_parser("words", help="monta o arquivo do Kaggle que propõe as palavras")
     p_sen = sc.add_parser("senses", help="monta o arquivo do Kaggle que escolhe o sentido")
     p_sen.add_argument("words", type=Path, help="saída da etapa words")
+    sc.add_parser("extra", help="grava as palavras que o WordNet não tem (lexico_extra.jsonl)")
     p_sl = sc.add_parser("load", help="valida e grava as cenas no grafo")
     p_sl.add_argument("words", type=Path)
     p_sl.add_argument("senses", type=Path)
@@ -71,6 +72,8 @@ def main() -> None:
         elif args.cmd == "scenes" and args.step == "load":
             for (scene, pos, status), n in sorted(scenes.load(d, args.words, args.senses).items()):
                 print(f"{scene:<18} {pos:<5} {status:<20} {n}")
+        elif args.cmd == "scenes" and args.step == "extra":
+            print(f"{scenes.load_extra(d)} palavras novas no grafo (source = llm)")
         elif args.cmd == "scenes":
             out = generate.BUILD.with_name(f"kaggle_scene_{args.step}.py")
             n = scenes.build_words(out) if args.step == "words" else scenes.build_senses(d, args.words, out)

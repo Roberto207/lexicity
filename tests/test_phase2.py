@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from lexicity import generate, queries, scenes, validate
+from lexicity import generate, ingest, queries, scenes, validate
 from lexicity.queries import clean_pt, word_info
 
 
@@ -120,3 +120,28 @@ def test_scene_candidates_keep_only_the_part_of_speech(driver):
     assert FRIDGE in [c["id"] for c in scenes.candidates(driver, "fridge", "noun")]
     assert scenes.candidates(driver, "fridge", "verb") == []
     assert len(scenes.candidates(driver, "break", "verb")) == scenes.MAX_SENSES
+
+
+def test_extra_words_enter_scene_and_stay_out_of_the_source_counts(driver, tmp_path, monkeypatch):
+    extra, words, senses = (tmp_path / n for n in ("extra.jsonl", "w.jsonl", "s.jsonl"))
+    entry = {"scenes": ["cena-de-teste"], "pos": "noun", "lemma": "zzfridge", "definition": "a test fridge",
+             "pt": ["zzgeladeira"], "hypernym": driver.execute_query(
+                 "MATCH (:Sense {id: $id})-[:IN_SYNSET]->(y) RETURN y.id AS id", id=FRIDGE).records[0]["id"],
+             "cefr_est": "A2", "model": "teste"}
+    extra.write_text(json.dumps(entry), encoding="utf-8")
+    words.write_text(json.dumps({"scene": "cena-de-teste", "pos": "noun", "words": ["zzfridge"]}), encoding="utf-8")
+    senses.write_text("", encoding="utf-8")
+    monkeypatch.setattr(scenes, "EXTRA", extra)
+    before = ingest.counts(driver)
+    try:
+        assert [scenes.load_extra(driver) for _ in range(2)] == [1, 1]
+        assert ingest.counts(driver) == before
+        scenes.load(driver, words, senses)
+        (item,) = queries.scene(driver, "cena-de-teste")
+        assert (item["lemma"], item["pt"], item["cefr"]) == ("zzfridge", ["zzgeladeira"], None)
+        extra.write_text(json.dumps(entry | {"hypernym": "omw-en-inexistente"}), encoding="utf-8")
+        with pytest.raises(SystemExit):
+            scenes.load_extra(driver)
+    finally:
+        driver.execute_query("MATCH (c:Scene {id: 'cena-de-teste'}) OPTIONAL MATCH (c)-[:HAS_ITEM]->(i) DETACH DELETE c, i")
+        driver.execute_query("MATCH (n) WHERE n.source = 'llm' AND n.id CONTAINS 'zz' DETACH DELETE n")
