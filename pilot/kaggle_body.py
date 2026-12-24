@@ -21,6 +21,7 @@ URL = "http://127.0.0.1:8080"  # o servidor roda na própria máquina do Kaggle
 # Pedidos simultâneos. Medido em 23/12 com o Gemma, 200 itens, T4 x2: 4 vagas = 349 s, 8 = 209 s,
 # 16 = 147 s, 32 = 127 s (11,7 GB por GPU). Nenhuma resposta saiu sem JSON válido.
 SLOTS = 32
+CONTEXT = 1536  # tokens por pedido: prompt, item e resposta; o juiz é a tarefa mais longa
 RUN_ID = str(uuid.uuid4())     # identifica esta execução em todos os itens gerados
 
 def sh(cmd):
@@ -79,12 +80,12 @@ for name, (repo, file, revision) in MODELS.items():
         # Popen inicia o servidor em outro processo e o Python segue; a saída dele vai para um log.
         #   -m     arquivo do modelo
         #   -ngl   camadas colocadas na GPU (99 = todas; llama.cpp divide entre as duas T4)
-        #   -c     contexto total em tokens, repartido entre as vagas (1024 por pedido)
+        #   -c     contexto total em tokens, repartido entre as vagas (CONTEXT por pedido)
         #   -np    vagas: quantos pedidos o servidor processa ao mesmo tempo
         #   --jinja            usa o molde de conversa que vem com o modelo
         #   --reasoning off    responde direto, sem gerar raciocínio antes
         log = open(f"/kaggle/working/{name}.server.log", "w")
-        server = subprocess.Popen([SERVER, "-m", path, "-ngl", "99", "-c", str(1024 * SLOTS),
+        server = subprocess.Popen([SERVER, "-m", path, "-ngl", "99", "-c", str(CONTEXT * SLOTS),
                                    "-np", str(SLOTS), "--jinja", "--reasoning", "off", "--port", "8080"], stdout=log, stderr=log)
         # Carregar o modelo demora: tenta /health uma vez por segundo, por até uns 10 minutos.
         for _ in range(600):
@@ -124,6 +125,7 @@ for name, (repo, file, revision) in MODELS.items():
         with open(f"/kaggle/working/{name}.meta.json", "w") as f:
             json.dump(meta, f)
         server.terminate(); server.wait()  # libera a GPU e a porta para o próximo modelo
+        os.remove(os.path.realpath(path))  # e o disco: dois modelos de 21 GB podem não caber juntos
     except Exception as e:  # um modelo que não carrega não pode derrubar o outro
         # Mostra o fim do log do servidor, onde costuma estar a causa, e mata o que tiver ficado vivo.
         print(name, "FALHOU:", e)

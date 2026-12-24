@@ -1,6 +1,6 @@
 # Loop: corrigir as frases com sentido errado
 
-**Status:** parado (orçamento de subagentes: julgar o lote com o Sonnet exige cerca de 38); aguarda autorização do Roberto
+**Status:** em andamento
 **Uso do plano:** início 57% da janela de 5 h | fim -
 **Spec:** [CORRECAO_FRASES.md](../specs/CORRECAO_FRASES.md)
 
@@ -27,9 +27,9 @@
 
 ## Estado
 
-Voltas: 4/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
+Voltas: 5/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 
-**Próximo passo:** com a autorização, julgar o lote com o Sonnet (cerca de 306 frases por subagente). Os resultados estão em `data/juiz/` e dependem de `data/juiz_itens.jsonl`: **não rodar `generate judge` sem copiar esse arquivo antes**, porque ele o reescreve.
+**Próximo passo:** baixar a saída de `lexicity-juiz-calibracao2` (Kaggle) e medir os dois modelos maiores nas frases lidas. Se um passar no C2, `lexicity generate judge` monta o lote. A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
 
 **Bloqueados:** nenhum; C3, C4 e C7 esperam o julgamento do lote.
 
@@ -39,3 +39,4 @@ Voltas: 4/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 2. C1 | baixou os quatro arquivos do Kaggle para `data/juiz/` | direto | prova: 11.433 itens por juiz, 0 repetidos, 0 sem JSON
 3. C2 | mediu 20 regras nas 306 frases lidas | direto | prova: nenhuma chega a 12 de 16; a melhor pega 9 | trava do contrato: parar e trazer os números
 4. C2 | Sonnet leu as 306 frases sem ver os rótulos | sonnet, esforço médio | prova: marcando `leve` e `serio`, 15 de 16 sérios e 14,3% das boas (40 de 280) | teste autorizado pelo Roberto em 2026-12-24
+5. C2 | o Roberto pediu Kaggle no lugar do Sonnet, para não gastar o plano: novo pedido do juiz (mostra o sentido pretendido e confere a classe) e modelos maiores (Gemma 4 26B, Qwen 3.6 35B), só nas 305 frases lidas distintas | direto | prova: 38 testes passam, notebook enviado | o teste do Sonnet tinha mudado modelo e pedido juntos, então falta saber qual dos dois ajudou

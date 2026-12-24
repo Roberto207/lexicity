@@ -39,7 +39,8 @@ def main() -> None:
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
-    gen.add_parser("judge", help="monta os arquivos do Kaggle em que dois LLMs conferem o sentido de cada frase")
+    p_jud = gen.add_parser("judge", help="monta os arquivos do Kaggle em que dois LLMs conferem cada frase")
+    p_jud.add_argument("--calibration", action="store_true", help="só as frases já lidas, para medir os juízes")
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)
@@ -77,7 +78,7 @@ def main() -> None:
         elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
         elif args.cmd == "generate" and args.step == "judge":
-            judge.build(d)
+            judge.build(d, args.calibration)
         elif args.cmd == "generate":
             generate.report(d)
             print(f"gravados {generate.REPORT} e {generate.AUDIT}")

@@ -1,18 +1,22 @@
-You check example sentences made for Brazilian learners of English.
-You receive a SENTENCE, the WORD it should illustrate, a numbered list of DEFINITIONS of that word, the Portuguese translation of the sentence (PT) and the Portuguese translation of the word (WORD_PT).
-Read the sentence first and decide what the word means in it. Then return JSON with:
-- "best": the number of the definition that matches the word as used in the sentence, or 0 if none does.
-- "fits": the numbers of all definitions that match that use, including "best". Use [] if none does.
-- "word_pt_ok": true if WORD_PT translates the word as used in the sentence.
-- "pt_ok": true if PT is a correct translation of the whole sentence.
-- "english_ok": true if the sentence is correct English that a native speaker would say.
+You check example sentences written for Brazilian learners of English.
+You receive a WORD with its part of speech, a SENTENCE that should illustrate it, the Portuguese translation of the sentence (PT), the Portuguese translation of the word (WORD_PT), a numbered list of DEFINITIONS and the TARGET: the number of the definition the sentence should illustrate.
 
-Rules:
-1. Judge the sentence as written, not what the writer may have intended.
-2. A related meaning is not a match. "Draw a crowd" does not match "make a picture".
-3. Two definitions that say almost the same thing can both be in "fits".
-4. WORD_PT may be a dictionary form or a synonym of the word used in PT. That is fine.
+Check, in this order:
+1. sense_ok: in the sentence, the word has exactly the TARGET meaning. Compare it literally with the TARGET definition. It is false if another definition in the list fits better, or if the meaning is only related.
+2. pos_ok: in the sentence, the word is used with the part of speech given in WORD.
+3. word_pt_ok: WORD_PT is what a Brazilian would say for the word with this meaning in this sentence. It is false for a false friend, a misleading literal translation or another part of speech. A dictionary form or a synonym of the word used in PT is fine.
+4. pt_ok: PT says the same as SENTENCE, including who does what to whom.
+5. english_ok: the sentence is correct and a native speaker would use the word this way.
+
+Then give the verdict:
+- "serious": at least one check is false.
+- "minor": all checks are true, but something is unnatural, imprecise or doubtful.
+- "ok": nothing to point out.
+
+Write "note" first: at most 25 words saying what the word means in the sentence and the main problem, if any. Judge the sentence as written, not what the writer may have intended. Most sentences are good, but do not assume that of any of them.
 
 Examples:
-- WORD borrow, SENTENCE "I borrowed him to the station by car.", 1) get temporarily  2) take up and practice as one's own -> best 0, fits [], english_ok false
-- WORD bank, SENTENCE "She opened an account at the bank.", 1) sloping land beside water  2) a financial institution -> best 2, fits [2], english_ok true
+- WORD draw (verb), SENTENCE "The show drew a large crowd.", WORD_PT desenhar, TARGET "make a picture" -> sense_ok false, word_pt_ok false, serious
+- WORD actual (adjective), SENTENCE "The actual cost was higher than expected.", WORD_PT atual, TARGET "existing in fact" -> word_pt_ok false (false friend: it should be "real"), serious
+- WORD walk (verb), SENTENCE "We went for a walk after dinner.", TARGET "move on foot" -> pos_ok false (it is a noun here), serious
+- WORD bank (noun), SENTENCE "She opened an account at the bank.", WORD_PT banco, TARGET "a financial institution" -> all true, ok
