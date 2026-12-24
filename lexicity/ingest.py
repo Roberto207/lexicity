@@ -123,8 +123,9 @@ def counts(driver) -> dict[str, int]:
     nodes, _, _ = driver.execute_query("MATCH (n) WHERE n.source IS NULL RETURN labels(n)[0] AS k, count(*) AS c")
     rels, _, _ = driver.execute_query(
         "MATCH (a)-[r]->(b) WHERE a.source IS NULL AND b.source IS NULL RETURN type(r) AS k, count(*) AS c")
-    # Fora da conta: palavras novas (source = llm), o registro da carga e o conteúdo gerado na Fase 2, que não vem das fontes.
-    skip = {"Ingest", "Example", "ILLUSTRATES", "Scene", "SceneItem", "HAS_ITEM", "OF_SENSE"}
+    # Fora da conta: palavras novas (source = llm), o registro da carga e o conteúdo da Fase 2, que não vem das fontes.
+    skip = {"Ingest", "Example", "ILLUSTRATES", "Scene", "SceneItem", "HAS_ITEM", "OF_SENSE",
+            "GrammarNote", "FunctionWord", "ABOUT"}
     return {rec["k"]: rec["c"] for rec in [*nodes, *rels] if rec["k"] not in skip}
 
 
