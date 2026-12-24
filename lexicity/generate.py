@@ -41,11 +41,12 @@ WHERE any(l IN s.cefr WHERE l <= 'B1')
 RETURN s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
 ORDER BY s.id
 """
-# Sentidos que entraram numa cena e ainda não têm frase (B2 a C2 e os sem nível).
-Q_SCENE_TARGETS = """
-MATCH (i:SceneItem)-[:OF_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset), (w:Word)-[:HAS_SENSE]->(s)
-WHERE i.status IN ['aprovado', 'sem_nivel'] AND NOT EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
-RETURN DISTINCT s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
+# Sentidos com nível (na prática, B2 a C2) ou usados numa cena que ainda não têm frase.
+Q_MISSING = """
+MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
+WHERE (size(s.cefr) > 0 OR EXISTS { (s)<-[:OF_SENSE]-(i:SceneItem) WHERE i.status IN ['aprovado', 'sem_nivel'] })
+  AND NOT EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
+RETURN s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
 ORDER BY sense_id
 """
 Q_CONSTRAINT = "CREATE CONSTRAINT example_id IF NOT EXISTS FOR (n:Example) REQUIRE n.id IS UNIQUE"
@@ -72,7 +73,7 @@ def prompt_version(task: Task = EXAMPLE) -> str:
 
 
 def targets(driver, query: str = Q_TARGETS) -> list[dict]:
-    """Sentidos que recebem frase (R9): A1 a B1, ou os das cenas; o nível mandado ao LLM é o mais baixo.
+    """Sentidos que recebem frase (R9): A1 a B1, ou os que faltam (Q_MISSING); o nível mandado ao LLM é o mais baixo.
     Sentido sem nível pede vocabulário de A2, sem gravar isso como nível dele."""
     rows = [r.data() for r in driver.execute_query(query, routing_="r").records]
     for r in rows:

@@ -35,7 +35,7 @@ def main() -> None:
     p_gen = sub.add_parser("generate", help="frases de exemplo por LLM, em duas etapas (Kaggle)")
     gen = p_gen.add_subparsers(dest="step", required=True)
     p_exp = gen.add_parser("export", help="monta o arquivo que roda no Kaggle")
-    p_exp.add_argument("--scenes", action="store_true", help="só os sentidos das cenas que ainda não têm frase")
+    p_exp.add_argument("--missing", action="store_true", help="sentidos com nível ou de cenas que ainda não têm frase")
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
@@ -61,7 +61,7 @@ def main() -> None:
         if args.cmd == "ingest":
             ingest.ingest(d)
         elif args.cmd == "generate" and args.step == "export":
-            senses = generate.targets(d, *[generate.Q_SCENE_TARGETS] * args.scenes)[: args.limit]
+            senses = generate.targets(d, *[generate.Q_MISSING] * args.missing)[: args.limit]
             generate.build_script(generate.example_items(senses), generate.GEMMA, generate.BUILD)
             print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
         elif args.cmd == "generate" and args.step == "load":
