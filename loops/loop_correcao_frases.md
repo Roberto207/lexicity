@@ -1,6 +1,6 @@
 # Loop: corrigir as frases com sentido errado
 
-**Status:** em andamento
+**Status:** em andamento (pausado pelo Roberto em 2026-12-24 às 16h, com os lotes rodando no Kaggle)
 **Uso do plano:** início 57% da janela de 5 h | fim -
 **Spec:** [CORRECAO_FRASES.md](../specs/CORRECAO_FRASES.md)
 
@@ -29,7 +29,14 @@
 
 Voltas: 7/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 
-**Próximo passo:** baixar a saída de `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (Kaggle), iniciados em 2026-12-24 às 16:00, cerca de 4h30 cada, e marcar as suspeitas: qualquer aviso de qualquer um dos dois juízes. A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
+**Próximo passo**, com os lotes `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (iniciados em 2026-12-24 às 16:00, previsão de 4h30):
+
+1. Abrir os dois no Kaggle e ver se terminaram. Ninguém conferiu se os modelos carregaram; se o Gemma falhou, a causa está em `gemma-4-26b-a4b-q5.server.log`.
+2. Baixar os quatro `.jsonl` (um por modelo em cada lote) para `data/juiz_lote/`. O botão do Kaggle abre o arquivo numa aba em vez de baixar.
+3. Provar o C1 no lote novo: 11.443 respostas por juiz. O número do item liga à frase por `data/juiz_itens.jsonl`: **não rodar `generate judge` antes disso**, porque ele reescreve esse arquivo.
+4. Marcar as suspeitas (qualquer aviso de qualquer juiz) e escrever o código do C3 (regenerar e julgar de novo) e do C4 (esconder `suspeito`). Nada disso existe ainda.
+
+O Neo4j só é necessário a partir do item 4; ligar apenas nessa hora. A rodada 1 (`data/juiz/`) usa `data/juiz_itens_rodada1.jsonl`.
 
 **Bloqueados:** nenhum; C3, C4 e C7 esperam o julgamento do lote.
 
