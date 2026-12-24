@@ -20,7 +20,8 @@ from huggingface_hub import hf_hub_download
 URL = "http://127.0.0.1:8080"  # o servidor roda na própria máquina do Kaggle
 # Pedidos simultâneos. Medido em 23/12 com o Gemma, 200 itens, T4 x2: 4 vagas = 349 s, 8 = 209 s,
 # 16 = 147 s, 32 = 127 s (11,7 GB por GPU). Nenhuma resposta saiu sem JSON válido.
-SLOTS = 32
+# Com 32 vagas o Gemma 4 26B não coube na memória em 24/12 (o contexto cresce com as vagas); 16 custa pouco tempo a mais.
+SLOTS = 16
 CONTEXT = 1536  # tokens por pedido: prompt, item e resposta; o juiz é a tarefa mais longa
 RUN_ID = str(uuid.uuid4())     # identifica esta execução em todos os itens gerados
 

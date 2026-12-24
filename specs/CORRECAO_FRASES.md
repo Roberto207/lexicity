@@ -1,6 +1,6 @@
 # Correção das frases com sentido errado
 
-**Status:** juiz escolhido (Sonnet) em 2026-12-24; falta julgar o lote | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
+**Status:** aguarda decisão sobre o juiz do lote (2026-12-24) | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
 
 ## Problema
 
@@ -30,14 +30,24 @@ Na leitura de 100 frases de B2 a C2, 8 tinham erro sério (sentido, tradução d
 
 "Avisos" são `word_pt_ok`, `pt_ok` ou `english_ok` falsos. Sete erros não recebem nenhum sinal dos dois juízes: `appreciate`, `monitor`, `bathe`, `concierge`, `embrace`, `provided that` e `when pigs fly`.
 
-**Juiz escolhido: Sonnet 5.6**, em subagente, vendo o sentido pretendido e conferindo sentido, classe, tradução da palavra, tradução da frase e inglês. Leu as mesmas 306 frases sem ver os rótulos:
+**Único que atingiu a meta: Sonnet 5.6**, em subagente, vendo o sentido pretendido e conferindo sentido, classe, tradução da palavra, tradução da frase e inglês. Leu as mesmas 306 frases sem ver os rótulos:
 
 | Regra | Sérios (16) | Boas marcadas (280) |
 |---|---|---|
 | só `serio` | 10 | 4,6% |
-| `serio` ou `leve` (**adotada**) | 15 | 14,3% |
+| `serio` ou `leve` | 15 | 14,3% |
 
 O único que escapou foi `monitor`. Parte das 13 boas que ele chamou de `serio` parece erro real que a primeira leitura deixou passar (`contact lenses`, `underneath`, `inconsiderado`), então a taxa de 8% pode estar subestimada.
+
+**Modelos maiores no Kaggle** (para não gastar o plano), com pedido parecido com o do Sonnet, em 305 frases distintas (279 boas), marcando qualquer aviso:
+
+| Juiz | Sérios (16) | Boas marcadas | Tempo no teste |
+|---|---|---|---|
+| Qwen 3.6 35B | 9 | 15,8% | 317 s |
+| Gemma 4 26B | 8 | 9,7% | cerca de 1,7 s por frase |
+| qualquer um dos dois | 10 | 19,0% | - |
+
+Juntar também os juízes da rodada 1 chega no máximo a 11, já acima de 20% das boas.
 
 ## Limites
 
