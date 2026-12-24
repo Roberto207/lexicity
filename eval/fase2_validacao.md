@@ -92,9 +92,9 @@ Fração média de palavras acima do nível: 1.5%.
 | `sem_sentido_na_cena` | 8 |
 | `fora_do_lexico` | 5 |
 
-## Palavras novas: 214
+## Palavras e sentidos novos: 214
 
-Sentidos com `source = llm`, que o WordNet não tem (`lexico_extra.jsonl`). O nível é estimado.
+Sentidos com `source = llm` (`lexico_extra.jsonl`), com nível estimado. 155 são de palavras que o WordNet não tem; os outros 59 são sentidos novos de palavras que ele já tinha.
 
 ## Resultado da auditoria
 
@@ -114,10 +114,10 @@ Feita pelo **Claude, não por uma pessoa**, em 2026-12-23. Os 100 itens foram so
 | Classificação | Itens |
 |---|---|
 | nenhum problema | 82 |
-| leve | 13 |
-| sério | 5 |
+| leve | 10 |
+| sério | 8 |
 
-Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo de 95%): algo entre 120 e 820 das 7.263 frases. O validador aprovou os 5, porque ele confere a presença da palavra, não o sentido.
+Com 8 em 100, a taxa real de erro sério fica entre cerca de 4% e 15% (intervalo de 95%): algo entre 250 e 1.100 das 7.263 frases. Um verificador independente (outro agente do Claude) releu 25 itens sem problema e concordou com todos, e apontou 3 dos 8 sérios, antes marcados como leves. O validador aprovou os 8, porque ele confere a presença da palavra, não o sentido.
 
 | # | Palavra | Nível | Validador | Leitura | Frase | Observação |
 |---|---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo
 | 60 | pastry (massa) | C1 | aprovado | nenhum | The baker prepared a buttery pastry to make the crust for the apple pie. |  |
 | 61 | sketch (esboço) | C2 | aprovado | nenhum | The author provided a brief sketch of the historical events leading up to the revolution. |  |
 | 62 | award (conceder) | B2 | aprovado | nenhum | The committee will award a scholarship to the student with the highest grades. |  |
-| 63 | poison (envenenar) | B2 | aprovado | leve | The villain planned to poison the king's wine during the royal banquet. | envenena o vinho, não a pessoa, como diz a definição |
+| 63 | poison (envenenar) | B2 | aprovado | **sério** | The villain planned to poison the king's wine during the royal banquet. | a definição é dar veneno a alguém; a frase envenena o vinho |
 | 64 | attendance (frequência) | C1 | aprovado | nenhum | The school monitors student attendance to ensure everyone is learning regularly. |  |
 | 65 | recreation (recreação) | B2 | aprovado | nenhum | Playing sports is a popular form of recreation for people living in cities. |  |
 | 66 | deep (profundo) | C2 | aprovado | nenhum | The philosopher explored the deep nuances of existential dread in his latest treatise. |  |
@@ -207,7 +207,7 @@ Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo
 | 84 | precise (preciso) | B2 | aprovado | nenhum | The scientist gave a precise description of the chemical reaction during the lecture. |  |
 | 85 | fascination (fascinação) | C1 | aprovado | nenhum | Her fascination with deep-sea creatures led her to become a marine biologist. |  |
 | 86 | omit (omitir) | C1 | aprovado | nenhum | The editor decided to omit the last chapter because it didn't fit the theme. |  |
-| 87 | monitor (monitor) | - | aprovado | leve | I need to buy a new computer monitor for my home office. | a definição é a imagem exibida; a frase fala do aparelho |
+| 87 | monitor (monitor) | - | aprovado | **sério** | I need to buy a new computer monitor for my home office. | a definição é a imagem exibida; a frase fala do aparelho |
 | 88 | will (vontade) | B2 | aprovado | nenhum | The human will is tested when we must choose between comfort and our long-term goals. |  |
 | 89 | glance (olhada) | B2 | aprovado | nenhum | She took a quick glance at her watch to see if she was late. |  |
 | 90 | speculation (especulação) | C1 | aprovado | nenhum | The news about the company's merger is just pure speculation at this point. |  |
@@ -220,4 +220,4 @@ Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo
 | 97 | consumption (consumo) | C1 | aprovado | nenhum | The government is trying to reduce the consumption of fossil fuels to fight climate change. |  |
 | 98 | strive (esforçar-se) | C2 | aprovado | nenhum | We must strive to create a more inclusive environment for everyone in the company. |  |
 | 99 | get (entender) | B2 | aprovado | nenhum | I couldn't get what he was saying because the music was too loud. |  |
-| 100 | concierge (porteiro) | - | aprovado | leve | The concierge greeted the guests and took their heavy suitcases to the room. | a definição é o zelador francês; a frase mostra um funcionário de hotel |
+| 100 | concierge (porteiro) | - | aprovado | **sério** | The concierge greeted the guests and took their heavy suitcases to the room. | a definição é o zelador francês de um prédio; a frase mostra um funcionário de hotel |

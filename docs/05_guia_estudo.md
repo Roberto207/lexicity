@@ -12,10 +12,10 @@ Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivo
 |---|---|---|
 | Frases de exemplo com tradução, de A1 a C2 | 11.401, 99% aprovadas pelo validador | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
 | Cenas | 21, com ao menos 30 substantivos e 30 verbos cada | `lexicity scene kitchen` |
-| Palavras que o WordNet não tem | 108 na Fase 2 (software, IA, casa) e 106 na 2b (conectivos, phrasal verbs, expressões) | [lexico_extra.jsonl](../lexico_extra.jsonl) |
+| Palavras, ou sentidos de palavras, que o WordNet não tem | 108 na Fase 2 (software, IA, casa) e 106 na 2b (conectivos, phrasal verbs, expressões) | [lexico_extra.jsonl](../lexico_extra.jsonl) |
 | Notas de gramática | 14, sobre artigos e preposições | [grammar.toml](../grammar.toml), `lexicity word in` |
 
-**O que os 99% não dizem:** o validador confere se a palavra está na frase, não se o sentido é o certo. Na leitura de 100 frases de B2 a C2, 5 tinham erro sério e o validador aprovou as 5 ([eval/fase2_leitura_b2c2.md](../eval/fase2_leitura_b2c2.md)). Essa leitura foi feita pelo Claude, não por uma pessoa.
+**O que os 99% não dizem:** o validador confere se a palavra está na frase, não se o sentido é o certo. Na leitura de 100 frases de B2 a C2, 8 tinham erro sério e o validador aprovou as 8 ([eval/fase2_leitura_b2c2.md](../eval/fase2_leitura_b2c2.md)). Essa leitura foi feita pelo Claude, não por uma pessoa.
 
 O modelo que escreveu as frases é o Gemma 4 12B, escolhido na sua leitura às cegas ([eval/fase2_leitura_humana.md](../eval/fase2_leitura_humana.md)).
 
@@ -47,12 +47,13 @@ E serve de peça de portfólio. O argumento não é "fiz um app de vocabulário"
 | [specs/DESIGN.md](../specs/DESIGN.md) | Como a Fase 2 é construída. |
 | [specs/FASE_2B.md](../specs/FASE_2B.md) | Fase 2b: notas de gramática, `a`/`an` e palavras novas, com fontes e licenças |
 | [docs/03_caveats.md](03_caveats.md) | Riscos e limites |
-| [docs/04_compute.md](04_compute.md) | Plano de GPU externa (anterior ao piloto; parte está desatualizada) |
+| [docs/04_compute.md](04_compute.md) | Plano de GPU externa, com os tempos medidos |
 
 | Fase | Conteúdo | Estado |
 |---|---|---|
 | 1 | Grafo léxico no Neo4j | Entregue (tag `fase-1`) |
-| 2 | Conteúdo gerado por LLM e validado pelo grafo | **Em andamento** |
+| 2 | Conteúdo gerado por LLM e validado pelo grafo | Entregue em 2026-12-23 |
+| 2b | Notas de gramática, `a`/`an` e palavras que o WordNet não tem | Entregue em 2026-12-23 |
 | 3 | Modelo de ML treinado por você (transformer de flexão verbal) | Não começou |
 | 4 | Agente tutor | Não começou |
 | 5 | Interface de cidade 2D | Não começou |
@@ -683,7 +684,7 @@ Cria um ambiente virtual (bibliotecas isoladas deste projeto) e instala o pacote
 | `.venv/bin/lexicity word went` | O mesmo, partindo de uma forma flexionada |
 | `.venv/bin/lexicity hyponyms omw-en-04105893-n --depth 2 --max-level B1` | Tipos de `room` até B1 (o id vem do comando `word`) |
 | `.venv/bin/lexicity stats` | Recalcula a cobertura e grava `eval/fase1_cobertura.md` |
-| `.venv/bin/lexicity generate export` | Monta `data/kaggle_generate.py` com os 4.032 sentidos, para rodar no Kaggle |
+| `.venv/bin/lexicity generate export` | Monta `data/kaggle_generate.py` com os 4.032 sentidos de A1 a B1, para rodar no Kaggle |
 | `.venv/bin/lexicity generate load <arquivo.jsonl>` | Valida cada frase gerada e grava no grafo, inclusive as reprovadas |
 | `.venv/bin/lexicity generate export --missing` | O mesmo, só para os sentidos que ainda não têm frase |
 | `.venv/bin/lexicity scene kitchen --max-level B1` | Palavras de uma cena até um nível |
@@ -740,7 +741,7 @@ Repositório: https://github.com/Roberto207/lexicity
 
 Pendências conhecidas das Fases 2 e 2b:
 
-- Cerca de 5% das frases de B2 a C2 têm erro sério de sentido, tradução ou inglês, e não se sabe quais: só a leitura as encontra.
+- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais: só a leitura as encontra.
 - Os 2.829 verbos compostos do WordNet não têm nível, então não receberam frase. Falta uma lista de frequência para escolher os que valem a pena.
 - O nível das palavras novas e das notas é estimado, não medido.
 

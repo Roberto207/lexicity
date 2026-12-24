@@ -86,12 +86,12 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 | Pilar | Como |
 |---|---|
 | Identidade | Cada item gerado carrega modelo, versão do prompt (hash do texto do prompt), `run_id` e data |
-| Observabilidade | `eval/fase2_validacao.md` por status e motivo; tokens e tempo de GPU do lote registrados no relatório |
+| Observabilidade | `eval/fase2_validacao.md` por status e motivo; tokens em cada item gerado; tempo de GPU em `docs/04_compute.md` |
 | Rastreabilidade | Item ligado ao sentido do grafo que o validou; reprovado guarda o motivo; o prompt exato fica versionado no código |
 
 ## Fora desta fase
 
 | Item | Entra quando |
 |---|---|
-| Conferir o sentido de cada frase automaticamente | Se os 5% de erro sério da leitura (`eval/fase2_leitura_b2c2.md`) atrapalharem o tutor |
+| Conferir o sentido de cada frase automaticamente | Se os 8% de erro sério da leitura (`eval/fase2_leitura_b2c2.md`) atrapalharem o tutor |
 | Embeddings no Neo4j (índice vetorial nativo) | Se o tutor (Fase 4) precisar de busca semântica em produção |

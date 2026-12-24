@@ -151,6 +151,7 @@ def report(driver) -> None:
     count = lambda q: driver.execute_query(q).records[0][0]
     n_scenes = count("MATCH (c:Scene) RETURN count(c)")
     n_new = count("MATCH (s:Sense {lang: 'en', source: 'llm'}) RETURN count(s)")
+    n_created = count("MATCH (w:Word {lang: 'en', source: 'llm'}) RETURN count(w)")
     REPORT.write_text("\n".join([
         "# Fase 2: validação do conteúdo gerado", "",
         f"Gerado por `lexicity generate report`. {len(rows)} frases, modelo `{first['model']}`, "
@@ -166,8 +167,9 @@ def report(driver) -> None:
         f"- Frases repetidas: {len(shared)} textos servem a mais de um sentido ({sum(shared)} itens).", "",
         f"## Cenas: {n_scenes}, com {sum(r['n'] for r in items)} itens", "",
         "| Status | Itens |", "|---|---|", *[f"| `{r['s']}` | {r['n']} |" for r in items], "",
-        f"## Palavras novas: {n_new}", "",
-        "Sentidos com `source = llm`, que o WordNet não tem (`lexico_extra.jsonl`). O nível é estimado.", "",
+        f"## Palavras e sentidos novos: {n_new}", "",
+        f"Sentidos com `source = llm` (`lexico_extra.jsonl`), com nível estimado. {n_created} são de palavras que o "
+        f"WordNet não tem; os outros {n_new - n_created} são sentidos novos de palavras que ele já tinha.", "",
         *[f.read_text(encoding="utf-8") for f in (AUDIT_RESULT, READING) if f.exists()],
     ]), encoding="utf-8")
     if AUDIT.exists():
