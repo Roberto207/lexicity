@@ -1,6 +1,6 @@
 # Loop: corrigir as frases com sentido errado
 
-**Status:** em andamento (pausado pelo Roberto em 2026-12-23 à noite, para retomar no dia seguinte)
+**Status:** parado (C2: nenhuma regra de suspeita passou, em 2026-12-24); aguarda decisão do Roberto
 **Uso do plano:** início 57% da janela de 5 h | fim -
 **Spec:** [CORRECAO_FRASES.md](../specs/CORRECAO_FRASES.md)
 
@@ -10,7 +10,7 @@
 
 **Critérios**
 
-- [ ] C1 (essencial) QUANDO os dois notebooks do juiz terminarem ENTÃO cada juiz DEVE ter uma resposta para cada um dos 11.433 itens de `data/juiz_itens.jsonl`. | prova: contagem por juiz e de respostas sem JSON
+- [x] C1 (essencial) QUANDO os dois notebooks do juiz terminarem ENTÃO cada juiz DEVE ter uma resposta para cada um dos 11.433 itens de `data/juiz_itens.jsonl`. | prova: contagem por juiz e de respostas sem JSON
 - [ ] C2 (essencial) A regra de suspeita escolhida DEVE marcar ao menos 12 dos 16 erros sérios e no máximo 20% das frases boas de `eval/frases_lidas.tsv`. | prova: tabela com cada combinação. **Se nenhuma passar, paro e trago os números**
 - [ ] C3 (essencial) QUANDO uma frase for suspeita ENTÃO ela DEVE ser regenerada e julgada de novo; se falhar outra vez, DEVE receber status `suspeito`. | prova: contagem por status
 - [ ] C4 (essencial) Frase `suspeito` NÃO DEVE aparecer na linha de comando nem no app. | prova: teste automático
@@ -27,12 +27,14 @@
 
 ## Estado
 
-Voltas: 1/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/6
+Voltas: 3/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/6
 
-**Próximo passo:** baixar `lexicity-juiz-parte1` e `lexicity-juiz-parte2` do Kaggle (um `.jsonl` por juiz em cada) e fazer a calibração (C1, C2). `data/juiz_itens.jsonl` liga o número do item à frase: **não rodar `generate judge` de novo antes disso**, porque ele reescreve esse arquivo.
+**Próximo passo:** o Roberto decide como seguir depois da falha da calibração (tabela na spec). Os resultados estão em `data/juiz/` e dependem de `data/juiz_itens.jsonl`: **não rodar `generate judge` sem copiar esse arquivo antes**, porque ele o reescreve.
 
-**Bloqueados:** nenhum
+**Bloqueados:** C2 (a melhor regra pega 9 de 16 erros sérios; mesmo somando todos os sinais dos dois juízes, 7 não são marcados). C3, C4 e C7 dependem dele.
 
 ## Registro
 
 1. C5, C6 e notebooks do juiz | direto | prova: 15 frases corrigidas no grafo, 36 testes rápidos passam | a calibração sai do próprio lote, sem rodada separada, porque o Roberto não ia esperar; a 16ª frase errada (`house`) já tinha saído certa no lote final
+2. C1 | baixou os quatro arquivos do Kaggle para `data/juiz/` | direto | prova: 11.433 itens por juiz, 0 repetidos, 0 sem JSON
+3. C2 | mediu 20 regras nas 306 frases lidas | direto | prova: nenhuma chega a 12 de 16; a melhor pega 9 | trava do contrato: parar e trazer os números

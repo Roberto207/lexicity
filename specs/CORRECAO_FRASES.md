@@ -1,6 +1,6 @@
 # Correção das frases com sentido errado
 
-**Status:** em construção | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
+**Status:** parada na calibração (2026-12-24) | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
 
 ## Problema
 
@@ -16,7 +16,19 @@ Na leitura de 100 frases de B2 a C2, 8 tinham erro sério (sentido, tradução d
 
 ## Regra de suspeita
 
-A definir com a calibração. Ponto de partida: o sentido pretendido não está em `fits`, ou `word_pt_ok`, `pt_ok` ou `english_ok` é falso. Combinações a comparar: cada juiz sozinho, os dois (qualquer um marca) e os dois (ambos marcam).
+**Nenhuma regra passou** na calibração de 2026-12-24 (meta: ao menos 12 de 16 sérios e no máximo 20% das boas). Sinais medidos: o sentido pretendido não está em `fits`, ou `word_pt_ok`, `pt_ok` ou `english_ok` é falso. `best` é a versão mais rígida: o sentido pretendido não foi o escolhido como melhor.
+
+| Regra | Sérios (16) | Boas marcadas (280) | Lote marcado (11.433) |
+|---|---|---|---|
+| `fits` ou avisos, Qwen | 7 | 6,8% | 10,8% |
+| `fits` ou avisos, Gemma | 5 | 2,9% | 6,5% |
+| `fits` ou avisos, qualquer um | 7 | 8,6% | 13,4% |
+| `best` ou avisos, Qwen | 9 | 16,4% | 25,6% |
+| `best` ou avisos, Gemma | 8 | 15,7% | 23,6% |
+| `best` ou avisos, qualquer um | 9 | 20,4% | 30,5% |
+| `best` ou avisos, ambos | 8 | 11,8% | 18,7% |
+
+"Avisos" são `word_pt_ok`, `pt_ok` ou `english_ok` falsos. Sete erros não recebem nenhum sinal dos dois juízes: `appreciate`, `monitor`, `bathe`, `concierge`, `embrace`, `provided that` e `when pigs fly`.
 
 ## Limites
 
