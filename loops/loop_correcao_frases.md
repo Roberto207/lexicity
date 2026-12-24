@@ -31,7 +31,7 @@ Voltas: 7/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 
 **Próximo passo**, com os lotes `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (iniciados em 2026-12-24 às 16:00, previsão de 4h30):
 
-1. Abrir os dois no Kaggle e ver se terminaram. Ninguém conferiu se os modelos carregaram; se o Gemma falhou, a causa está em `gemma-4-26b-a4b-q5.server.log`.
+1. Abrir os dois no Kaggle e ver se terminaram. O Gemma carregou e julgava frases nos dois (conferido no log no dia do início); o Qwen roda depois dele e não foi conferido. Se faltar a saída de um modelo, a causa está no `.server.log` dele.
 2. Baixar os quatro `.jsonl` (um por modelo em cada lote) para `data/juiz_lote/`. O botão do Kaggle abre o arquivo numa aba em vez de baixar.
 3. Provar o C1 no lote novo: 11.443 respostas por juiz. O número do item liga à frase por `data/juiz_itens.jsonl`: **não rodar `generate judge` antes disso**, porque ele reescreve esse arquivo.
 4. Marcar as suspeitas (qualquer aviso de qualquer juiz) e escrever o código do C3 (regenerar e julgar de novo) e do C4 (esconder `suspeito`). Nada disso existe ainda.
