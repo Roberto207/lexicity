@@ -15,3 +15,11 @@ quem redistribuir o grafo gerado (por exemplo, um dump do Neo4j) precisa respeit
 3. OpenWN-PT, via omw-pt:1.4
    Licença: CC BY-SA (https://creativecommons.org/licenses/by-sa/). Dados derivados que incluam
    lemas em português devem ser distribuídos sob a mesma licença.
+
+4. CMU Pronouncing Dictionary (cmudict.dict, commit 0f8072f8), usado para escolher entre a e an
+   Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+   Licença: BSD de 2 cláusulas (https://github.com/cmusphinx/cmudict/blob/master/LICENSE).
+
+5. Notas de gramática (grammar.toml), reescritas a partir da Wikipédia e do Wiktionary
+   Licença das fontes: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O link e, quando
+   disponível, a revisão usada estão em cada nota. O arquivo é distribuído sob a mesma licença.

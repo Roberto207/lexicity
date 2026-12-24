@@ -23,6 +23,7 @@ anchor = "omw-en-03038685-n"
 
 [restaurant]
 name = "Restaurant"
+focus = "food, dishes, drinks, ordering and paying"
 anchor = "omw-en-04081281-n"
 
 [supermarket]
@@ -39,4 +40,60 @@ anchor = "omw-en-03540595-n"
 
 [airport]
 name = "Airport"
+focus = "flights, luggage, check-in and boarding"
 anchor = "omw-en-02692232-n"
+
+[software_company]
+name = "Software company"
+focus = "programming, code, computers, apps and teamwork"
+anchor = "omw-en-04602044-n"
+
+[ai_lab]
+name = "Artificial intelligence lab"
+focus = "data, models, experiments, research and statistics"
+anchor = "omw-en-03629986-n"
+
+[office]
+name = "Office"
+focus = "meetings, job interviews, careers and business"
+anchor = "omw-en-03841666-n"
+
+[stadium]
+name = "Stadium and gym"
+focus = "sports, games, competition and training"
+anchor = "omw-en-04295881-n"
+
+[hotel]
+name = "Hotel"
+focus = "booking, rooms, services and guests"
+anchor = "omw-en-03542333-n"
+
+[museum]
+name = "Museum and city sights"
+focus = "tourism, sightseeing, art and history"
+anchor = "omw-en-03800563-n"
+
+[train_station]
+name = "Train station and street"
+focus = "public transportation, tickets, traffic and directions"
+anchor = "omw-en-04049098-n"
+
+[forest]
+name = "Forest and mountains"
+focus = "nature, animals, plants, weather and hiking"
+anchor = "omw-en-09284015-n"
+
+[beach]
+name = "Beach"
+focus = "sea, sun, swimming and boats"
+anchor = "omw-en-09217230-n"
+
+[clothing_store]
+name = "Clothing store"
+focus = "clothes, accessories, colors, sizes and shopping"
+anchor = "omw-en-04202417-n"
+
+[cinema]
+name = "Movie theater"
+focus = "movies, music, shows and entertainment"
+anchor = "omw-en-03032252-n"

@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import ingest, queries
+from lexicity import generate, grammar, ingest, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -32,18 +32,72 @@ def main() -> None:
     p_hypo.add_argument("--max-level", default="B1", choices=queries.LEVELS)
     sub.add_parser("stats", help=f"grava a cobertura em {REPORT.relative_to(REPORT.parents[1])}")
     sub.add_parser("bench", help="grafo vs busca vetorial; grava eval/fase2_grafo_vs_vetor.md (requer [bench])")
+    p_gen = sub.add_parser("generate", help="frases de exemplo por LLM, em duas etapas (Kaggle)")
+    gen = p_gen.add_subparsers(dest="step", required=True)
+    p_exp = gen.add_parser("export", help="monta o arquivo que roda no Kaggle")
+    p_exp.add_argument("--missing", action="store_true", help="sentidos com nível ou de cenas que ainda não têm frase")
+    p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
+    p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
+    p_load.add_argument("file", type=Path)
+    gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
+    p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
+    sc = p_sc.add_subparsers(dest="step", required=True)
+    sc.add_parser("words", help="monta o arquivo do Kaggle que propõe as palavras")
+    p_sen = sc.add_parser("senses", help="monta o arquivo do Kaggle que escolhe o sentido")
+    p_sen.add_argument("words", type=Path, help="saída da etapa words")
+    sc.add_parser("extra", help="grava as palavras que o WordNet não tem (lexico_extra.jsonl)")
+    p_sl = sc.add_parser("load", help="valida e grava as cenas no grafo")
+    p_sl.add_argument("words", type=Path)
+    p_sl.add_argument("senses", type=Path)
+    p_show = sub.add_parser("scene", help="palavras de uma cena")
+    p_show.add_argument("id", choices=list(scenes.SCENES))
+    p_show.add_argument("--max-level", default="C2", choices=queries.LEVELS)
+    sub.add_parser("grammar", help="grava as notas de gramática (grammar.toml) no grafo")
+    p_art = sub.add_parser("article", help="a ou an antes de uma palavra, pelo som")
+    p_art.add_argument("text")
     args = parser.parse_args()
 
     if args.cmd == "download":
         ingest.download()
         return
+    if args.cmd == "article":
+        found = grammar.article(args.text)
+        print(" ou ".join(f"{a} {args.text}" for a in found) or f"pronúncia de '{args.text}' desconhecida")
+        return
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
+        elif args.cmd == "grammar":
+            print(f"{grammar.load(d)} notas de gramática no grafo")
+        elif args.cmd == "generate" and args.step == "export":
+            senses = generate.targets(d, *[generate.Q_MISSING] * args.missing)[: args.limit]
+            generate.build_script(generate.example_items(senses), generate.GEMMA, generate.BUILD)
+            print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
+        elif args.cmd == "generate" and args.step == "load":
+            generate.load(d, args.file)
+        elif args.cmd == "generate":
+            generate.report(d)
+            print(f"gravados {generate.REPORT} e {generate.AUDIT}")
+        elif args.cmd == "scenes" and args.step == "load":
+            for (scene, pos, status), n in sorted(scenes.load(d, args.words, args.senses).items()):
+                print(f"{scene:<18} {pos:<5} {status:<20} {n}")
+        elif args.cmd == "scenes" and args.step == "extra":
+            print(f"{scenes.load_extra(d)} palavras novas no grafo (source = llm)")
+        elif args.cmd == "scenes":
+            out = generate.BUILD.with_name(f"kaggle_scene_{args.step}.py")
+            n = scenes.build_words(out) if args.step == "words" else scenes.build_senses(d, args.words, out)
+            print(f"{n} pedidos; importe no Kaggle: {out}")
+        elif args.cmd == "scene":
+            for r in queries.scene(d, args.id, args.max_level):
+                print(f"{r['pos']}  {r['lemma']:<20} {queries.fmt_levels(r['cefr']):<10} {', '.join(r['pt']) or '-'}")
         elif args.cmd == "word":
             senses = queries.word_info(d, args.lemma)
-            if not senses:
+            notes = grammar.notes(d, args.lemma)
+            if not senses and not notes:
                 print(f"'{args.lemma}' não está no grafo.")
+            for n in notes:
+                print(f"\nGRAMÁTICA {n['title']}  (~{n['level_est']})\n  {n['rule']}")
+                print(f"  certo: {n['right']}\n  errado: {n['wrong']}\n  por quê: {n['why']}\n  fonte: {' | '.join(n['sources'])}")
             other = sorted({s["lemma"] for s in senses} - {args.lemma})
             if other:
                 print(f"'{args.lemma}' também é forma de: {', '.join(other)}")
@@ -53,6 +107,8 @@ def main() -> None:
                 for label, key in (("sinônimos", "synonyms"), ("antônimos", "antonyms"),
                                    ("hiperônimos", "hypernyms"), ("PT", "pt")):
                     print(f"  {label}: {', '.join(s[key]) or '-'}")
+                for x in s["examples"]:
+                    print(f"  exemplo: {x['text']} / {x['pt']}")
         elif args.cmd == "hyponyms":
             rows = queries.hyponyms(d, args.synset_id, args.depth, args.max_level)
             for r in rows:

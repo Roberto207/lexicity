@@ -17,6 +17,9 @@ EN, PT = "omw-en:1.4", "omw-pt:1.4"
 ZENODO_URL = "https://zenodo.org/api/records/17395388/files/CEFR-Annotated%20WordNet.zip/content"
 ZENODO_MD5 = "e92707225747f54dc15f943e2d9a9685"
 ZIP_PATH = Path(__file__).resolve().parent.parent / "data" / "cefr_wordnet.zip"
+CMU_URL = "https://raw.githubusercontent.com/cmusphinx/cmudict/0f8072f814306c5ee4fbf992ed853601b12c01f9/cmudict.dict"
+CMU_MD5 = "5837aa6e49fd070d482b8ca0525f28ef"
+CMU_PATH = ZIP_PATH.with_name("cmudict.dict")  # pronúncia, para escolher entre a e an (Fase 2b)
 TSV_MEMBER = "data/wordnet_sensekey_cefr.tsv"
 BATCH = 5000
 
@@ -70,7 +73,7 @@ def check_zip() -> None:
 
 
 def download() -> None:
-    """Baixa os dois wordnets e o zip do CEFR, se ainda não estiverem no disco, e confere o MD5."""
+    """Baixa os dois wordnets, o zip do CEFR e o CMUdict, se ainda não estiverem no disco, e confere o MD5."""
     for spec in (EN, PT):
         if not wn.lexicons(lexicon=spec):
             wn.download(spec)
@@ -79,6 +82,11 @@ def download() -> None:
         _log(f"baixando {ZENODO_URL}")
         urllib.request.urlretrieve(ZENODO_URL, ZIP_PATH)
     check_zip()
+    if not CMU_PATH.exists():
+        _log(f"baixando {CMU_URL}")
+        urllib.request.urlretrieve(CMU_URL, CMU_PATH)
+    if hashlib.md5(CMU_PATH.read_bytes()).hexdigest() != CMU_MD5:
+        raise SystemExit(f"MD5 de {CMU_PATH} diferente do esperado; apague o arquivo e baixe de novo.")
     _log("fontes prontas")
 
 
@@ -112,9 +120,13 @@ def _sense_row(sense, lang: str, synset_id: str, sense_key=None, cefr=None) -> d
 
 def counts(driver) -> dict[str, int]:
     """Contagem de nós por rótulo e de arestas por tipo: é o que R1 e R4 comparam."""
-    nodes, _, _ = driver.execute_query("MATCH (n) RETURN labels(n)[0] AS k, count(*) AS c")
-    rels, _, _ = driver.execute_query("MATCH ()-[r]->() RETURN type(r) AS k, count(*) AS c")
-    return {rec["k"]: rec["c"] for rec in [*nodes, *rels] if rec["k"] != "Ingest"}
+    nodes, _, _ = driver.execute_query("MATCH (n) WHERE n.source IS NULL RETURN labels(n)[0] AS k, count(*) AS c")
+    rels, _, _ = driver.execute_query(
+        "MATCH (a)-[r]->(b) WHERE a.source IS NULL AND b.source IS NULL RETURN type(r) AS k, count(*) AS c")
+    # Fora da conta: palavras novas (source = llm), o registro da carga e o conteúdo da Fase 2, que não vem das fontes.
+    skip = {"Ingest", "Example", "ILLUSTRATES", "Scene", "SceneItem", "HAS_ITEM", "OF_SENSE",
+            "GrammarNote", "FunctionWord", "ABOUT"}
+    return {rec["k"]: rec["c"] for rec in [*nodes, *rels] if rec["k"] not in skip}
 
 
 def _git_sha() -> str | None:

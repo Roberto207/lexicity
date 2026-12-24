@@ -1,8 +1,9 @@
 """Testes da Fase 2 (specs/DEFINE.md). Os de banco exigem o grafo da Fase 1 ingerido."""
-import tomllib
-from pathlib import Path
+import json
 
-from lexicity import validate
+import pytest
+
+from lexicity import generate, ingest, queries, scenes, validate
 from lexicity.queries import clean_pt, word_info
 
 
@@ -31,6 +32,14 @@ def test_r5_scene_item_statuses(driver):
     assert validate.scene_item(driver, "colander", COLANDER) == "sem_nivel"
 
 
+def test_r6_lemmas_with_hyphen_or_dot_are_found(driver):
+    ids = {w: word_info(driver, w)[0]["sense_id"] for w in ("well-known", "e-mail", "A.M.")}
+    assert validate.example(driver, ids["well-known"], "Paris is a well-known city.")["status"] == "aprovado"
+    assert validate.example(driver, ids["e-mail"], "I sent two e-mails today.")["status"] == "aprovado"
+    assert validate.example(driver, ids["A.M."], "The class starts at 9 A.M.")["status"] == "aprovado"
+    assert validate.example(driver, ids["well-known"], "Paris is well known.")["motivo"] == "sem_o_lema"
+
+
 def test_r6_example_must_use_the_lemma_and_be_short(driver):
     assert validate.example(driver, FRIDGE, "The milk is in the fridges.")["status"] == "aprovado"
     assert validate.example(driver, FRIDGE, "Close the door, please.")["motivo"] == "sem_o_lema"
@@ -50,8 +59,107 @@ def test_r8_pt_divergence_is_only_a_flag(driver):
     assert validate.pt_status(driver, KITCHEN, "copa") == "pt_divergente"
 
 
+def test_pt_outside_flags_a_word_translation_the_sentence_does_not_use():
+    assert validate.pt_outside("compromisso", "Eles chegaram a um meio-termo que satisfez ambos os lados.")
+    assert validate.pt_outside("perseguir", "Ela decidiu seguir uma carreira em direito.")
+    assert not validate.pt_outside("lealdade", "A empresa valoriza a lealdade.")
+    assert not validate.pt_outside("demitir", "A empresa teve que demiti-lo.")
+    assert not validate.pt_outside("precisamente", "Descreva os eventos com precisão.")
+    assert not validate.pt_outside("ficar", "Por favor, fique aqui.")
+
+
 def test_scene_anchors_exist(driver):
-    scenes = tomllib.loads((Path(__file__).parents[1] / "scenes.toml").read_text())
-    ids = [s["anchor"] for s in scenes.values()]
+    ids = [s["anchor"] for s in scenes.SCENES.values()]
     found = driver.execute_query("MATCH (y:Synset) WHERE y.id IN $ids RETURN count(y) AS n", ids=ids).records[0]["n"]
-    assert len(scenes) == 10 and found == 10
+    assert len(ids) == 21 and found == 21
+
+
+@pytest.fixture
+def loaded(driver, tmp_path):
+    """Carrega um item bom, um reprovado e um sem JSON sob um modelo de teste, e apaga os três no fim."""
+    items = [
+        {"sense_id": FRIDGE, "text": "The milk is in the fridge.", "pt": "O leite está na geladeira.", "word_pt": "geladeira"},
+        {"sense_id": KITCHEN, "text": "Close the door, please.", "pt": "Feche a porta, por favor.", "word_pt": "cozinha"},
+        {"sense_id": COLANDER, "raw": "{cortado"},
+    ]
+    path = tmp_path / "modelo-de-teste.jsonl"
+    path.write_text("".join(json.dumps(i) + "\n" for i in items), encoding="utf-8")
+    yield path, generate.load(driver, path)
+    driver.execute_query("MATCH (x:Example {model: 'modelo-de-teste'}) DETACH DELETE x")
+
+
+Q_TEST_EXAMPLES = "MATCH (x:Example {model: 'modelo-de-teste'})-[:ILLUSTRATES]->() RETURN x ORDER BY x.id"
+
+
+def test_r10_load_records_provenance_and_is_idempotent(driver, loaded):
+    path, written = loaded
+    assert written == 3 and generate.load(driver, path) == 3
+    nodes = [dict(r["x"]) for r in driver.execute_query(Q_TEST_EXAMPLES).records]
+    assert len(nodes) == 3  # recarregar não duplica
+    assert all(n["prompt_version"] == generate.prompt_version() and n["run_id"] and n["at"] for n in nodes)
+    assert sorted(n.get("motivo") or n["status"] for n in nodes) == ["aprovado", "json_invalido", "sem_o_lema"]
+
+
+def test_r12_only_approved_examples_are_shown(driver, loaded):
+    shown = lambda word: [x["text"] for s in word_info(driver, word) for x in s["examples"]]
+    assert "The milk is in the fridge." in shown("fridge")
+    assert "Close the door, please." not in shown("kitchen")
+
+
+def test_r5_r10_r12_scene_items(driver, tmp_path, monkeypatch):
+    review = tmp_path / "revisao.tsv"
+    review.write_text("scene\tpos\tlemma\tsentido\tmotivo\ncena-de-teste\tnoun\tkitchen\t\tnão pertence\n"
+                      f"cena-de-teste\tnoun\tplate\t-\tsentido errado\ncena-de-teste\tnoun\tfridge\t{FRIDGE}\tcorrigido\n"
+                      f"cena-de-teste\tnoun\tcolander\t{COLANDER}\tacrescentado\n", encoding="utf-8")
+    monkeypatch.setattr(scenes, "REVIEW", review)
+    base = {"scene": "cena-de-teste", "pos": "noun"}
+    words, senses = tmp_path / "w.jsonl", tmp_path / "s.jsonl"
+    words.write_text(json.dumps(base | {"words": ["Fridge", "fridge", "frigdeboard", "sink", "plate", "kitchen", "oven"]}), encoding="utf-8")
+    answers = [("fridge", [KITCHEN], 1), ("sink", [KITCHEN], 0), ("plate", [KITCHEN], 1), ("oven", [KITCHEN], 7), ("kitchen", [KITCHEN], 1)]
+    senses.write_text("\n".join(json.dumps(base | {"lemma": l, "sense_ids": i, "choice": c}) for l, i, c in answers), encoding="utf-8")
+    try:
+        for _ in range(2):  # recarregar troca o conteúdo, não duplica
+            got = scenes.load(driver, words, senses)
+        assert {status for _, _, status in got} == {
+            "aprovado", "sem_nivel", "fora_do_lexico", "sem_sentido_na_cena", "sentido_invalido", "fora_da_cena"}
+        assert [r["lemma"] for r in queries.scene(driver, "cena-de-teste")] == ["colander", "fridge"]
+    finally:
+        driver.execute_query("MATCH (c:Scene {id: 'cena-de-teste'}) OPTIONAL MATCH (c)-[:HAS_ITEM]->(i) DETACH DELETE c, i")
+
+
+def test_scene_candidates_keep_only_the_part_of_speech(driver):
+    assert FRIDGE in [c["id"] for c in scenes.candidates(driver, "fridge", "noun")]
+    assert scenes.candidates(driver, "fridge", "verb") == []
+    assert len(scenes.candidates(driver, "break", "verb")) == scenes.MAX_SENSES
+
+
+def test_extra_words_enter_scene_and_stay_out_of_the_source_counts(driver, tmp_path, monkeypatch):
+    extra, words, senses = (tmp_path / n for n in ("extra.jsonl", "w.jsonl", "s.jsonl"))
+    entry = {"scenes": ["cena-de-teste"], "pos": "noun", "lemma": "zzfridge", "definition": "a test fridge",
+             "pt": ["zzgeladeira"], "hypernym": driver.execute_query(
+                 "MATCH (:Sense {id: $id})-[:IN_SYNSET]->(y) RETURN y.id AS id", id=FRIDGE).records[0]["id"],
+             "cefr_est": "A2", "model": "teste"}
+    extra.write_text(json.dumps(entry), encoding="utf-8")
+    words.write_text(json.dumps({"scene": "cena-de-teste", "pos": "noun", "words": ["zzz"]}), encoding="utf-8")
+    senses.write_text("", encoding="utf-8")
+    monkeypatch.setattr(scenes, "EXTRA", extra)
+    before = ingest.counts(driver)
+    try:
+        assert [scenes.load_extra(driver) for _ in range(2)] == [1, 1]
+        assert ingest.counts(driver) == before
+        scenes.load(driver, words, senses)
+        (item,) = queries.scene(driver, "cena-de-teste")
+        assert (item["lemma"], item["pt"], item["cefr"]) == ("zzfridge", ["zzgeladeira"], None)
+        extra.write_text(json.dumps(entry | {"hypernym": "omw-en-inexistente"}), encoding="utf-8")
+        with pytest.raises(SystemExit):
+            scenes.load_extra(driver)
+    finally:
+        driver.execute_query("MATCH (c:Scene {id: 'cena-de-teste'}) OPTIONAL MATCH (c)-[:HAS_ITEM]->(i) DETACH DELETE c, i")
+        driver.execute_query("MATCH (n) WHERE n.source = 'llm' AND n.id CONTAINS 'zz' DETACH DELETE n")
+
+
+def test_proposed_uses_the_graph_spelling(driver, tmp_path):
+    path = tmp_path / "w.jsonl"
+    path.write_text(json.dumps({"scene": "x", "pos": "noun", "words": ["t-shirt", "hairdryer", "Sink", "zzz"]}), encoding="utf-8")
+    assert [w for _, _, w in scenes.proposed(driver, path)] == ["T-shirt", "hair dryer", "sink", "zzz"]
+    assert validate.scene_item(driver, "T-shirt", scenes.candidates(driver, "T-shirt", "noun")[0]["id"]) == "sem_nivel"

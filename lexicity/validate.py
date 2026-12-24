@@ -1,6 +1,8 @@
 """Validação determinística do conteúdo gerado por LLM contra o grafo (specs/DEFINE.md Fase 2, R5 a R8).
 Existe para que nenhum item gerado chegue ao aluno sem passar pelo léxico, e para medir a taxa de erro."""
 import re
+import unicodedata
+from os.path import commonprefix
 
 from lexicity.queries import clean_pt, lemmas
 
@@ -36,7 +38,7 @@ def _sense(driver, sense_id: str) -> dict | None:
 def scene_item(driver, lemma: str, sense_id: str) -> str:
     """Status de uma palavra proposta para uma cena (R5): o lema existe, o sentido é dele e tem nível CEFR?
     O sentido vem de uma lista fechada tirada do grafo, então um ID fora dela é erro do LLM, não ambiguidade."""
-    found = lemmas(driver, lemma.strip().lower().replace("_", " "))
+    found = lemmas(driver, lemma.strip().replace("_", " "))
     if not found:
         return "fora_do_lexico"
     ids = driver.execute_query(Q_SENSES_OF, lemmas=found, routing_="r").records[0]["ids"]
@@ -55,13 +57,31 @@ def pt_status(driver, sense_id: str, pt: str) -> str:
     return "pt_ok" if pt.strip().lower() in graph_pt else "pt_divergente"
 
 
-def _contains(driver, tokens: list[str], lemma: str) -> bool:
-    """A frase usa o lema, com a última palavra podendo estar flexionada (opened, fridges, living rooms)?"""
+def _pt_words(text: str) -> list[str]:
+    """Palavras em minúsculas e sem acento e com qu = c, para comparar formas do português (ficar, fique)."""
+    plain = unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
+    return re.findall(r"[a-z]+", plain.replace("qu", "c"))
+
+
+def pt_outside(word_pt: str, pt: str) -> bool:
+    """A tradução da palavra está ausente da tradução da frase? Pega incoerência que o grafo não vê
+    (compromise: frase com "meio-termo", palavra "compromisso"). Só marca: verbo irregular dá alarme falso."""
+    words = [w for w in _pt_words(word_pt) if len(w) > 2] or _pt_words(word_pt)
+    # Mesmo radical = começo igual em 60% da palavra, no máximo 5 letras (demitir / demiti-lo).
+    return not any(len(commonprefix([w, t])) >= min(5, max(2, -(-len(w) * 6 // 10)))
+                   for w in words for t in _pt_words(pt))
+
+
+def _contains(driver, text: str, tokens: list[str], lemma: str) -> bool:
+    """A frase usa o lema, com uma palavra dele podendo estar flexionada (fridges, living rooms, puts up with)?"""
+    # Lema com hífen ou ponto (well-known, A.M.) não sobrevive à separação em tokens: procura no texto.
+    if "-" in lemma or "." in lemma:
+        return bool(re.search(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE))
     parts = lemma.lower().split()
-    *head, last = parts
     for i in range(len(tokens) - len(parts) + 1):
         window = [t.lower() for t in tokens[i : i + len(parts)]]
-        if window[:-1] == head and (window[-1] == last or last in lemmas(driver, window[-1])):
+        changed = [(t, p) for t, p in zip(window, parts) if t != p]
+        if not changed or (len(changed) == 1 and changed[0][1] in lemmas(driver, changed[0][0])):
             return True
     return False
 
@@ -73,7 +93,7 @@ def example(driver, sense_id: str, text: str) -> dict:
     tokens = TOKEN.findall(text)
     if len(tokens) > MAX_WORDS:
         status, reason = "reprovado", "longa"
-    elif not _contains(driver, tokens, sense["lemma"]):
+    elif not _contains(driver, text, tokens, sense["lemma"]):
         status, reason = "reprovado", "sem_o_lema"
     else:
         status, reason = "aprovado", None

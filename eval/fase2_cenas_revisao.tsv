@@ -1,0 +1,154 @@
+scene	pos	lemma	sentido	motivo
+bathroom	verb	suds		não é verbo de uso
+bedroom	verb	hibernate		não se faz no quarto
+bedroom	verb	curtain		não é verbo de uso
+bedroom	verb	alarm		como verbo significa assustar
+bedroom	verb	prepare		serve a qualquer lugar
+living_room	verb	remote		não é verbo
+supermarket	noun	frozen		adjetivo
+supermarket	noun	canned		adjetivo
+supermarket	noun	concession		não pertence à cena
+supermarket	verb	tasting		não é forma de dicionário
+park	verb	scout		não pertence à cena
+hospital	verb	scout		não pertence à cena
+airport	noun	overbook		é verbo
+airport	noun	identity		não é coisa que se vê ou usa ali
+airport	noun	excess baggage		soma das partes: excess + baggage
+airport	verb	gate		não é verbo de uso
+software_company	verb	scrum		não é verbo
+software_company	verb	sprint		como verbo significa correr
+hotel	noun	complimentary		adjetivo
+hotel	verb	reception		não é verbo
+hotel	verb	housekeep		raro
+museum	verb	memorize		não pertence à cena
+beach	verb	scuba		não é verbo sozinho
+beach	verb	mooring		não é forma de dicionário
+beach	verb	tide		não é verbo de uso
+beach	verb	beach		como verbo significa encalhar
+cinema	verb	cinematize		raro
+bedroom	verb	drift		não pertence à cena
+beach	verb	tread		só existe no sentido de pisar
+bathroom	noun	stool	omw-en-stool-04326896-n	o LLM escolheu outro sentido, ou nenhum
+living_room	noun	blanket	omw-en-blanket-02849154-n	o LLM escolheu outro sentido, ou nenhum
+park	noun	blanket	omw-en-blanket-02849154-n	o LLM escolheu outro sentido, ou nenhum
+living_room	verb	charge	omw-en-charge-00517847-v	o LLM escolheu outro sentido, ou nenhum
+classroom	noun	paper	omw-en-paper-14974264-n	o LLM escolheu outro sentido, ou nenhum
+classroom	verb	sketch	omw-en-sketch-01697628-v	o LLM escolheu outro sentido, ou nenhum
+museum	verb	sketch	omw-en-sketch-01697628-v	o LLM escolheu outro sentido, ou nenhum
+supermarket	verb	push	omw-en-push-01871979-v	o LLM escolheu outro sentido, ou nenhum
+park	verb	train	omw-en-train-00100044-v	o LLM escolheu outro sentido, ou nenhum
+park	verb	hide	omw-en-hide-02145814-v	o LLM escolheu outro sentido, ou nenhum
+airport	verb	collect	omw-en-collect-02305586-v	o LLM escolheu outro sentido, ou nenhum
+airport	verb	show	omw-en-show-02137132-v	o LLM escolheu outro sentido, ou nenhum
+ai_lab	noun	output	omw-en-output-07264925-n	o LLM escolheu outro sentido, ou nenhum
+ai_lab	noun	input	omw-en-input-07264820-n	o LLM escolheu outro sentido, ou nenhum
+stadium	verb	practice	omw-en-practice-00606093-v	o LLM escolheu outro sentido, ou nenhum
+stadium	verb	catch	omw-en-catch-01439190-v	o LLM escolheu outro sentido, ou nenhum
+train_station	noun	exit	omw-en-exit-03303965-n	o LLM escolheu outro sentido, ou nenhum
+train_station	verb	cross	omw-en-cross-01912159-v	o LLM escolheu outro sentido, ou nenhum
+beach	noun	sail	omw-en-sail-04127904-n	o LLM escolheu outro sentido, ou nenhum
+beach	noun	motor	omw-en-motor-03789946-n	o LLM escolheu outro sentido, ou nenhum
+cinema	verb	produce	omw-en-produce-01621555-v	o LLM escolheu outro sentido, ou nenhum
+cinema	verb	book	omw-en-book-02498320-v	o LLM escolheu outro sentido, ou nenhum
+cinema	noun	rating	omw-en-rating-05736149-n	o LLM escolheu outro sentido, ou nenhum
+kitchen	verb	scald	omw-en-scald-00371717-v	o LLM escolheu outro sentido, ou nenhum
+hospital	noun	surgery	omw-en-surgery-00671351-n	o LLM escolheu outro sentido, ou nenhum
+bedroom	verb	tuck	omw-en-tuck-01389776-v	o LLM escolheu outro sentido, ou nenhum
+hotel	verb	service	omw-en-service-00456937-v	o LLM escolheu outro sentido, ou nenhum
+hotel	verb	confirm	omw-en-confirm-00665886-v	o LLM escolheu outro sentido, ou nenhum
+airport	verb	confirm	omw-en-confirm-00665886-v	o LLM escolheu outro sentido, ou nenhum
+museum	verb	record	omw-en-record-01000214-v	o LLM escolheu outro sentido, ou nenhum
+beach	verb	cast	omw-en-cast-01507143-v	o LLM escolheu outro sentido, ou nenhum
+beach	noun	buoy	omw-en-buoy-07266178-n	o LLM escolheu outro sentido, ou nenhum
+airport	noun	conveyor belt	omw-en-conveyor_belt-03100897-n	o LLM escolheu outro sentido, ou nenhum
+office	noun	manager	omw-en-manager-10014939-n	o LLM escolheu outro sentido, ou nenhum
+supermarket	noun	manager	omw-en-manager-10014939-n	o LLM escolheu outro sentido, ou nenhum
+office	noun	feedback	omw-en-feedback-06746471-n	o LLM escolheu outro sentido, ou nenhum
+bedroom	noun	frame	omw-en-frame-03390983-n	o LLM escolheu outro sentido, ou nenhum
+bedroom	noun	poster	omw-en-poster-06793426-n	o LLM escolheu outro sentido, ou nenhum
+classroom	noun	poster	omw-en-poster-06793426-n	o LLM escolheu outro sentido, ou nenhum
+cinema	noun	marquee	omw-en-marquee-03723153-n	o LLM escolheu outro sentido, ou nenhum
+park	noun	meadow	omw-en-meadow-08570634-n	o LLM escolheu outro sentido, ou nenhum
+classroom	noun	stationery	omw-en-stationery-06258852-n	o LLM escolheu outro sentido, ou nenhum
+bedroom	verb	dim	omw-en-dim-00313464-v	o LLM escolheu outro sentido, ou nenhum
+beach	verb	furl	omw-en-furl-00435853-v	o LLM escolheu outro sentido, ou nenhum
+airport	verb	print	omw-en-print-01747945-v	o LLM escolheu outro sentido, ou nenhum
+supermarket	verb	scan	omw-en-scan-01855447-v	o LLM escolheu outro sentido, ou nenhum
+train_station	verb	signal	omw-en-signal-01039330-v	o LLM escolheu outro sentido, ou nenhum
+forest	verb	whisper	omw-en-whisper-00915830-v	o LLM escolheu outro sentido, ou nenhum
+train_station	verb	alight	omw-en-alight-01978576-v	o LLM escolheu outro sentido, ou nenhum
+living_room	verb	plug	omw-en-plug-00188137-v	o LLM escolheu outro sentido, ou nenhum
+ai_lab	verb	code	omw-en-code-00994076-v	o LLM escolheu outro sentido, ou nenhum
+bathroom	verb	gargle	omw-en-gargle-00037138-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	floss	omw-en-floss-00041866-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	tweeze	omw-en-tweeze-01593011-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	disinfect	omw-en-disinfect-00089324-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	blow-dry	omw-en-blow--dry-00219224-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	wring	omw-en-wring-01350971-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	groom	omw-en-groom-00040353-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	spit	omw-en-spit-00101956-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	squeeze	omw-en-squeeze-01447868-v	acrescentado na revisão: cena abaixo de 30
+bathroom	verb	unclog	omw-en-unclog-01479138-v	acrescentado na revisão: cena abaixo de 30
+living_room	noun	couch	omw-en-couch-04256520-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	radio	omw-en-radio-04043733-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	candle	omw-en-candle-02948072-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	bookcase	omw-en-bookcase-02870880-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	ottoman	omw-en-ottoman-03380724-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	stereo	omw-en-stereo-04315948-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	telephone	omw-en-telephone-04401088-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	photograph	omw-en-photograph-03925226-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	chandelier	omw-en-chandelier-03005285-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	recliner	omw-en-recliner-04062428-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	carpet	omw-en-carpet-04118021-n	acrescentado na revisão: cena abaixo de 30
+living_room	noun	wall	omw-en-wall-04546855-n	acrescentado na revisão: cena abaixo de 30
+beach	verb	relax	omw-en-relax-00026385-v	acrescentado na revisão: cena abaixo de 30
+beach	verb	fish	omw-en-fish-01140794-v	acrescentado na revisão: cena abaixo de 30
+beach	verb	dig	omw-en-dig-01311103-v	acrescentado na revisão: cena abaixo de 30
+beach	verb	moor	omw-en-moor-01305542-v	acrescentado na revisão: cena abaixo de 30
+beach	verb	kayak	omw-en-kayak-01947735-v	acrescentado na revisão: cena abaixo de 30
+beach	verb	sunbathe	omw-en-sunbathe-00104147-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	heal	omw-en-heal-00099184-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	suture	omw-en-suture-01296154-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	hospitalize	omw-en-hospitalize-02348927-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	cure	omw-en-cure-00081725-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	resuscitate	omw-en-resuscitate-00098083-v	acrescentado na revisão: cena abaixo de 30
+hospital	verb	breathe	omw-en-breathe-00001740-v	acrescentado na revisão: cena abaixo de 30
+bedroom	verb	yawn	omw-en-yawn-00007328-v	acrescentado na revisão: cena abaixo de 30
+bedroom	verb	hug	omw-en-hug-01424456-v	acrescentado na revisão: cena abaixo de 30
+bedroom	verb	cuddle	omw-en-cuddle-01425511-v	acrescentado na revisão: cena abaixo de 30
+bedroom	verb	hang	omw-en-hang-01481360-v	acrescentado na revisão: cena abaixo de 30
+hotel	verb	unpack	omw-en-unpack-01485513-v	acrescentado na revisão: cena abaixo de 30
+hotel	verb	complain	omw-en-complain-00907147-v	acrescentado na revisão: cena abaixo de 30
+hotel	verb	park	omw-en-park-01934427-v	acrescentado na revisão: cena abaixo de 30
+hotel	verb	sleep	omw-en-sleep-00014742-v	acrescentado na revisão: cena abaixo de 30
+kitchen	noun	island	-	o grafo não tem o sentido usado na cena
+kitchen	verb	zest	-	o grafo não tem o sentido usado na cena
+kitchen	verb	muddle	-	o grafo não tem o sentido usado na cena
+living_room	verb	chill	-	o grafo não tem o sentido usado na cena
+hospital	noun	reception	-	o grafo não tem o sentido usado na cena
+hotel	noun	reception	-	o grafo não tem o sentido usado na cena
+restaurant	noun	side	-	o grafo não tem o sentido usado na cena
+office	noun	networking	-	o grafo não tem o sentido usado na cena
+cinema	verb	animate	-	o grafo não tem o sentido usado na cena
+software_company	noun	framework	-	o grafo não tem o sentido usado na cena
+software_company	noun	repository	-	o grafo não tem o sentido usado na cena
+software_company	noun	environment	-	o grafo não tem o sentido usado na cena
+software_company	noun	widget	-	o grafo não tem o sentido usado na cena
+software_company	verb	commit	-	o grafo não tem o sentido usado na cena
+software_company	verb	push	-	o grafo não tem o sentido usado na cena
+software_company	verb	pull	-	o grafo não tem o sentido usado na cena
+software_company	verb	deploy	-	o grafo não tem o sentido usado na cena
+software_company	verb	host	-	o grafo não tem o sentido usado na cena
+software_company	verb	ship	-	o grafo não tem o sentido usado na cena
+software_company	verb	scale	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	bias	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	feature	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	training	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	layer	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	node	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	weight	-	o grafo não tem o sentido usado na cena
+ai_lab	noun	precision	-	o grafo não tem o sentido usado na cena
+ai_lab	verb	train	-	o grafo não tem o sentido usado na cena
+ai_lab	verb	deploy	-	o grafo não tem o sentido usado na cena
+ai_lab	verb	fine-tune	-	o grafo não tem o sentido usado na cena
+ai_lab	verb	scale	-	o grafo não tem o sentido usado na cena

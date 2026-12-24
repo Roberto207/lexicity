@@ -6,14 +6,14 @@ Written 2026-10-02. Roberto's decision: use external GPUs (Kaggle, Colab or simi
 
 - No NVIDIA GPU (`nvidia-smi` not found); only an Intel Raptor Lake-P integrated GPU.
 - 7.4 GB RAM, 12 CPU threads.
-- Consequence: the Neo4j graph, ingestion, validation, Streamlit and the tutor agent (API-based) all run locally. Only two things need a GPU: **batch content generation with a local open model** (Phase 2, optional if using the Claude API) and **training the tiny transformer** (Phase 3).
+- Consequence: the Neo4j graph, ingestion, validation, and Streamlit all run locally. Only two things need a GPU: **batch content generation with a local open model** (Phase 2) and **training the tiny transformer** (Phase 3).
 
 ## What needs a GPU, and how much
 
 | Task | Phase | GPU need |
 |---|---|---|
-| Neo4j, Cypher, ingestion, Streamlit, tutor agent via API | 1, 2, 4, 5 | None, run locally |
-| Pre-generating scenes/sentences with an open model (7B to 8B class) | 2 | About 6 GB VRAM or more. T4-class is enough. Optional: can use the Claude API instead |
+| Neo4j, Cypher, ingestion, Streamlit | 1, 2, 4, 5 | None, run locally |
+| Pre-generating scenes/sentences with an open model (Gemma 4 12B) | 2 | About 12 GB in use on each T4 with Gemma 4 12B Q8 (measured 2026-12-23) |
 | Training the tiny character-level transformer for inflection | 3(a) | Small. Should fit on a free T4 in minutes to a few hours (not verified) |
 | Word-difficulty classifier | 3(b) | None, CPU is fine |
 | GNN link prediction | 3(c) | Small to moderate; a free GPU should do |
@@ -52,19 +52,19 @@ For this project a T4 or L4 is enough, so even the paid path should cost little:
 2. Keep **Colab free** and **Lightning AI** as backups when the Kaggle quota runs out.
 3. Make every GPU job a **script plus config**, not notebook-only code, so it runs identically on Kaggle, Colab, Lightning or a paid box, and so the results are reproducible and the repo stays CI-friendly.
 4. Save **checkpoints and outputs** to durable storage often (Kaggle datasets or outputs, Hugging Face Hub, or Google Drive), because free sessions are not persistent and can stop mid-run.
-5. Generate content **once** and cache it in the database. Do not depend on a GPU at runtime for the app. The deployed app should use cached content plus an API model.
+5. Generate content **once** and cache it in the database. Do not depend on a GPU at runtime for the app. The deployed app uses cached content.
 6. Only go paid if free quotas block a milestone. Cheapest first step would be a T4 or L4 on Modal or RunPod.
 
-## Phase 2 generation: open model on GPU vs Claude API
+## Phase 2 generation: what was decided and measured
 
-- **Claude API:** simplest, higher quality, small cost, no GPU needed. Good default for pre-generation of a few thousand scene entries.
-- **Open model on a free GPU (for example a 7B to 8B instruct model via vLLM or Ollama):** free, and lets the project say "fully open and reproducible", but quality is lower and the validation layer will reject more output. This lowers cost but increases the measured hallucination rate, which is itself a result worth reporting.
-- A reasonable plan is to run both and compare, since the comparison feeds the Phase 2 evaluation.
+- **No paid LLM API** (Roberto, 2026-12-14). All content comes from an open model on free Kaggle GPUs.
+- Gemma 4 12B (Q8) with llama.cpp on T4 x2, 32 parallel requests: about 2,000 sentences in 21 to 22 minutes per notebook, and two notebooks run at the same time.
+- **Open question for Phase 4:** the tutor needs a model answering live, and the local machine has no GPU. The part that needs no LLM (spaced repetition, gap exercises made from the stored sentences) can run without solving this.
 
 ## Open checks (not done)
 
 - Confirm current Kaggle, Colab and Lightning limits on their own pages.
-- Test a small training job and an Ollama or vLLM session on Kaggle before committing the plan to them.
+- Test a small training job on Kaggle before committing Phase 3 to it.
 - Check Hugging Face Spaces options for hosting the demo.
 
 ## Sources

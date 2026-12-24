@@ -2,7 +2,7 @@
 Existe para explorar o grafo sem escrever Cypher; chama as mesmas funções do CLI (R10)."""
 import streamlit as st
 
-from lexicity import cli, queries
+from lexicity import cli, grammar, queries, scenes
 
 st.set_page_config(page_title="Lexicity", layout="wide")
 
@@ -21,7 +21,11 @@ with col_word:
     st.subheader("Palavra")
     lemma = st.text_input("Lema em inglês", "kitchen").strip()
     senses = queries.word_info(driver, lemma) if lemma else []
-    if lemma and not senses:
+    notes = grammar.notes(driver, lemma) if lemma else []
+    for n in notes:
+        st.info(f"**{n['title']}** (~{n['level_est']})  \n{n['rule']}  \n✅ {n['right']}  \n❌ {n['wrong']}  \n"
+                f"{n['why']} " + " ".join(f"[Fonte]({s})" for s in n["sources"]))
+    if lemma and not senses and not notes:
         st.info(f"'{lemma}' não está no grafo.")
     other = sorted({s["lemma"] for s in senses} - {lemma})
     if other:
@@ -35,6 +39,8 @@ with col_word:
             f"hiperônimos: {', '.join(s['hypernyms']) or '-'}  \n"
             f"PT: {', '.join(s['pt']) or '-'}"
         )
+        for x in s["examples"]:
+            st.caption(f"{x['text']} / {x['pt']}")
 
 with col_hypo:
     st.subheader("Palavras abaixo de um conceito")
@@ -48,6 +54,15 @@ with col_hypo:
         hide_index=True,
     )
     st.caption(f"{len(rows)} sentidos")
+
+st.divider()
+st.subheader("Cenas")
+scene = st.selectbox("Lugar", list(scenes.SCENES), format_func=lambda s: scenes.SCENES[s]["name"])
+st.dataframe(
+    [{"classe": r["pos"], "palavra": r["lemma"], "nível": queries.fmt_levels(r["cefr"]), "PT": ", ".join(r["pt"]),
+      "frase": r["examples"][0]["text"] if r["examples"] else "-"} for r in queries.scene(driver, scene, level)],
+    hide_index=True,
+)
 
 st.divider()
 st.caption(
