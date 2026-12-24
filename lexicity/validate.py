@@ -1,6 +1,8 @@
 """Validação determinística do conteúdo gerado por LLM contra o grafo (specs/DEFINE.md Fase 2, R5 a R8).
 Existe para que nenhum item gerado chegue ao aluno sem passar pelo léxico, e para medir a taxa de erro."""
 import re
+import unicodedata
+from os.path import commonprefix
 
 from lexicity.queries import clean_pt, lemmas
 
@@ -53,6 +55,21 @@ def pt_status(driver, sense_id: str, pt: str) -> str:
     if not graph_pt:
         return "pt_ausente_no_grafo"
     return "pt_ok" if pt.strip().lower() in graph_pt else "pt_divergente"
+
+
+def _pt_words(text: str) -> list[str]:
+    """Palavras em minúsculas e sem acento e com qu = c, para comparar formas do português (ficar, fique)."""
+    plain = unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
+    return re.findall(r"[a-z]+", plain.replace("qu", "c"))
+
+
+def pt_outside(word_pt: str, pt: str) -> bool:
+    """A tradução da palavra está ausente da tradução da frase? Pega incoerência que o grafo não vê
+    (compromise: frase com "meio-termo", palavra "compromisso"). Só marca: verbo irregular dá alarme falso."""
+    words = [w for w in _pt_words(word_pt) if len(w) > 2] or _pt_words(word_pt)
+    # Mesmo radical = começo igual em 60% da palavra, no máximo 5 letras (demitir / demiti-lo).
+    return not any(len(commonprefix([w, t])) >= min(5, max(2, -(-len(w) * 6 // 10)))
+                   for w in words for t in _pt_words(pt))
 
 
 def _contains(driver, text: str, tokens: list[str], lemma: str) -> bool:

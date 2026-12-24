@@ -103,6 +103,7 @@ def _row(driver, item: dict, defaults: dict) -> dict:
         props |= {k: item[k] for k in ("text", "pt", "word_pt")}
         props |= validate.example(driver, item["sense_id"], item["text"])
         props["pt_status"] = validate.pt_status(driver, item["sense_id"], item["word_pt"])
+        props["pt_fora_da_frase"] = validate.pt_outside(item["word_pt"], item["pt"])
     else:
         props |= {"status": "reprovado", "motivo": "json_invalido", "raw": str(item.get("raw", ""))}
     key = f"{item['sense_id']}|{props['model']}|{props['prompt_version']}"

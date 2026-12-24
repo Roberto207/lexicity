@@ -9,3 +9,4 @@ Cópias baixadas do Kaggle, com a saída de cada execução. São registro: o c�
 | `3_frases_parte1.ipynb`, `4_frases_parte2.ipynb` | as 4.032 frases A1 a B1 |
 | `5_cenas_palavras.ipynb` | palavras das 21 cenas (versão 2, com o prompt corrigido) |
 | `6_cenas_sentidos.ipynb` | sentido de cada palavra das cenas, escolhido numa lista do grafo |
+| `7_frases_b2c2_teste.ipynb` | teste do prompt de frases em 100 sentidos B2 a C2 |

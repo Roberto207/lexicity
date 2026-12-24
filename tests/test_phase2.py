@@ -59,6 +59,15 @@ def test_r8_pt_divergence_is_only_a_flag(driver):
     assert validate.pt_status(driver, KITCHEN, "copa") == "pt_divergente"
 
 
+def test_pt_outside_flags_a_word_translation_the_sentence_does_not_use():
+    assert validate.pt_outside("compromisso", "Eles chegaram a um meio-termo que satisfez ambos os lados.")
+    assert validate.pt_outside("perseguir", "Ela decidiu seguir uma carreira em direito.")
+    assert not validate.pt_outside("lealdade", "A empresa valoriza a lealdade.")
+    assert not validate.pt_outside("demitir", "A empresa teve que demiti-lo.")
+    assert not validate.pt_outside("precisamente", "Descreva os eventos com precisão.")
+    assert not validate.pt_outside("ficar", "Por favor, fique aqui.")
+
+
 def test_scene_anchors_exist(driver):
     ids = [s["anchor"] for s in scenes.SCENES.values()]
     found = driver.execute_query("MATCH (y:Synset) WHERE y.id IN $ids RETURN count(y) AS n", ids=ids).records[0]["n"]
