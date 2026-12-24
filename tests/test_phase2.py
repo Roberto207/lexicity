@@ -1,11 +1,9 @@
 """Testes da Fase 2 (specs/DEFINE.md). Os de banco exigem o grafo da Fase 1 ingerido."""
 import json
-import tomllib
-from pathlib import Path
 
 import pytest
 
-from lexicity import generate, validate
+from lexicity import generate, queries, scenes, validate
 from lexicity.queries import clean_pt, word_info
 
 
@@ -62,10 +60,9 @@ def test_r8_pt_divergence_is_only_a_flag(driver):
 
 
 def test_scene_anchors_exist(driver):
-    scenes = tomllib.loads((Path(__file__).parents[1] / "scenes.toml").read_text())
-    ids = [s["anchor"] for s in scenes.values()]
+    ids = [s["anchor"] for s in scenes.SCENES.values()]
     found = driver.execute_query("MATCH (y:Synset) WHERE y.id IN $ids RETURN count(y) AS n", ids=ids).records[0]["n"]
-    assert len(scenes) == 10 and found == 10
+    assert len(ids) == 21 and found == 21
 
 
 @pytest.fixture
@@ -98,3 +95,28 @@ def test_r12_only_approved_examples_are_shown(driver, loaded):
     shown = lambda word: [x["text"] for s in word_info(driver, word) for x in s["examples"]]
     assert "The milk is in the fridge." in shown("fridge")
     assert "Close the door, please." not in shown("kitchen")
+
+
+def test_r5_r10_r12_scene_items(driver, tmp_path, monkeypatch):
+    review = tmp_path / "revisao.tsv"
+    review.write_text("scene\tpos\tlemma\tmotivo\ncena-de-teste\tnoun\tkitchen\tnão pertence\n", encoding="utf-8")
+    monkeypatch.setattr(scenes, "REVIEW", review)
+    base = {"scene": "cena-de-teste", "pos": "noun"}
+    words, senses = tmp_path / "w.jsonl", tmp_path / "s.jsonl"
+    words.write_text(json.dumps(base | {"words": ["Fridge", "fridge", "colander", "frigdeboard", "sink", "plate", "kitchen"]}), encoding="utf-8")
+    answers = [("fridge", [FRIDGE], 1), ("colander", [COLANDER], 1), ("sink", [KITCHEN], 0), ("plate", [KITCHEN], 7), ("kitchen", [KITCHEN], 1)]
+    senses.write_text("\n".join(json.dumps(base | {"lemma": l, "sense_ids": i, "choice": c}) for l, i, c in answers), encoding="utf-8")
+    try:
+        for _ in range(2):  # recarregar troca o conteúdo, não duplica
+            got = scenes.load(driver, words, senses)
+        assert {status for _, _, status in got} == {
+            "aprovado", "sem_nivel", "fora_do_lexico", "sem_sentido_na_cena", "sentido_invalido", "fora_da_cena"}
+        assert [r["lemma"] for r in queries.scene(driver, "cena-de-teste")] == ["colander", "fridge"]
+    finally:
+        driver.execute_query("MATCH (c:Scene {id: 'cena-de-teste'}) OPTIONAL MATCH (c)-[:HAS_ITEM]->(i) DETACH DELETE c, i")
+
+
+def test_scene_candidates_keep_only_the_part_of_speech(driver):
+    assert FRIDGE in [c["id"] for c in scenes.candidates(driver, "fridge", "noun")]
+    assert scenes.candidates(driver, "fridge", "verb") == []
+    assert len(scenes.candidates(driver, "break", "verb")) == scenes.MAX_SENSES

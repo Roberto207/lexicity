@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import generate, ingest, queries
+from lexicity import generate, ingest, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -35,10 +35,22 @@ def main() -> None:
     p_gen = sub.add_parser("generate", help="frases de exemplo por LLM, em duas etapas (Kaggle)")
     gen = p_gen.add_subparsers(dest="step", required=True)
     p_exp = gen.add_parser("export", help="monta o arquivo que roda no Kaggle")
+    p_exp.add_argument("--scenes", action="store_true", help="só os sentidos das cenas que ainda não têm frase")
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
+    p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
+    sc = p_sc.add_subparsers(dest="step", required=True)
+    sc.add_parser("words", help="monta o arquivo do Kaggle que propõe as palavras")
+    p_sen = sc.add_parser("senses", help="monta o arquivo do Kaggle que escolhe o sentido")
+    p_sen.add_argument("words", type=Path, help="saída da etapa words")
+    p_sl = sc.add_parser("load", help="valida e grava as cenas no grafo")
+    p_sl.add_argument("words", type=Path)
+    p_sl.add_argument("senses", type=Path)
+    p_show = sub.add_parser("scene", help="palavras de uma cena")
+    p_show.add_argument("id", choices=list(scenes.SCENES))
+    p_show.add_argument("--max-level", default="C2", choices=queries.LEVELS)
     args = parser.parse_args()
 
     if args.cmd == "download":
@@ -48,14 +60,24 @@ def main() -> None:
         if args.cmd == "ingest":
             ingest.ingest(d)
         elif args.cmd == "generate" and args.step == "export":
-            senses = generate.targets(d)[: args.limit]
-            generate.build_script(senses, generate.GEMMA, generate.BUILD)
+            senses = generate.targets(d, *[generate.Q_SCENE_TARGETS] * args.scenes)[: args.limit]
+            generate.build_script(generate.example_items(senses), generate.GEMMA, generate.BUILD)
             print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
         elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
         elif args.cmd == "generate":
             generate.report(d)
             print(f"gravados {generate.REPORT} e {generate.AUDIT}")
+        elif args.cmd == "scenes" and args.step == "load":
+            for (scene, pos, status), n in sorted(scenes.load(d, args.words, args.senses).items()):
+                print(f"{scene:<18} {pos:<5} {status:<20} {n}")
+        elif args.cmd == "scenes":
+            out = generate.BUILD.with_name(f"kaggle_scene_{args.step}.py")
+            n = scenes.build_words(out) if args.step == "words" else scenes.build_senses(d, args.words, out)
+            print(f"{n} pedidos; importe no Kaggle: {out}")
+        elif args.cmd == "scene":
+            for r in queries.scene(d, args.id, args.max_level):
+                print(f"{r['pos']}  {r['lemma']:<20} {queries.fmt_levels(r['cefr']):<10} {', '.join(r['pt']) or '-'}")
         elif args.cmd == "word":
             senses = queries.word_info(d, args.lemma)
             if not senses:

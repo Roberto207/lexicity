@@ -1,24 +1,22 @@
-# Geração no Kaggle (T4 x2, internet ligada): baixa o llama.cpp, roda cada modelo de MODELS nos SENSES
-# e grava /kaggle/working/<modelo>.jsonl. PROMPT, PROMPT_VERSION, MODELS e SENSES vêm do cabeçalho
-# montado por lexicity/generate.py (usado pelo piloto e pelo lote).
+# Geração no Kaggle (T4 x2, internet ligada): baixa o llama.cpp, roda cada modelo de MODELS nos ITEMS
+# e grava /kaggle/working/<modelo>.jsonl. As variáveis em maiúsculas vêm do cabeçalho
+# montado por lexicity/generate.py (serve às frases, às cenas e ao piloto).
 #
 # Sozinho este arquivo não roda: build_script() escreve antes dele, no mesmo arquivo, as variáveis
-#   PROMPT          instruções ao modelo, iguais para todos os itens (pilot/prompt.txt)
-#   PROMPT_VERSION  hash do PROMPT, para saber com qual texto cada frase foi gerada
+#   PROMPT          instruções ao modelo, iguais para todos os itens (pilot/prompt*.txt)
+#   PROMPT_VERSION  hash do PROMPT, para saber com qual texto cada item foi gerado
 #   MODELS          nome -> (repositório no Hugging Face, arquivo GGUF, commit)
-#   SENSES          lista de sentidos tirada do grafo: sense_id, lemma, pos, definition, cefr
+#   ITEMS           pedidos: key (identifica o item e volta na saída), user (texto) e, às vezes, schema
+#   SCHEMA          formato obrigatório da resposta, usado quando o item não traz o seu
+#   TEMPERATURE, MAX_TOKENS
 # Os dados vão embutidos porque o Kaggle não tem acesso ao Neo4j local.
 #
 # Ordem de execução: (1) baixa o llama.cpp; (2) para cada modelo, sobe um servidor HTTP local com ele
-# na GPU; (3) manda um pedido por sentido, SLOTS de cada vez; (4) grava uma linha JSON por resposta.
+# na GPU; (3) manda um pedido por item, SLOTS de cada vez; (4) grava uma linha JSON por resposta.
 import json, os, subprocess, time, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import hf_hub_download
 
-# Formato obrigatório da resposta: um objeto só com três strings (frase, tradução, palavra em PT).
-# O llama-server bloqueia, token a token, o que sairia desse formato. Garante a forma, não o conteúdo.
-SCHEMA = {"type": "object", "additionalProperties": False, "required": ["text", "pt", "word_pt"],
-          "properties": {k: {"type": "string"} for k in ("text", "pt", "word_pt")}}
 URL = "http://127.0.0.1:8080"  # o servidor roda na própria máquina do Kaggle
 # Pedidos simultâneos. Medido em 23/12 com o Gemma, 200 itens, T4 x2: 4 vagas = 349 s, 8 = 209 s,
 # 16 = 147 s, 32 = 127 s (11,7 GB por GPU). Nenhuma resposta saiu sem JSON válido.
@@ -49,26 +47,27 @@ print(devices.stdout, devices.stderr[-2000:], flush=True)
 assert "CUDA" in devices.stdout, "o binário não enxerga a GPU"
 
 # ----- 2. um pedido ao modelo -----
-def generate(sense):
-    """Pede ao modelo a frase de um sentido e devolve o item gerado, com o sense_id e os tokens gastos.
+def generate(item):
+    """Manda um pedido ao modelo e devolve a resposta junto com a key do item e os tokens gastos.
     É a unidade de trabalho do lote, e nunca levanta exceção de rede ou de JSON para não derrubá-lo."""
-    # "system" é a instrução fixa; "user" são os dados deste sentido.
-    user = f"lemma: {sense['lemma']}\npart of speech: {sense['pos']}\ndefinition: {sense['definition']}\nCEFR level: {sense['cefr']}"
+    # O llama-server bloqueia, token a token, o que sairia do schema. Garante a forma, não o conteúdo.
+    schema = item.get("schema") or SCHEMA
+    # "system" é a instrução fixa; "user" são os dados deste item.
     # temperature: quanto o sorteio do próximo token se afasta do mais provável; seed: fixa o sorteio;
-    # max_tokens: teto da resposta; response_format: aplica o SCHEMA.
-    body = {"messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": user}],
-            "temperature": 0.7, "seed": 42, "max_tokens": 300,
-            "response_format": {"type": "json_schema", "json_schema": {"name": "example", "strict": True, "schema": SCHEMA}}}
+    # max_tokens: teto da resposta; response_format: aplica o schema.
+    body = {"messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": item["user"]}],
+            "temperature": TEMPERATURE, "seed": 42, "max_tokens": MAX_TOKENS,
+            "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}}
     # Mesmo formato da API da OpenAI, que o llama-server imita.
     req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
     tokens, content = 0, ""
     try:  # um pedido que falha vira item reprovado na carga, sem derrubar o lote inteiro
         reply = json.load(urllib.request.urlopen(req, timeout=600))
         content, tokens = reply["choices"][0]["message"]["content"], reply["usage"]["completion_tokens"]
-        item = json.loads(content)  # vira {"text": ..., "pt": ..., "word_pt": ...}
+        answer = json.loads(content)
     except (OSError, ValueError) as e:
-        item = {"raw": content or repr(e)}
-    return {"sense_id": sense["sense_id"], "tokens": tokens, **item}
+        answer = {"raw": content or repr(e)}
+    return {**item["key"], "tokens": tokens, **answer}
 
 # ----- 3. um modelo por vez -----
 for name, (repo, file, revision) in MODELS.items():
@@ -106,9 +105,9 @@ for name, (repo, file, revision) in MODELS.items():
         provenance = {"model": name, "model_revision": revision, "prompt_version": PROMPT_VERSION, "run_id": RUN_ID}
         # Cada item é gravado assim que chega: uma sessão interrompida não perde o que já saiu.
         # Uma thread por vaga (-np): SLOTS pedidos em andamento. pool.map devolve os resultados
-        # na ordem de SENSES, então um item lento segura a gravação dos que vêm depois dele.
+        # na ordem de ITEMS, então um item lento segura a gravação dos que vêm depois dele.
         with ThreadPoolExecutor(SLOTS) as pool, open(f"/kaggle/working/{name}.jsonl", "w") as f:
-            for item in pool.map(generate, SENSES):
+            for item in pool.map(generate, ITEMS):
                 # |= junta dicionários: o item ganha os campos de proveniência e a hora (UTC).
                 item |= provenance | {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
                 items.append(item)

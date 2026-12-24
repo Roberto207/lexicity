@@ -7,6 +7,7 @@ import uuid
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 from lexicity import validate
 
@@ -20,11 +21,32 @@ CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já va
 GEMMA = {"gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf",
                             "fc034cfff751157913579611efad8462ac1be606")}
 
+
+class Task(NamedTuple):
+    """O que muda de uma tarefa de LLM para outra; existe para o prompt, a temperatura e o formato
+    ficarem num lugar só, fora do código que chama o modelo."""
+    prompt: str  # arquivo em pilot/
+    temperature: float
+    max_tokens: int
+    schema: dict | None  # None quando cada item traz o seu
+
+
+EXAMPLE = Task("prompt.txt", 0.7, 300, {
+    "type": "object", "additionalProperties": False, "required": ["text", "pt", "word_pt"],
+    "properties": {k: {"type": "string"} for k in ("text", "pt", "word_pt")}})
+
 Q_TARGETS = """
 MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
 WHERE any(l IN s.cefr WHERE l <= 'B1')
 RETURN s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
 ORDER BY s.id
+"""
+# Sentidos que entraram numa cena e ainda não têm frase (B2 a C2 e os sem nível).
+Q_SCENE_TARGETS = """
+MATCH (i:SceneItem)-[:OF_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset), (w:Word)-[:HAS_SENSE]->(s)
+WHERE i.status IN ['aprovado', 'sem_nivel'] AND NOT EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
+RETURN DISTINCT s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
+ORDER BY sense_id
 """
 Q_CONSTRAINT = "CREATE CONSTRAINT example_id IF NOT EXISTS FOR (n:Example) REQUIRE n.id IS UNIQUE"
 Q_EXAMPLES = """
@@ -44,23 +66,31 @@ RETURN x {.*} AS x, w.lemma AS lemma, y.definition AS definition ORDER BY x.id
 """
 
 
-def prompt_version() -> str:
+def prompt_version(task: Task = EXAMPLE) -> str:
     """Identifica o texto do prompt que gerou um item (R10), para saber o que refazer se ele mudar."""
-    return hashlib.sha256((PILOT / "prompt.txt").read_text(encoding="utf-8").encode()).hexdigest()[:12]
+    return hashlib.sha256((PILOT / task.prompt).read_text(encoding="utf-8").encode()).hexdigest()[:12]
 
 
-def targets(driver) -> list[dict]:
-    """Sentidos A1 a B1, os que recebem frase (R9); o nível mandado ao LLM é o mais baixo do sentido."""
-    rows = [r.data() for r in driver.execute_query(Q_TARGETS, routing_="r").records]
+def targets(driver, query: str = Q_TARGETS) -> list[dict]:
+    """Sentidos que recebem frase (R9): A1 a B1, ou os das cenas; o nível mandado ao LLM é o mais baixo.
+    Sentido sem nível pede vocabulário de A2, sem gravar isso como nível dele."""
+    rows = [r.data() for r in driver.execute_query(query, routing_="r").records]
     for r in rows:
-        r["cefr"] = min(r["cefr"])
+        r["cefr"] = min(r["cefr"]) if r["cefr"] else "unrated, write for A2"
     return rows
 
 
-def build_script(senses: list[dict], models: dict, path: Path) -> None:
+def example_items(senses: list[dict]) -> list[dict]:
+    """Um pedido de frase por sentido, no formato que o código do Kaggle espera."""
+    return [{"key": {"sense_id": s["sense_id"]}, "user": f"lemma: {s['lemma']}\npart of speech: {s['pos']}\n"
+             f"definition: {s['definition']}\nCEFR level: {s['cefr']}"} for s in senses]
+
+
+def build_script(items: list[dict], models: dict, path: Path, task: Task = EXAMPLE) -> None:
     """Monta o arquivo único que sobe para o Kaggle: prompt, itens e modelos à frente do código de GPU."""
-    header = (f"PROMPT = {(PILOT / 'prompt.txt').read_text(encoding='utf-8')!r}\n"
-              f"PROMPT_VERSION = {prompt_version()!r}\nMODELS = {models!r}\nSENSES = {senses!r}\n")
+    header = (f"PROMPT = {(PILOT / task.prompt).read_text(encoding='utf-8')!r}\n"
+              f"PROMPT_VERSION = {prompt_version(task)!r}\nTEMPERATURE = {task.temperature}\nMAX_TOKENS = {task.max_tokens}\n"
+              f"SCHEMA = {task.schema!r}\nMODELS = {models!r}\nITEMS = {items!r}\n")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(header + (PILOT / "kaggle_body.py").read_text(encoding="utf-8"), encoding="utf-8")
 

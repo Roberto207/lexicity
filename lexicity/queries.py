@@ -65,6 +65,18 @@ RETURN nivel, count(*) AS sentidos ORDER BY nivel
 """
 
 
+Q_SCENE = """
+MATCH (:Scene {id: $scene})-[:HAS_ITEM]->(i:SceneItem)-[:OF_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
+WHERE i.status IN ['aprovado', 'sem_nivel'] AND (s.cefr IS NULL OR any(l IN s.cefr WHERE l <= $max_level))
+RETURN i.lemma AS lemma, i.pos AS pos, s.id AS sense_id, s.cefr AS cefr, y.definition AS definition,
+       EXISTS { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {lang: 'en'}) WHERE e.lemma =~ '[A-Z].*' } AS proper,
+       COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'}) RETURN DISTINCT p.lemma } AS pt,
+       COLLECT { MATCH (s)<-[:ILLUSTRATES]-(x:Example {status: 'aprovado'})
+                 RETURN x {.text, .pt, .word_pt} ORDER BY x.at DESC LIMIT 1 } AS examples
+ORDER BY pos, lemma
+"""
+
+
 def clean_pt(lemmas: list[str], proper: bool) -> list[str]:
     """Lemas PT para exibição: sem duplicata de caixa e sem maiúscula indevida (Fase 2, R1).
     Existe porque 13% dos lemas do OpenWN-PT vêm capitalizados; o grafo mantém o original (R2)."""
@@ -127,6 +139,13 @@ def hyponyms(driver, synset_id: str, depth: int, max_level: str) -> list[dict]:
     records, _, _ = driver.execute_query(
         Q_HYPONYMS.format(depth=depth), root=synset_id, max_level=max_level, routing_="r"
     )
+    return [_with_clean_pt(r) for r in records]
+
+
+def scene(driver, scene_id: str, max_level: str = "C2") -> list[dict]:
+    """Vocabulário de uma cena para exibir: só itens válidos (R12), com PT e uma frase quando houver.
+    Palavra sem nível CEFR aparece sempre, porque o arquivo de CEFR omite palavras básicas como computer."""
+    records, _, _ = driver.execute_query(Q_SCENE, scene=scene_id, max_level=max_level, routing_="r")
     return [_with_clean_pt(r) for r in records]
 
 

@@ -13,5 +13,5 @@ with cli.driver() as d:
     rows = generate.targets(d)
 sample = random.Random(42).sample(rows, 100)
 (HERE / "out/senses.jsonl").write_text("".join(json.dumps(r) + "\n" for r in sample), encoding="utf-8")
-generate.build_script(sample, MODELS, HERE / "out/kaggle_pilot.py")
+generate.build_script(generate.example_items(sample), MODELS, HERE / "out/kaggle_pilot.py")
 print(len(rows), "sentidos A1-B1; amostra de", len(sample))

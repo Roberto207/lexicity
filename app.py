@@ -2,7 +2,7 @@
 Existe para explorar o grafo sem escrever Cypher; chama as mesmas funções do CLI (R10)."""
 import streamlit as st
 
-from lexicity import cli, queries
+from lexicity import cli, queries, scenes
 
 st.set_page_config(page_title="Lexicity", layout="wide")
 
@@ -50,6 +50,15 @@ with col_hypo:
         hide_index=True,
     )
     st.caption(f"{len(rows)} sentidos")
+
+st.divider()
+st.subheader("Cenas")
+scene = st.selectbox("Lugar", list(scenes.SCENES), format_func=lambda s: scenes.SCENES[s]["name"])
+st.dataframe(
+    [{"classe": r["pos"], "palavra": r["lemma"], "nível": queries.fmt_levels(r["cefr"]), "PT": ", ".join(r["pt"]),
+      "frase": r["examples"][0]["text"] if r["examples"] else "-"} for r in queries.scene(driver, scene, level)],
+    hide_index=True,
+)
 
 st.divider()
 st.caption(

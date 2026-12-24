@@ -16,7 +16,7 @@
 ## Modelo do grafo (acréscimos)
 
 ```
-(:Scene {id, name, anchor})-[:HAS_ITEM {status, model, prompt_version, run_id, at}]->(:Sense)
+(:Scene {id, name, anchor})-[:HAS_ITEM]->(:SceneItem {lemma, pos, status, motivo, model, prompt_version, run_id, at})-[:OF_SENSE]->(:Sense)
 (:Example {id, text, pt, status, motivo, acima_do_nivel, model, prompt_version, run_id, at})-[:ILLUSTRATES]->(:Sense)
 ```
 
@@ -75,7 +75,7 @@ O sentido é escolhido pelo LLM numa lista fechada do grafo (grounding), em vez 
 | Piloto de modelo | Gemma 4 12B escolhido | `eval/fase2_piloto.md`, `eval/fase2_leitura_humana.md` |
 | 3a. Frases (R9, R10, R12) | Entregue: 4.032 itens, 99,2% aprovados | `lexicity/generate.py`, `eval/fase2_validacao.md` |
 | 3b. Relatório (R11) | Entregue, com auditoria parcial por pessoa | `eval/fase2_validacao.md` |
-| 3c. Cenas (R9) | Não começou | prompt novo, testar antes |
+| 3c. Cenas (R9) | Código pronto; prompts ainda não rodados no Gemma | `lexicity/scenes.py`, `scenes.toml` (21 cenas) |
 
 **Decisão (Roberto, 2026-12-14): não usaremos API paga de LLM.**
 

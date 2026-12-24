@@ -26,16 +26,16 @@ Evidência que define o desenho:
 
 ### Validação de conteúdo gerado (sem LLM)
 
-- **R5.** QUANDO um item de cena proposto for validado ENTÃO o sistema DEVE classificá-lo como `aprovado`, `fora_do_lexico` (lema inexistente mesmo após lematização), `sentido_invalido` (sentido escolhido não pertence ao lema) ou `sem_nivel` (sentido sem CEFR).
+- **R5.** QUANDO um item de cena proposto for validado ENTÃO o sistema DEVE classificá-lo como `aprovado`, `fora_do_lexico` (lema inexistente mesmo após lematização), `sentido_invalido` (sentido escolhido não pertence ao lema) `sem_nivel` (sentido sem CEFR), `sem_sentido_na_cena` (o LLM respondeu que nenhum sentido do grafo serve) ou `fora_da_cena` (retirado na revisão). `sem_nivel` é exibido: o arquivo de CEFR omite palavras básicas como `computer` e `animal`.
 - **R6.** QUANDO uma frase de exemplo for validada ENTÃO o sistema DEVE reprová-la SE ela não contiver o lema do sentido nem uma forma flexionada dele, ou SE tiver mais de 20 palavras.
 - **R7.** QUANDO uma frase de exemplo for validada ENTÃO o sistema DEVE registrar a fração das palavras de conteúdo da frase com nível CEFR acima do nível do sentido, sem reprovar por isso.
 - **R8.** SE a tradução PT proposta para um sentido não estiver entre os lemas PT normalizados do synset ENTÃO o sistema DEVE marcá-la `pt_divergente`, e NÃO DEVE contá-la como alucinação sem auditoria manual. SE o synset não tiver nenhum lema PT ENTÃO o sistema DEVE marcá-la `pt_ausente_no_grafo` (22% dos sentidos com CEFR), separada da divergência.
 
 ### Geração (depende do LLM)
 
-- **R9.** QUANDO a geração rodar ENTÃO o sistema DEVE propor vocabulário para cada cena de `scenes.toml` e uma frase de exemplo com tradução PT para cada sentido A1 a B1 (4.032 sentidos).
+- **R9.** QUANDO a geração rodar ENTÃO o sistema DEVE propor vocabulário para cada cena de `scenes.toml` (ao menos 30 substantivos e 30 verbos), uma frase de exemplo para cada sentido das cenas que não tiver, e uma frase de exemplo com tradução PT para cada sentido A1 a B1 (4.032 sentidos).
 - **R10.** O sistema DEVE gravar todo item gerado no grafo com modelo, versão do prompt, `run_id`, data e status de validação.
-- **R11.** QUANDO a geração terminar ENTÃO o sistema DEVE gravar `eval/fase2_validacao.md` com a taxa de cada status de R5 a R8, e a taxa de `pt_divergente` corrigida por uma auditoria manual de 50 itens sorteados.
+- **R11.** QUANDO a geração terminar ENTÃO o sistema DEVE gravar `eval/fase2_validacao.md` com a taxa de cada status de R5 a R8, e a taxa de `pt_divergente` corrigida por uma auditoria de 50 itens sorteados. Por decisão de Roberto (2026-12-23), as auditorias passam a ser feitas pelo Claude; todo relatório DEVE dizer quem auditou e não chamar isso de avaliação humana.
 - **R12.** SE um item gerado for reprovado ENTÃO o sistema NÃO DEVE exibi-lo nas consultas nem no Streamlit.
 
 ## DEVE / NÃO DEVE

@@ -24,6 +24,10 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 # Phase 2 example sentences: export runs on a Kaggle GPU (T4 x2, internet on), load validates the result
 .venv/bin/lexicity generate export            # writes data/kaggle_generate.py
 .venv/bin/lexicity generate load FILE.jsonl   # validates against the graph and stores every item
+.venv/bin/lexicity scenes words                # scene vocabulary: Kaggle file that proposes words
+.venv/bin/lexicity scenes senses WORDS.jsonl   # Kaggle file that picks each word's sense from the graph
+.venv/bin/lexicity scenes load WORDS.jsonl SENSES.jsonl && .venv/bin/lexicity generate export --scenes
+.venv/bin/lexicity scene kitchen --max-level B1
 .venv/bin/lexicity generate report            # status rates and the manual audit sample, in eval/
 .venv/bin/streamlit run app.py    # the same two queries in a page
 .venv/bin/pytest -q               # acceptance tests (add -m "not slow" to skip the re-ingest test)
