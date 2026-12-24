@@ -1,8 +1,8 @@
 # Fase 2: validação do conteúdo gerado
 
-Gerado por `lexicity generate report`. 11295 frases, modelo `gemma-4-12b-q8`, revisão `fc034cfff751157913579611efad8462ac1be606`, prompt `e8b1da76fb8d`.
+Gerado por `lexicity generate report`. 11401 frases, modelo `gemma-4-12b-q8`, revisão `fc034cfff751157913579611efad8462ac1be606`, prompt `e8b1da76fb8d`.
 
-**Quem revisou:** as cenas, as palavras novas e as frases de B2 a C2 foram revisadas pelo Claude, não por uma pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.
+**Quem revisou:** as cenas, as palavras novas e uma amostra de 100 frases de B2 a C2 foram revisadas pelo Claude, não por uma pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.
 
 ## Frases A1 a B1: 4032
 
@@ -52,29 +52,27 @@ Fração média de palavras acima do nível: 14.5%.
 
 Fração média de palavras acima do nível: 1.5%.
 
-## Frases sem nível (cenas e palavras novas): 651
+## Frases sem nível (cenas e palavras novas): 757
 
 | Frase | Itens | % |
 |---|---|---|
-| `aprovado` | 646 | 99.2% |
-| `reprovado` | 5 | 0.8% |
+| `aprovado` | 750 | 99.1% |
+| `reprovado` | 7 | 0.9% |
 
 | Motivo da reprovação | Itens | % |
 |---|---|---|
-| `sem_o_lema` | 5 | 0.8% |
+| `sem_o_lema` | 7 | 0.9% |
 
 | Tradução da palavra no grafo | Itens | % |
 |---|---|---|
-| `pt_ok` | 317 | 48.7% |
-| `pt_ausente_no_grafo` | 194 | 29.8% |
-| `pt_divergente` | 140 | 21.5% |
+| `pt_ok` | 385 | 50.9% |
+| `pt_ausente_no_grafo` | 194 | 25.6% |
+| `pt_divergente` | 178 | 23.5% |
 
 | Tradução da palavra fora da frase | Itens | % |
 |---|---|---|
-| `False` | 607 | 93.2% |
-| `True` | 44 | 6.8% |
-
-Fração média de palavras acima do nível: 0.0%.
+| `False` | 699 | 92.3% |
+| `True` | 58 | 7.7% |
 
 ## Como ler
 
@@ -82,7 +80,7 @@ Fração média de palavras acima do nível: 0.0%.
 - `pt_fora_da_frase` verdadeiro quase sempre é sinônimo; serve para achar incoerências, não para reprovar.
 - A fração acima do nível superestima: o nível de cada palavra é o menor entre os sentidos dela.
 - O validador não confere se a frase usa o sentido certo; isso só a leitura mostra.
-- Frases repetidas: 310 textos servem a mais de um sentido (655 itens).
+- Frases repetidas: 311 textos servem a mais de um sentido (657 itens).
 
 ## Cenas: 21, com 1685 itens
 
@@ -119,7 +117,7 @@ Feita pelo **Claude, não por uma pessoa**, em 2026-12-23. Os 100 itens foram so
 | leve | 13 |
 | sério | 5 |
 
-Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo de 95%): algo entre 120 e 820 das 7.263 frases. O validador aprovou quase todos esses casos, porque ele confere a presença da palavra, não o sentido.
+Com 5 em 100, a taxa real de erro sério fica entre cerca de 2% e 11% (intervalo de 95%): algo entre 120 e 820 das 7.263 frases. O validador aprovou os 5, porque ele confere a presença da palavra, não o sentido.
 
 | # | Palavra | Nível | Validador | Leitura | Frase | Observação |
 |---|---|---|---|---|---|---|

@@ -41,3 +41,10 @@ O pacote Python `cmudict` não entra: a licença dele é GPL-3.0.
 `pytest -q`, a consulta de campos vazios (0) e a leitura de todos os itens novos, o CI verde e a 2b descrita no README, no guia e no `DESIGN.md`.
 
 **Conferência independente (2026-12-23):** um subagente que não escreveu a spec achou um erro sério (sigla lida como palavra: `a NATO member`), sete notas com fonte incompleta ou regra larga demais e cinco lacunas na spec. Todas foram corrigidas nesta versão.
+
+## Resultado (2026-12-23)
+
+- 14 notas no grafo, nenhuma com campo vazio.
+- 106 palavras novas (50 verbos, 20 substantivos, 18 conjunções, 11 preposições, 7 expressões adverbiais), escritas pelo Haiku e lidas uma a uma pelo Claude, que corrigiu 12. O erro mais grave era `even though` traduzido como "mesmo que". O campo `ref` de cada entrada é o título da página do Wiktionary.
+- 106 frases, também lidas pelo Claude: 2 com erro sério (`provided that` diz "emprestar meu carro" onde o certo é "pegar meu carro emprestado"; `when pigs fly` foi usada fora de lugar e traduzida ao pé da letra) e cerca de 5 com defeito leve.
+- O validador reprovou 2 frases corretas (`put his mistake down to`, `off the top of my head`), porque não aceita palavra no meio da expressão nem troca do possessivo.
