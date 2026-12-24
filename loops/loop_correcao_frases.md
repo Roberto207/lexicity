@@ -1,6 +1,6 @@
 # Loop: corrigir as frases com sentido errado
 
-**Status:** parado (nenhum juiz gratuito atinge o C2, em 2026-12-24); aguarda decisão do Roberto
+**Status:** em andamento
 **Uso do plano:** início 57% da janela de 5 h | fim -
 **Spec:** [CORRECAO_FRASES.md](../specs/CORRECAO_FRASES.md)
 
@@ -11,7 +11,7 @@
 **Critérios**
 
 - [x] C1 (essencial) QUANDO os dois notebooks do juiz terminarem ENTÃO cada juiz DEVE ter uma resposta para cada um dos 11.433 itens de `data/juiz_itens.jsonl`. | prova: contagem por juiz e de respostas sem JSON
-- [x] C2 (essencial) A regra de suspeita escolhida DEVE marcar ao menos 12 dos 16 erros sérios e no máximo 20% das frases boas de `eval/frases_lidas.tsv`. | prova: tabela com cada combinação. **Se nenhuma passar, paro e trago os números**
+- [x] C2 (essencial) A regra de suspeita escolhida DEVE marcar ao menos 10 dos 16 erros sérios (eram 12; o Roberto baixou em 2026-12-24) e no máximo 20% das frases boas de `eval/frases_lidas.tsv`. | prova: tabela com cada combinação. **Se nenhuma passar, paro e trago os números**
 - [ ] C3 (essencial) QUANDO uma frase for suspeita ENTÃO ela DEVE ser regenerada e julgada de novo; se falhar outra vez, DEVE receber status `suspeito`. | prova: contagem por status
 - [ ] C4 (essencial) Frase `suspeito` NÃO DEVE aparecer na linha de comando nem no app. | prova: teste automático
 - [x] C5 (essencial) As frases com erro sério já lidas DEVEM estar corrigidas em `correcoes_frases.jsonl` e no grafo, e sobreviver a uma recarga. | prova: consulta e teste
@@ -27,9 +27,9 @@
 
 ## Estado
 
-Voltas: 6/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
+Voltas: 7/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 
-**Próximo passo:** o Roberto decide entre aceitar os dois juízes do Kaggle (10 de 16) ou gastar plano com o Sonnet (15 de 16). A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
+**Próximo passo:** baixar a saída de `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (Kaggle) e marcar as suspeitas: qualquer aviso de qualquer um dos dois juízes. A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
 
 **Bloqueados:** nenhum; C3, C4 e C7 esperam o julgamento do lote.
 
@@ -41,3 +41,4 @@ Voltas: 6/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 4. C2 | Sonnet leu as 306 frases sem ver os rótulos | sonnet, esforço médio | prova: marcando `leve` e `serio`, 15 de 16 sérios e 14,3% das boas (40 de 280) | teste autorizado pelo Roberto em 2026-12-24
 5. C2 | o Roberto pediu Kaggle no lugar do Sonnet, para não gastar o plano: novo pedido do juiz (mostra o sentido pretendido e confere a classe) e modelos maiores (Gemma 4 26B, Qwen 3.6 35B), só nas 305 frases lidas distintas | direto | prova: 38 testes passam, notebook enviado | o teste do Sonnet tinha mudado modelo e pedido juntos, então falta saber qual dos dois ajudou
 6. C2 | mediu Qwen 3.6 35B e Gemma 4 26B no Kaggle; o Gemma só coube com 16 vagas | direto | prova: 9 e 8 de 16; os dois juntos, 10 de 16 com 19,0% das boas | C2 só é cumprido pelo Sonnet; não baixei a meta
+7. C1, C2 | meta do juiz baixada pelo Roberto para 10 de 16; lote montado com Qwen 3.6 35B e Gemma 4 26B | direto | prova: 10 de 16 e 19,0% das boas na calibração | regra adotada: suspeita se qualquer juiz apontar algo

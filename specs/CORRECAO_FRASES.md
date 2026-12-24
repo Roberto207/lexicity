@@ -1,6 +1,6 @@
 # Correção das frases com sentido errado
 
-**Status:** aguarda decisão sobre o juiz do lote (2026-12-24) | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
+**Status:** julgando o lote no Kaggle (2026-12-24) | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
 
 ## Problema
 
@@ -45,7 +45,7 @@ O único que escapou foi `monitor`. Parte das 13 boas que ele chamou de `serio` 
 |---|---|---|---|
 | Qwen 3.6 35B | 9 | 15,8% | 317 s |
 | Gemma 4 26B | 8 | 9,7% | cerca de 1,7 s por frase |
-| qualquer um dos dois | 10 | 19,0% | - |
+| qualquer um dos dois (**adotada**) | 10 | 19,0% | - |
 
 Juntar também os juízes da rodada 1 chega no máximo a 11, já acima de 20% das boas.
 
