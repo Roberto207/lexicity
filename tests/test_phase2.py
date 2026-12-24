@@ -99,12 +99,14 @@ def test_r12_only_approved_examples_are_shown(driver, loaded):
 
 def test_r5_r10_r12_scene_items(driver, tmp_path, monkeypatch):
     review = tmp_path / "revisao.tsv"
-    review.write_text("scene\tpos\tlemma\tmotivo\ncena-de-teste\tnoun\tkitchen\tnão pertence\n", encoding="utf-8")
+    review.write_text("scene\tpos\tlemma\tsentido\tmotivo\ncena-de-teste\tnoun\tkitchen\t\tnão pertence\n"
+                      f"cena-de-teste\tnoun\tplate\t-\tsentido errado\ncena-de-teste\tnoun\tfridge\t{FRIDGE}\tcorrigido\n"
+                      f"cena-de-teste\tnoun\tcolander\t{COLANDER}\tacrescentado\n", encoding="utf-8")
     monkeypatch.setattr(scenes, "REVIEW", review)
     base = {"scene": "cena-de-teste", "pos": "noun"}
     words, senses = tmp_path / "w.jsonl", tmp_path / "s.jsonl"
-    words.write_text(json.dumps(base | {"words": ["Fridge", "fridge", "colander", "frigdeboard", "sink", "plate", "kitchen"]}), encoding="utf-8")
-    answers = [("fridge", [FRIDGE], 1), ("colander", [COLANDER], 1), ("sink", [KITCHEN], 0), ("plate", [KITCHEN], 7), ("kitchen", [KITCHEN], 1)]
+    words.write_text(json.dumps(base | {"words": ["Fridge", "fridge", "frigdeboard", "sink", "plate", "kitchen", "oven"]}), encoding="utf-8")
+    answers = [("fridge", [KITCHEN], 1), ("sink", [KITCHEN], 0), ("plate", [KITCHEN], 1), ("oven", [KITCHEN], 7), ("kitchen", [KITCHEN], 1)]
     senses.write_text("\n".join(json.dumps(base | {"lemma": l, "sense_ids": i, "choice": c}) for l, i, c in answers), encoding="utf-8")
     try:
         for _ in range(2):  # recarregar troca o conteúdo, não duplica

@@ -16,7 +16,7 @@ from lexicity.queries import lemmas
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = tomllib.loads((ROOT / "scenes.toml").read_text(encoding="utf-8"))
-REVIEW = ROOT / "eval" / "fase2_cenas_revisao.tsv"  # palavras que não pertencem à cena: scene, pos, lemma, motivo
+REVIEW = ROOT / "eval" / "fase2_cenas_revisao.tsv"  # revisão: scene, pos, lemma, sentido, motivo (ver load)
 EXTRA = ROOT / "lexico_extra.jsonl"  # palavras que o WordNet não tem: scenes, pos, lemma, definition, pt, hypernym, cefr_est, model
 POS = {"noun": "n", "verb": "v"}
 ASKED = {"noun": 45, "verb": 35}  # pedidos por cena; a meta é sobrarem ao menos 30 de cada (R9)
@@ -165,30 +165,37 @@ def _status(driver, lemma: str, answer: dict | None) -> tuple[str, str | None]:
 
 def load(driver, words: Path, senses: Path) -> Counter:
     """Valida e grava as cenas (R10), trocando o conteúdo anterior das cenas presentes no arquivo.
-    A revisão de pertinência (REVIEW) é reaplicada aqui, para sobreviver a uma recarga."""
+    A revisão (REVIEW) é reaplicada aqui, para sobreviver a uma recarga. A coluna sentido diz o que fazer:
+    vazia retira a palavra da cena, "-" anula o sentido escolhido, e um id o corrige ou acrescenta a palavra."""
     answers = {(a["scene"], a["pos"], a["lemma"]): a for a in _read(senses)}
-    removed = {}
+    review = {}
     if REVIEW.exists():
         with REVIEW.open(encoding="utf-8") as f:
-            removed = {(r["scene"], r["pos"], r["lemma"]): r["motivo"] for r in csv.DictReader(f, delimiter="\t")}
+            review = {(r["scene"], r["pos"], r["lemma"]): r for r in csv.DictReader(f, delimiter="\t")}
     run = {"run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
     keys = proposed(driver, words)
     extra = {(c, r["pos"], r["lemma"]): r for r in _extra() for c in r["scenes"]}
     # Entram também as palavras novas que o LLM das cenas não propôs, nas cenas presentes no arquivo.
     present, names = {k[0] for k in keys}, {v: k for k, v in POS.items()}
     keys += [k for c, p, w in extra if c in present and (k := (c, names[p], w)) not in set(keys)]
+    keys += [k for k, r in review.items() if k[0] in present and len(r["sentido"]) > 1 and k not in set(keys)]
     rows = []
     for key in keys:
         scene, pos, lemma = key
         status, sense_id = _status(driver, lemma, answers.get(key))
+        fix = review.get(key)
+        if fix and fix["sentido"] == "-":
+            status, sense_id = "sem_sentido_na_cena", None
+        elif fix and fix["sentido"]:
+            status, sense_id = validate.scene_item(driver, lemma, fix["sentido"]), fix["sentido"]
         new = extra.get((scene, POS[pos], lemma)) if status in ("fora_do_lexico", "sem_sentido_na_cena") else None
         if new:
             sense_id = new["id"]
             status = validate.scene_item(driver, lemma, sense_id)
-        if key in removed:
+        if fix and not fix["sentido"]:
             status = "fora_da_cena"
         origin = {"model": new["model"]} if new else answers.get(key, {})
-        props = {"pos": pos, "lemma": lemma, "status": status, "motivo": removed.get(key), **run,
+        props = {"pos": pos, "lemma": lemma, "status": status, "motivo": fix and fix["motivo"], **run,
                  **{k: origin[k] for k in ("model", "model_revision", "prompt_version", "run_id", "at") if k in origin}}
         info = SCENES.get(scene, {"name": scene, "anchor": None})
         rows.append({"scene": scene, "name": info["name"], "anchor": info["anchor"], "sense_id": sense_id, "props": props})
