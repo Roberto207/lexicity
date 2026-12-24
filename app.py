@@ -2,7 +2,7 @@
 Existe para explorar o grafo sem escrever Cypher; chama as mesmas funções do CLI (R10)."""
 import streamlit as st
 
-from lexicity import cli, queries, scenes
+from lexicity import cli, grammar, queries, scenes
 
 st.set_page_config(page_title="Lexicity", layout="wide")
 
@@ -21,7 +21,11 @@ with col_word:
     st.subheader("Palavra")
     lemma = st.text_input("Lema em inglês", "kitchen").strip()
     senses = queries.word_info(driver, lemma) if lemma else []
-    if lemma and not senses:
+    notes = grammar.notes(driver, lemma) if lemma else []
+    for n in notes:
+        st.info(f"**{n['title']}** (~{n['level_est']})  \n{n['rule']}  \n✅ {n['right']}  \n❌ {n['wrong']}  \n"
+                f"{n['why']} " + " ".join(f"[Fonte]({s})" for s in n["sources"]))
+    if lemma and not senses and not notes:
         st.info(f"'{lemma}' não está no grafo.")
     other = sorted({s["lemma"] for s in senses} - {lemma})
     if other:

@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import generate, ingest, queries, scenes
+from lexicity import generate, grammar, ingest, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -52,14 +52,23 @@ def main() -> None:
     p_show = sub.add_parser("scene", help="palavras de uma cena")
     p_show.add_argument("id", choices=list(scenes.SCENES))
     p_show.add_argument("--max-level", default="C2", choices=queries.LEVELS)
+    sub.add_parser("grammar", help="grava as notas de gramática (grammar.toml) no grafo")
+    p_art = sub.add_parser("article", help="a ou an antes de uma palavra, pelo som")
+    p_art.add_argument("text")
     args = parser.parse_args()
 
     if args.cmd == "download":
         ingest.download()
         return
+    if args.cmd == "article":
+        found = grammar.article(args.text)
+        print(" ou ".join(f"{a} {args.text}" for a in found) or f"pronúncia de '{args.text}' desconhecida")
+        return
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
+        elif args.cmd == "grammar":
+            print(f"{grammar.load(d)} notas de gramática no grafo")
         elif args.cmd == "generate" and args.step == "export":
             senses = generate.targets(d, *[generate.Q_MISSING] * args.missing)[: args.limit]
             generate.build_script(generate.example_items(senses), generate.GEMMA, generate.BUILD)
@@ -83,8 +92,12 @@ def main() -> None:
                 print(f"{r['pos']}  {r['lemma']:<20} {queries.fmt_levels(r['cefr']):<10} {', '.join(r['pt']) or '-'}")
         elif args.cmd == "word":
             senses = queries.word_info(d, args.lemma)
-            if not senses:
+            notes = grammar.notes(d, args.lemma)
+            if not senses and not notes:
                 print(f"'{args.lemma}' não está no grafo.")
+            for n in notes:
+                print(f"\nGRAMÁTICA {n['title']}  (~{n['level_est']})\n  {n['rule']}")
+                print(f"  certo: {n['right']}\n  errado: {n['wrong']}\n  por quê: {n['why']}\n  fonte: {' | '.join(n['sources'])}")
             other = sorted({s["lemma"] for s in senses} - {args.lemma})
             if other:
                 print(f"'{args.lemma}' também é forma de: {', '.join(other)}")

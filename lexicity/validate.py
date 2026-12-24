@@ -73,15 +73,15 @@ def pt_outside(word_pt: str, pt: str) -> bool:
 
 
 def _contains(driver, text: str, tokens: list[str], lemma: str) -> bool:
-    """A frase usa o lema, com a última palavra podendo estar flexionada (opened, fridges, living rooms)?"""
+    """A frase usa o lema, com uma palavra dele podendo estar flexionada (fridges, living rooms, puts up with)?"""
     # Lema com hífen ou ponto (well-known, A.M.) não sobrevive à separação em tokens: procura no texto.
     if "-" in lemma or "." in lemma:
         return bool(re.search(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE))
     parts = lemma.lower().split()
-    *head, last = parts
     for i in range(len(tokens) - len(parts) + 1):
         window = [t.lower() for t in tokens[i : i + len(parts)]]
-        if window[:-1] == head and (window[-1] == last or last in lemmas(driver, window[-1])):
+        changed = [(t, p) for t, p in zip(window, parts) if t != p]
+        if not changed or (len(changed) == 1 and changed[0][1] in lemmas(driver, changed[0][0])):
             return True
     return False
 

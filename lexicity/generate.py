@@ -16,6 +16,7 @@ BUILD = PILOT.parent / "data" / "kaggle_generate.py"
 REPORT = PILOT.parent / "eval" / "fase2_validacao.md"
 AUDIT = REPORT.with_name("fase2_auditoria.md")
 AUDIT_RESULT = REPORT.with_name("fase2_auditoria_resultado.md")  # escrito à mão, entra no relatório
+READING = REPORT.with_name("fase2_leitura_b2c2.md")  # idem, leitura de 100 frases de B2 a C2
 CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já validou
 # Nome -> (repositório, arquivo, commit no Hugging Face). O commit fixo mantém os pesos reproduzíveis.
 GEMMA = {"gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf",
@@ -41,10 +42,10 @@ WHERE any(l IN s.cefr WHERE l <= 'B1')
 RETURN s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
 ORDER BY s.id
 """
-# Sentidos com nível (na prática, B2 a C2) ou usados numa cena que ainda não têm frase.
+# Sentidos com nível (na prática, B2 a C2), usados numa cena ou escritos por LLM que ainda não têm frase.
 Q_MISSING = """
 MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
-WHERE (size(s.cefr) > 0 OR EXISTS { (s)<-[:OF_SENSE]-(i:SceneItem) WHERE i.status IN ['aprovado', 'sem_nivel'] })
+WHERE (size(s.cefr) > 0 OR s.source = 'llm' OR EXISTS { (s)<-[:OF_SENSE]-(i:SceneItem) WHERE i.status IN ['aprovado', 'sem_nivel'] })
   AND NOT EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
 RETURN s.id AS sense_id, w.lemma AS lemma, y.pos AS pos, y.definition AS definition, s.cefr AS cefr
 ORDER BY sense_id
@@ -63,7 +64,7 @@ RETURN count(x) AS n
 Q_ALL = """
 MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)<-[:ILLUSTRATES]-(x:Example {prompt_version: $version})
 MATCH (s)-[:IN_SYNSET]->(y:Synset)
-RETURN x {.*} AS x, w.lemma AS lemma, y.definition AS definition ORDER BY x.id
+RETURN x {.*} AS x, w.lemma AS lemma, y.definition AS definition, s.cefr AS cefr ORDER BY x.id
 """
 
 
@@ -126,32 +127,48 @@ def load(driver, path: Path) -> int:
 
 
 def report(driver) -> None:
-    """Grava as taxas de cada status (R11) e sorteia os itens da auditoria manual.
+    """Grava as taxas de cada status (R11), por faixa de nível, e sorteia os itens da auditoria manual.
     A auditoria não é sobrescrita se já existir, porque recebe anotações à mão."""
     rows = [r.data() for r in driver.execute_query(Q_ALL, version=prompt_version(), routing_="r").records]
-    total = len(rows)
+    bands = {"A1 a B1": [r for r in rows if r["cefr"] and min(r["cefr"]) <= "B1"],
+             "B2 a C2": [r for r in rows if r["cefr"] and min(r["cefr"]) > "B1"],
+             "sem nível (cenas e palavras novas)": [r for r in rows if not r["cefr"]]}
 
-    def table(title, key):
-        counts = Counter(r["x"].get(key) for r in rows if r["x"].get(key))
-        return [f"| {title} | Itens | % |", "|---|---|---|",
-                *[f"| `{k}` | {n} | {100 * n / total:.1f}% |" for k, n in counts.most_common()], ""]
+    def band(title, rows):
+        def table(head, key):
+            counts = Counter(str(r["x"][key]) for r in rows if r["x"].get(key) is not None)
+            return [f"| {head} | Itens | % |", "|---|---|---|",
+                    *[f"| `{k}` | {n} | {100 * n / len(rows):.1f}% |" for k, n in counts.most_common()], ""]
+        above = [r["x"]["acima_do_nivel"] for r in rows if "acima_do_nivel" in r["x"]]
+        return [f"## Frases {title}: {len(rows)}", "", *table("Frase", "status"), *table("Motivo da reprovação", "motivo"),
+                *table("Tradução da palavra no grafo", "pt_status"), *table("Tradução da palavra fora da frase", "pt_fora_da_frase"),
+                f"Fração média de palavras acima do nível: {100 * sum(above) / len(above):.1f}%.", ""]
 
-    above = [r["x"]["acima_do_nivel"] for r in rows if "acima_do_nivel" in r["x"]]
     first = rows[0]["x"]
     texts = Counter(r["x"]["text"] for r in rows if "text" in r["x"])
     shared = [n for n in texts.values() if n > 1]
-    result = [AUDIT_RESULT.read_text(encoding="utf-8")] if AUDIT_RESULT.exists() else []
+    items = driver.execute_query("MATCH (i:SceneItem) RETURN i.status AS s, count(*) AS n ORDER BY n DESC").records
+    count = lambda q: driver.execute_query(q).records[0][0]
+    n_scenes = count("MATCH (c:Scene) RETURN count(c)")
+    n_new = count("MATCH (s:Sense {lang: 'en', source: 'llm'}) RETURN count(s)")
     REPORT.write_text("\n".join([
-        "# Fase 2: validação das frases geradas", "",
-        f"Gerado por `lexicity generate report`. {total} itens, modelo `{first['model']}`, "
+        "# Fase 2: validação do conteúdo gerado", "",
+        f"Gerado por `lexicity generate report`. {len(rows)} frases, modelo `{first['model']}`, "
         f"revisão `{first['model_revision']}`, prompt `{first['prompt_version']}`.", "",
-        *table("Frase", "status"), *table("Motivo da reprovação", "motivo"), *table("Tradução da palavra", "pt_status"),
-        f"Frases repetidas: {len(shared)} textos servem a mais de um sentido ({sum(shared)} itens).", "",
-        f"Fração média de palavras acima do nível: {100 * sum(above) / len(above):.1f}%. Superestima: o nível de cada "
-        "palavra é o menor entre os sentidos dela, sem saber qual a frase usou.", "",
-        "`pt_divergente` não é erro comprovado (o PT do grafo é incompleto); a taxa corrigida sai da auditoria "
-        f"em `{AUDIT.name}`. O validador não confere se a frase usa o sentido certo.", "",
-        *result,
+        "**Quem revisou:** as cenas, as palavras novas e as frases de B2 a C2 foram revisadas pelo Claude, não por uma "
+        "pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.", "",
+        *[line for title, group in bands.items() if group for line in band(title, group)],
+        "## Como ler", "",
+        "- `pt_divergente` não é erro comprovado: o português do grafo é incompleto.",
+        "- `pt_fora_da_frase` verdadeiro quase sempre é sinônimo; serve para achar incoerências, não para reprovar.",
+        "- A fração acima do nível superestima: o nível de cada palavra é o menor entre os sentidos dela.",
+        "- O validador não confere se a frase usa o sentido certo; isso só a leitura mostra.",
+        f"- Frases repetidas: {len(shared)} textos servem a mais de um sentido ({sum(shared)} itens).", "",
+        f"## Cenas: {n_scenes}, com {sum(r['n'] for r in items)} itens", "",
+        "| Status | Itens |", "|---|---|", *[f"| `{r['s']}` | {r['n']} |" for r in items], "",
+        f"## Palavras novas: {n_new}", "",
+        "Sentidos com `source = llm`, que o WordNet não tem (`lexico_extra.jsonl`). O nível é estimado.", "",
+        *[f.read_text(encoding="utf-8") for f in (AUDIT_RESULT, READING) if f.exists()],
     ]), encoding="utf-8")
     if AUDIT.exists():
         return

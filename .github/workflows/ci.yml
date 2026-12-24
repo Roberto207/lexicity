@@ -31,7 +31,7 @@ jobs:
           path: |
             ~/.wn_data
             data
-          key: sources-omw-en-1.4-omw-pt-1.4-zenodo-17395388
+          key: sources-omw-en-1.4-omw-pt-1.4-zenodo-17395388-cmudict
       - run: pip install -e ".[dev]"
       - run: lexicity download
       - run: lexicity ingest

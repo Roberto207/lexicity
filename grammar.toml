@@ -1,0 +1,156 @@
+# Notas de gramática para palavras funcionais, que o WordNet não tem (specs/FASE_2B.md).
+# Regras reescritas em português a partir da fonte de cada nota; os exemplos são próprios.
+
+[[note]]
+id = "a-an-som"
+title = "a ou an: vale o som, não a letra"
+words = ["a", "an"]
+level_est = "A1"
+rule = "Use an antes de som de vogal e a antes de som de consoante. A letra não decide: hour começa com h mudo (an hour) e university começa com o som de 'iu' (a university). Sigla lida letra a letra segue o nome da primeira letra (an MRI, an MP3); sigla lida como palavra segue o som da palavra (a NATO member)."
+right = "It took an hour to walk to a university."
+wrong = "It took a hour to walk to an university."
+why = "Hour começa com som de vogal; university, com som de consoante."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
+
+[[note]]
+id = "a-an-uso"
+title = "a/an: um qualquer, só no singular contável"
+words = ["a", "an"]
+level_est = "A1"
+rule = "Use a ou an com substantivo contável no singular quando não importa qual é, ou na primeira vez que ele aparece. Não use com plural nem com incontáveis (information, advice, water)."
+right = "I have a car."
+wrong = "I have car."
+why = "O português aceita 'tenho carro'; em inglês, o substantivo contável no singular precisa de artigo ou de outro determinante (my car, this car)."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
+
+[[note]]
+id = "the-uso"
+title = "the: quem ouve sabe qual é"
+words = ["the"]
+level_est = "A1"
+rule = "Use the quando a coisa é única ou já ficou clara pelo contexto. Serve para singular, plural e incontável."
+right = "I bought a book. The book is about cats."
+wrong = "I bought a book. A book is about cats."
+why = "É o mesmo livro da primeira frase, e o ouvinte já sabe qual é. Com a book, pareceria outro livro."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
+
+[[note]]
+id = "sem-artigo"
+title = "Sem artigo: coisas em geral e nomes próprios"
+words = ["the", "a", "an"]
+level_est = "A2"
+rule = "Não use the para falar de algo em geral (plural ou incontável), nem antes da maioria dos nomes de pessoas, cidades e países. Alguns nomes fogem disso, então aprenda o artigo junto com o nome."
+right = "Life is short, and I love Brazil."
+wrong = "The life is short, and I love the Brazil."
+why = "O português usa artigo nos dois casos (a vida, o Brasil); o inglês não."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
+
+[[note]]
+id = "at-tempo"
+title = "at: hora e momento exato"
+words = ["at"]
+level_est = "A1"
+rule = "Use at com horas e com pontos no tempo: at 7 o'clock, at noon, at midnight. Também se diz at night."
+right = "The class starts at 7 o'clock."
+wrong = "The class starts in 7 o'clock."
+why = "Hora é um ponto no tempo, não um período."
+sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074"]
+
+[[note]]
+id = "on-tempo"
+title = "on: dias e datas"
+words = ["on"]
+level_est = "A1"
+rule = "Use on com dias da semana e com datas que incluem o dia: on Monday, on May 10th, on my birthday."
+right = "We have a meeting on Monday."
+wrong = "We have a meeting in Monday."
+why = "O português usa 'na segunda' e leva a in; com dia, o inglês usa on."
+sources = ["https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
+
+[[note]]
+id = "in-tempo"
+title = "in: meses, anos e partes do dia"
+words = ["in"]
+level_est = "A1"
+rule = "Use in com períodos: in May, in 2026, in the summer, in the morning. À noite é at night, e com o dia da semana volta o on (on Monday morning). Também indica quanto falta: in two days (daqui a dois dias)."
+right = "I was born in May."
+wrong = "I was born on May."
+why = "Mês sozinho é período; on só aparece quando há o dia (on May 10th)."
+sources = ["https://en.wiktionary.org/w/index.php?title=in&oldid=96423445", "https://en.wiktionary.org/w/index.php?title=at&oldid=96411074", "https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
+
+[[note]]
+id = "at-lugar"
+title = "at: um ponto ou o local de uma atividade"
+words = ["at"]
+level_est = "A2"
+rule = "Use at para um ponto (at the bus stop, at the door) e para o lugar visto pela atividade (at work, at school, at home)."
+right = "I am waiting at the bus stop."
+wrong = "I am waiting in the bus stop."
+why = "O ponto de ônibus é visto como um ponto de referência, não como um espaço fechado."
+sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074"]
+
+[[note]]
+id = "on-lugar"
+title = "on: em cima, encostado ou a bordo"
+words = ["on"]
+level_est = "A2"
+rule = "Use on para contato com uma superfície (on the table, on the wall) e para transporte coletivo ou montado (on a bus, on a plane, on a bicycle)."
+right = "Your keys are on the table."
+wrong = "Your keys are in the table."
+why = "In indicaria que as chaves estão dentro da mesa."
+sources = ["https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
+
+[[note]]
+id = "in-lugar"
+title = "in: dentro de um espaço, cidade ou país"
+words = ["in"]
+level_est = "A1"
+rule = "Use in para o que está dentro de um espaço ou de limites: in the box, in the kitchen, in Brazil, in São Paulo."
+right = "My sister lives in Brazil."
+wrong = "My sister lives at Brazil."
+why = "País e cidade são áreas com limites, não pontos."
+sources = ["https://en.wiktionary.org/w/index.php?title=in&oldid=96423445"]
+
+[[note]]
+id = "for-since"
+title = "for: duração; since: ponto de partida"
+words = ["for", "since"]
+level_est = "B1"
+rule = "Com algo que começou antes e continua, use for com a duração (for three years) e since com o início (since 2023). O verbo vai no present perfect."
+right = "I have lived here for three years."
+wrong = "I live here since three years."
+why = "Three years é duração, então pede for; e o presente simples não serve para algo que vem do passado."
+sources = ["https://en.wiktionary.org/w/index.php?title=for&oldid=96562824", "https://en.wiktionary.org/w/index.php?title=since&oldid=96400325"]
+
+[[note]]
+id = "during-for"
+title = "during: quando; for: por quanto tempo"
+words = ["during", "for"]
+level_est = "B1"
+rule = "During vem antes de um evento ou período com nome e responde 'quando?' (during the film). For vem antes de uma quantidade de tempo e responde 'por quanto tempo?' (for two hours)."
+right = "I slept for two hours during the flight."
+wrong = "I slept during two hours."
+why = "O português diz 'durante duas horas'; com quantidade de tempo, o inglês usa for."
+sources = ["https://en.wiktionary.org/w/index.php?title=during&oldid=95635811", "https://en.wiktionary.org/w/index.php?title=for&oldid=96562824"]
+
+[[note]]
+id = "by-until"
+title = "by: prazo; until: continua até"
+words = ["by", "until"]
+level_est = "B1"
+rule = "By marca o limite para algo acontecer uma vez (até, no máximo). Until diz que uma situação continua até aquele momento."
+right = "Send the report by Friday. I will be here until Friday."
+wrong = "Send the report until Friday."
+why = "'Até' vira by quando é prazo e until quando é duração. Na negativa, not until quer dizer 'só em': not until Friday, só na sexta."
+sources = ["https://en.wiktionary.org/w/index.php?title=by&oldid=96385659", "https://en.wiktionary.org/w/index.php?title=until&oldid=95588588"]
+
+[[note]]
+id = "to-destino"
+title = "to: movimento até um lugar"
+words = ["to"]
+level_est = "A1"
+rule = "Use to com verbos de movimento (go, come, drive, travel) e o destino. In diz onde algo está. Home sozinho não leva to: go home."
+right = "I went to the beach yesterday."
+wrong = "I went in the beach yesterday."
+why = "O português diz 'fui na praia'; com destino, o inglês usa to."
+sources = ["https://en.wiktionary.org/w/index.php?title=to&oldid=96322624", "https://en.wiktionary.org/w/index.php?title=in&oldid=96423445", "https://en.wiktionary.org/w/index.php?title=home&oldid=96448660"]

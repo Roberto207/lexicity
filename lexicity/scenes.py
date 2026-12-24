@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCENES = tomllib.loads((ROOT / "scenes.toml").read_text(encoding="utf-8"))
 REVIEW = ROOT / "eval" / "fase2_cenas_revisao.tsv"  # revisão: scene, pos, lemma, sentido, motivo (ver load)
 EXTRA = ROOT / "lexico_extra.jsonl"  # palavras que o WordNet não tem: scenes, pos, lemma, definition, pt, hypernym, cefr_est, model
-POS = {"noun": "n", "verb": "v"}
+POS = {"noun": "n", "verb": "v", "adv": "r", "conj": "c", "prep": "p"}  # cenas só usam noun e verb
 ASKED = {"noun": 45, "verb": 35}  # pedidos por cena; a meta é sobrarem ao menos 30 de cada (R9)
 MAX_SENSES = 20  # 39 palavras do WordNet têm mais que isso; as com CEFR vêm primeiro
 
@@ -46,9 +46,10 @@ CREATE (i)-[:OF_SENSE]->(s)
 # cefr_est é estimativa do LLM e não vai para s.cefr, que só tem nível de fonte publicada.
 Q_EXTRA = """
 UNWIND $rows AS r
-MATCH (h:Synset {id: r.hypernym, pos: r.pos})
+OPTIONAL MATCH (h:Synset {id: r.hypernym, pos: r.pos})
+WITH r, h WHERE h IS NOT NULL OR NOT r.pos IN ['n', 'v']
 MERGE (y:Synset {id: r.id}) SET y.pos = r.pos, y.definition = r.definition, y.source = 'llm', y.model = r.model
-MERGE (y)-[:HYPERNYM]->(h)
+FOREACH (_ IN CASE WHEN h IS NULL THEN [] ELSE [1] END | MERGE (y)-[:HYPERNYM]->(h))
 MERGE (w:Word {id: 'en|' + r.lemma + '|' + r.pos})
   ON CREATE SET w.lemma = r.lemma, w.lang = 'en', w.pos = r.pos, w.source = 'llm'
 MERGE (s:Sense {id: r.id}) SET s.lang = 'en', s.source = 'llm', s.cefr_est = r.cefr_est
@@ -140,8 +141,8 @@ def _extra() -> list[dict]:
 
 
 def load_extra(driver) -> int:
-    """Grava no grafo as palavras que o WordNet não tem, escritas por LLM e revisadas, para as cenas poderem usá-las.
-    Falha se algum hiperônimo não existir, porque a palavra ficaria de fora sem aviso."""
+    """Grava no grafo as palavras que o WordNet não tem, escritas por LLM e revisadas, para cenas e frases poderem usá-las.
+    Falha se faltar o hiperônimo de um substantivo ou verbo, porque a palavra ficaria de fora sem aviso."""
     rows = _extra()
     written = driver.execute_query(Q_EXTRA, rows=rows).records[0]["n"]
     if written != len(rows):
