@@ -29,7 +29,7 @@
 
 Voltas: 7/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 1/6
 
-**Próximo passo:** baixar a saída de `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (Kaggle) e marcar as suspeitas: qualquer aviso de qualquer um dos dois juízes. A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
+**Próximo passo:** baixar a saída de `lexicity-juiz-lote1` e `lexicity-juiz-lote2` (Kaggle), iniciados em 2026-12-24 às 16:00, cerca de 4h30 cada, e marcar as suspeitas: qualquer aviso de qualquer um dos dois juízes. A rodada 1 (`data/juiz/`) usa a numeração de `data/juiz_itens_rodada1.jsonl`.
 
 **Bloqueados:** nenhum; C3, C4 e C7 esperam o julgamento do lote.
 
