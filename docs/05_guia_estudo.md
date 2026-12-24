@@ -741,7 +741,7 @@ Repositório: https://github.com/Roberto207/lexicity
 
 Pendências conhecidas das Fases 2 e 2b:
 
-- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais: só a leitura as encontra.
+- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais. Em correção: dois LLMs vão julgar cada frase ([spec](../specs/CORRECAO_FRASES.md)). As 15 que a leitura achou já foram reescritas em [correcoes_frases.jsonl](../correcoes_frases.jsonl).
 - Os 2.829 verbos compostos do WordNet não têm nível, então não receberam frase. Falta uma lista de frequência para escolher os que valem a pena.
 - O nível das palavras novas e das notas é estimado, não medido.
 

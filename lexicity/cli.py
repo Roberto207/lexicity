@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import generate, grammar, ingest, queries, scenes
+from lexicity import generate, grammar, ingest, judge, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -39,6 +39,7 @@ def main() -> None:
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
+    gen.add_parser("judge", help="monta os arquivos do Kaggle em que dois LLMs conferem o sentido de cada frase")
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)
@@ -75,6 +76,8 @@ def main() -> None:
             print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
         elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
+        elif args.cmd == "generate" and args.step == "judge":
+            judge.build(d)
         elif args.cmd == "generate":
             generate.report(d)
             print(f"gravados {generate.REPORT} e {generate.AUDIT}")

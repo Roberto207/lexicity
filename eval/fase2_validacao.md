@@ -41,14 +41,14 @@ Fração média de palavras acima do nível: 14.5%.
 
 | Tradução da palavra no grafo | Itens | % |
 |---|---|---|
-| `pt_ok` | 3536 | 53.5% |
+| `pt_ok` | 3537 | 53.5% |
 | `pt_ausente_no_grafo` | 1622 | 24.5% |
-| `pt_divergente` | 1454 | 22.0% |
+| `pt_divergente` | 1453 | 22.0% |
 
 | Tradução da palavra fora da frase | Itens | % |
 |---|---|---|
-| `False` | 5989 | 90.6% |
-| `True` | 623 | 9.4% |
+| `False` | 5994 | 90.7% |
+| `True` | 618 | 9.3% |
 
 Fração média de palavras acima do nível: 1.5%.
 
@@ -56,12 +56,12 @@ Fração média de palavras acima do nível: 1.5%.
 
 | Frase | Itens | % |
 |---|---|---|
-| `aprovado` | 750 | 99.1% |
-| `reprovado` | 7 | 0.9% |
+| `aprovado` | 753 | 99.5% |
+| `reprovado` | 4 | 0.5% |
 
 | Motivo da reprovação | Itens | % |
 |---|---|---|
-| `sem_o_lema` | 7 | 0.9% |
+| `sem_o_lema` | 4 | 0.5% |
 
 | Tradução da palavra no grafo | Itens | % |
 |---|---|---|
@@ -71,8 +71,8 @@ Fração média de palavras acima do nível: 1.5%.
 
 | Tradução da palavra fora da frase | Itens | % |
 |---|---|---|
-| `False` | 699 | 92.3% |
-| `True` | 58 | 7.7% |
+| `False` | 700 | 92.5% |
+| `True` | 57 | 7.5% |
 
 ## Como ler
 
@@ -80,7 +80,7 @@ Fração média de palavras acima do nível: 1.5%.
 - `pt_fora_da_frase` verdadeiro quase sempre é sinônimo; serve para achar incoerências, não para reprovar.
 - A fração acima do nível superestima: o nível de cada palavra é o menor entre os sentidos dela.
 - O validador não confere se a frase usa o sentido certo; isso só a leitura mostra.
-- Frases repetidas: 311 textos servem a mais de um sentido (657 itens).
+- Frases repetidas: 310 textos servem a mais de um sentido (655 itens).
 
 ## Cenas: 21, com 1685 itens
 

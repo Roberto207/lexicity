@@ -1,7 +1,9 @@
 """Geração das frases de exemplo da Fase 2 (specs/DEFINE.md, R9, R10 e R12).
 O LLM roda no Kaggle e o Neo4j é local, então há duas etapas: exportar o arquivo de GPU e carregar o resultado."""
+import base64
 import hashlib
 import json
+import lzma
 import random
 import uuid
 from collections import Counter
@@ -14,9 +16,11 @@ from lexicity import validate
 PILOT = Path(__file__).resolve().parent.parent / "pilot"
 BUILD = PILOT.parent / "data" / "kaggle_generate.py"
 REPORT = PILOT.parent / "eval" / "fase2_validacao.md"
+FIXES = PILOT.parent / "correcoes_frases.jsonl"  # frases reescritas depois da leitura: sense_id, text, pt, word_pt
 AUDIT = REPORT.with_name("fase2_auditoria.md")
 AUDIT_RESULT = REPORT.with_name("fase2_auditoria_resultado.md")  # escrito à mão, entra no relatório
 READING = REPORT.with_name("fase2_leitura_b2c2.md")  # idem, leitura de 100 frases de B2 a C2
+MAX_INLINE = 900_000  # caracteres de itens que ainda vão legíveis no notebook
 CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já validou
 # Nome -> (repositório, arquivo, commit no Hugging Face). O commit fixo mantém os pesos reproduzíveis.
 GEMMA = {"gemma-4-12b-q8": ("unsloth/gemma-4-12b-it-GGUF", "gemma-4-12b-it-Q8_0.gguf",
@@ -89,17 +93,22 @@ def example_items(senses: list[dict]) -> list[dict]:
 
 
 def build_script(items: list[dict], models: dict, path: Path, task: Task = EXAMPLE) -> None:
-    """Monta o arquivo único que sobe para o Kaggle: prompt, itens e modelos à frente do código de GPU."""
+    """Monta o arquivo único que sobe para o Kaggle: prompt, itens e modelos à frente do código de GPU.
+    Lote grande vai comprimido, porque o Kaggle recusa notebook com mais de 1 MB."""
+    listed = repr(items)
+    if len(listed) > MAX_INLINE:
+        packed = base64.b85encode(lzma.compress(json.dumps(items, ensure_ascii=False).encode())).decode()
+        listed = f"__import__('json').loads(__import__('lzma').decompress(__import__('base64').b85decode({packed!r})))"
     header = (f"PROMPT = {(PILOT / task.prompt).read_text(encoding='utf-8')!r}\n"
               f"PROMPT_VERSION = {prompt_version(task)!r}\nTEMPERATURE = {task.temperature}\nMAX_TOKENS = {task.max_tokens}\n"
-              f"SCHEMA = {task.schema!r}\nMODELS = {models!r}\nITEMS = {items!r}\n")
+              f"SCHEMA = {task.schema!r}\nMODELS = {models!r}\nITEMS = {listed}\n")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(header + (PILOT / "kaggle_body.py").read_text(encoding="utf-8"), encoding="utf-8")
 
 
 def _row(driver, item: dict, defaults: dict) -> dict:
     """Valida um item gerado e o transforma no nó Example; reprovado também é gravado, com o motivo."""
-    props = {k: item.get(k, v) for k, v in defaults.items()}
+    props = {k: item.get(k, v) for k, v in defaults.items()} | {"corrigida_por": item.get("corrigida_por")}
     if all(isinstance(item.get(k), str) for k in ("text", "pt", "word_pt")):
         props |= {k: item[k] for k in ("text", "pt", "word_pt")}
         props |= validate.example(driver, item["sense_id"], item["text"])
@@ -113,10 +122,13 @@ def _row(driver, item: dict, defaults: dict) -> dict:
 
 def load(driver, path: Path) -> int:
     """Valida e grava um .jsonl gerado (R10); MERGE pelo sentido, modelo e prompt permite recarregar.
-    Os campos de proveniência vêm de cada item; o nome do arquivo e a hora atual são só o reserva."""
+    Os campos de proveniência vêm de cada item; o nome do arquivo e a hora atual são só o reserva.
+    As correções de FIXES entram no lugar da frase gerada, para sobreviverem a uma recarga."""
     defaults = {"model": path.stem, "model_revision": None, "prompt_version": prompt_version(),
                 "run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
-    items = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    read = lambda p: [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
+    fixes = {f["sense_id"]: f | {"corrigida_por": "claude"} for f in read(FIXES)}
+    items = [i | fixes.get(i["sense_id"], {}) for i in read(path)]
     driver.execute_query(Q_CONSTRAINT)
     written = 0
     for i in range(0, len(items), CHUNK):

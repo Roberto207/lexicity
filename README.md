@@ -55,6 +55,8 @@ Full context in [docs/00_context.md](docs/00_context.md).
 |---|---|
 | [specs/BRAINSTORM.md](specs/BRAINSTORM.md) | Vision of the whole project, hypotheses, risks, data measured on 2026-12-13 |
 | [specs/SHIPPED.md](specs/SHIPPED.md) | Phase 1 as delivered: requirements R1-R12 and how each is tested, deviations, what moves to Phase 2. Full spec (DEFINE/DESIGN) in the `fase-1` tag |
+| [specs/CORRECAO_FRASES.md](specs/CORRECAO_FRASES.md) | In progress: two open models judge every sentence, to find the ones that use the wrong sense |
+| [loops/](loops/) | Contracts and logs of the autonomous work loops, with their status |
 | [specs/FASE_2B.md](specs/FASE_2B.md) | Phase 2b: grammar notes, a/an by sound, new word classes, sources and licenses |
 | [eval/fase2_validacao.md](eval/fase2_validacao.md) | Phase 2 measured result: status rates by level band, scenes, and who reviewed what |
 | [notebooks/](notebooks/README.md) | Every notebook that ran on Kaggle, with its output |
