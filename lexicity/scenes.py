@@ -2,10 +2,13 @@
 sentido de cada uma numa lista tirada do grafo. São duas idas ao Kaggle porque o Neo4j é local."""
 import csv
 import json
+import re
 import tomllib
+import unicodedata
 import uuid
 from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 from lexicity import generate, validate
@@ -83,10 +86,32 @@ def build_words(path: Path) -> int:
     return len(items)
 
 
-def proposed(path: Path) -> list[tuple[str, str, str]]:
-    """Palavras propostas, como (cena, classe, lema), sem repetição e com a grafia normalizada."""
-    return list(dict.fromkeys((r["scene"], r["pos"], w.strip().lower().replace("_", " "))
-                              for r in _read(path) for w in r.get("words", []) if w.strip()))
+def _bare(word: str) -> str:
+    """Palavra sem caixa, acento, espaço, hífen nem ponto, para comparar grafias da mesma palavra."""
+    return re.sub(r"[\s\-_.']", "", unicodedata.normalize("NFD", word).encode("ascii", "ignore").decode().lower())
+
+
+@lru_cache(maxsize=None)
+def _spellings(driver) -> dict[tuple[str, str], str]:
+    """(classe, grafia reduzida) -> lema do WordNet, lido uma vez por conexão."""
+    records = driver.execute_query(
+        "MATCH (w:Word {lang: 'en'}) WHERE w.pos IN ['n', 'v'] AND w.source IS NULL "
+        "RETURN w.pos AS pos, w.lemma AS lemma ORDER BY lemma DESC", routing_="r").records
+    return {(r["pos"], _bare(r["lemma"])): r["lemma"] for r in records}
+
+
+def proposed(driver, path: Path) -> list[tuple[str, str, str]]:
+    """Palavras propostas, como (cena, classe, lema), sem repetição e na grafia do grafo quando ela existe lá
+    (t-shirt -> T-shirt, checkin -> check in): sem isso, pareceriam faltar e seriam criadas em duplicata."""
+    out = {}
+    for r in _read(path):
+        for word in r.get("words", []):
+            w = word.strip().lower().replace("_", " ")
+            if w and not candidates(driver, w, r["pos"]):
+                w = _spellings(driver).get((POS[r["pos"]], _bare(w)), w)
+            if w:
+                out[r["scene"], r["pos"], w] = None
+    return list(out)
 
 
 def candidates(driver, lemma: str, pos: str) -> list[dict]:
@@ -98,7 +123,7 @@ def candidates(driver, lemma: str, pos: str) -> list[dict]:
 def build_senses(driver, words: Path, path: Path) -> int:
     """Segunda ida: um pedido por palavra que existe no grafo, com os sentidos numerados."""
     items = []
-    for scene, pos, lemma in proposed(words):
+    for scene, pos, lemma in proposed(driver, words):
         senses = candidates(driver, lemma, pos)
         if senses:
             listed = "\n".join(f"{n}) {s['definition'][:160]}" for n, s in enumerate(senses, 1))
@@ -147,17 +172,22 @@ def load(driver, words: Path, senses: Path) -> Counter:
         with REVIEW.open(encoding="utf-8") as f:
             removed = {(r["scene"], r["pos"], r["lemma"]): r["motivo"] for r in csv.DictReader(f, delimiter="\t")}
     run = {"run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
-    extra = {(c, r["pos"], r["lemma"]): r["id"] for r in _extra() for c in r["scenes"]}
+    keys = proposed(driver, words)
+    extra = {(c, r["pos"], r["lemma"]): r for r in _extra() for c in r["scenes"]}
+    # Entram também as palavras novas que o LLM das cenas não propôs, nas cenas presentes no arquivo.
+    present, names = {k[0] for k in keys}, {v: k for k, v in POS.items()}
+    keys += [k for c, p, w in extra if c in present and (k := (c, names[p], w)) not in set(keys)]
     rows = []
-    for key in proposed(words):
+    for key in keys:
         scene, pos, lemma = key
         status, sense_id = _status(driver, lemma, answers.get(key))
-        if status in ("fora_do_lexico", "sem_sentido_na_cena") and (scene, POS[pos], lemma) in extra:
-            sense_id = extra[scene, POS[pos], lemma]
+        new = extra.get((scene, POS[pos], lemma)) if status in ("fora_do_lexico", "sem_sentido_na_cena") else None
+        if new:
+            sense_id = new["id"]
             status = validate.scene_item(driver, lemma, sense_id)
         if key in removed:
             status = "fora_da_cena"
-        origin = answers.get(key, {})
+        origin = {"model": new["model"]} if new else answers.get(key, {})
         props = {"pos": pos, "lemma": lemma, "status": status, "motivo": removed.get(key), **run,
                  **{k: origin[k] for k in ("model", "model_revision", "prompt_version", "run_id", "at") if k in origin}}
         info = SCENES.get(scene, {"name": scene, "anchor": None})

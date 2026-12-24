@@ -1,0 +1,28 @@
+scene	pos	lemma	motivo
+bathroom	verb	suds	não é verbo de uso
+bedroom	verb	hibernate	não se faz no quarto
+bedroom	verb	curtain	não é verbo de uso
+bedroom	verb	alarm	como verbo significa assustar
+bedroom	verb	prepare	serve a qualquer lugar
+living_room	verb	remote	não é verbo
+supermarket	noun	frozen	adjetivo
+supermarket	noun	canned	adjetivo
+supermarket	noun	concession	não pertence à cena
+supermarket	verb	tasting	não é forma de dicionário
+park	verb	scout	não pertence à cena
+hospital	verb	scout	não pertence à cena
+airport	noun	overbook	é verbo
+airport	noun	identity	não é coisa que se vê ou usa ali
+airport	noun	excess baggage	soma das partes: excess + baggage
+airport	verb	gate	não é verbo de uso
+software_company	verb	scrum	não é verbo
+software_company	verb	sprint	como verbo significa correr
+hotel	noun	complimentary	adjetivo
+hotel	verb	reception	não é verbo
+hotel	verb	housekeep	raro
+museum	verb	memorize	não pertence à cena
+beach	verb	scuba	não é verbo sozinho
+beach	verb	mooring	não é forma de dicionário
+beach	verb	tide	não é verbo de uso
+beach	verb	beach	como verbo significa encalhar
+cinema	verb	cinematize	raro

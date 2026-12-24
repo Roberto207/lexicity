@@ -129,7 +129,7 @@ def test_extra_words_enter_scene_and_stay_out_of_the_source_counts(driver, tmp_p
                  "MATCH (:Sense {id: $id})-[:IN_SYNSET]->(y) RETURN y.id AS id", id=FRIDGE).records[0]["id"],
              "cefr_est": "A2", "model": "teste"}
     extra.write_text(json.dumps(entry), encoding="utf-8")
-    words.write_text(json.dumps({"scene": "cena-de-teste", "pos": "noun", "words": ["zzfridge"]}), encoding="utf-8")
+    words.write_text(json.dumps({"scene": "cena-de-teste", "pos": "noun", "words": ["zzz"]}), encoding="utf-8")
     senses.write_text("", encoding="utf-8")
     monkeypatch.setattr(scenes, "EXTRA", extra)
     before = ingest.counts(driver)
@@ -145,3 +145,10 @@ def test_extra_words_enter_scene_and_stay_out_of_the_source_counts(driver, tmp_p
     finally:
         driver.execute_query("MATCH (c:Scene {id: 'cena-de-teste'}) OPTIONAL MATCH (c)-[:HAS_ITEM]->(i) DETACH DELETE c, i")
         driver.execute_query("MATCH (n) WHERE n.source = 'llm' AND n.id CONTAINS 'zz' DETACH DELETE n")
+
+
+def test_proposed_uses_the_graph_spelling(driver, tmp_path):
+    path = tmp_path / "w.jsonl"
+    path.write_text(json.dumps({"scene": "x", "pos": "noun", "words": ["t-shirt", "hairdryer", "Sink", "zzz"]}), encoding="utf-8")
+    assert [w for _, _, w in scenes.proposed(driver, path)] == ["T-shirt", "hair dryer", "sink", "zzz"]
+    assert validate.scene_item(driver, "T-shirt", scenes.candidates(driver, "T-shirt", "noun")[0]["id"]) == "sem_nivel"

@@ -36,7 +36,7 @@ def _sense(driver, sense_id: str) -> dict | None:
 def scene_item(driver, lemma: str, sense_id: str) -> str:
     """Status de uma palavra proposta para uma cena (R5): o lema existe, o sentido é dele e tem nível CEFR?
     O sentido vem de uma lista fechada tirada do grafo, então um ID fora dela é erro do LLM, não ambiguidade."""
-    found = lemmas(driver, lemma.strip().lower().replace("_", " "))
+    found = lemmas(driver, lemma.strip().replace("_", " "))
     if not found:
         return "fora_do_lexico"
     ids = driver.execute_query(Q_SENSES_OF, lemmas=found, routing_="r").records[0]["ids"]

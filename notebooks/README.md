@@ -7,3 +7,4 @@ Cópias baixadas do Kaggle, com a saída de cada execução. São registro: o c�
 | `1_piloto_qwen_vs_gemma.ipynb` | 100 frases por modelo, para escolher entre Qwen e Gemma |
 | `2_teste_paralelismo.ipynb` | tempo com 4, 8, 16 e 32 pedidos simultâneos |
 | `3_frases_parte1.ipynb`, `4_frases_parte2.ipynb` | as 4.032 frases A1 a B1 |
+| `5_cenas_palavras.ipynb` | palavras das 21 cenas (versão 2, com o prompt corrigido) |
