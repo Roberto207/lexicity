@@ -3,97 +3,118 @@
 
 [kitchen]
 name = "Kitchen"
+name_pt = "Cozinha"
 anchor = "omw-en-03619890-n"
 
 [bathroom]
 name = "Bathroom"
+name_pt = "Banheiro"
 anchor = "omw-en-02807731-n"
 
 [bedroom]
 name = "Bedroom"
+name_pt = "Quarto"
 anchor = "omw-en-02821627-n"
 
 [living_room]
 name = "Living room"
+name_pt = "Sala"
 anchor = "omw-en-03679712-n"
 
 [classroom]
 name = "Classroom"
+name_pt = "Sala de aula"
 anchor = "omw-en-03038685-n"
 
 [restaurant]
 name = "Restaurant"
+name_pt = "Restaurante"
 focus = "food, dishes, drinks, ordering and paying"
 anchor = "omw-en-04081281-n"
 
 [supermarket]
 name = "Supermarket"
+name_pt = "Mercado"
 anchor = "omw-en-04358707-n"
 
 [park]
 name = "Park"
+name_pt = "Parque"
 anchor = "omw-en-08615149-n"
 
 [hospital]
 name = "Hospital"
+name_pt = "Hospital"
 anchor = "omw-en-03540595-n"
 
 [airport]
 name = "Airport"
+name_pt = "Aeroporto"
 focus = "flights, luggage, check-in and boarding"
 anchor = "omw-en-02692232-n"
 
 [software_company]
 name = "Software company"
+name_pt = "Empresa de software"
 focus = "programming, code, computers, apps and teamwork"
 anchor = "omw-en-04602044-n"
 
 [ai_lab]
 name = "Artificial intelligence lab"
+name_pt = "Lab de IA"
 focus = "data, models, experiments, research and statistics"
 anchor = "omw-en-03629986-n"
 
 [office]
 name = "Office"
+name_pt = "Escritório"
 focus = "meetings, job interviews, careers and business"
 anchor = "omw-en-03841666-n"
 
 [stadium]
 name = "Stadium and gym"
+name_pt = "Estádio"
 focus = "sports, games, competition and training"
 anchor = "omw-en-04295881-n"
 
 [hotel]
 name = "Hotel"
+name_pt = "Hotel"
 focus = "booking, rooms, services and guests"
 anchor = "omw-en-03542333-n"
 
 [museum]
 name = "Museum and city sights"
+name_pt = "Museu"
 focus = "tourism, sightseeing, art and history"
 anchor = "omw-en-03800563-n"
 
 [train_station]
 name = "Train station and street"
+name_pt = "Estação"
 focus = "public transportation, tickets, traffic and directions"
 anchor = "omw-en-04049098-n"
 
 [forest]
 name = "Forest and mountains"
+name_pt = "Floresta"
 focus = "nature, animals, plants, weather and hiking"
 anchor = "omw-en-09284015-n"
 
 [beach]
 name = "Beach"
+name_pt = "Praia"
 focus = "sea, sun, swimming and boats"
 anchor = "omw-en-09217230-n"
 
 [clothing_store]
 name = "Clothing store"
+name_pt = "Loja de roupas"
 focus = "clothes, accessories, colors, sizes and shopping"
 anchor = "omw-en-04202417-n"
 
 [cinema]
 name = "Movie theater"
+name_pt = "Cinema"
 focus = "movies, music, shows and entertainment"
 anchor = "omw-en-03032252-n"

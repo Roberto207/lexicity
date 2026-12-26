@@ -1,19 +1,19 @@
 # Lexicity: guia de estudo do projeto
 
-Escrito em 2026-12-22 e revisado em 2026-12-23. Os links apontam para os arquivos do repositório e abrem no VS Code (no preview do Markdown, `Ctrl+Shift+V`).
+Escrito em 2026-12-22 e revisado em 2026-12-26. Os links apontam para os arquivos do repositório e abrem no VS Code (no preview do Markdown, `Ctrl+Shift+V`).
 
 ---
 
 ## 0. Onde paramos
 
-**Fase 2 e Fase 2b encerradas em 23/12/2026.** Próxima: Fase 3 (ML).
+**Fase 2 e Fase 2b encerradas em 23/12/2026.** A correção de frases está em andamento e o app está em <https://lexicity.vercel.app>, com a cidade e 3 lugares ilustrados. Próxima: Fase 3 (ML).
 
 | O que existe no grafo | Quanto | Onde ver |
 |---|---|---|
-| Frases de exemplo com tradução, de A1 a C2 | 11.401, 99% aprovadas pelo validador | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
+| Frases de exemplo com tradução, de A1 a C2 | 11.401: 99% passam no validador, e 2.614 estão escondidas como suspeitas pelos juízes | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
 | Cenas | 21, com ao menos 30 substantivos e 30 verbos cada | `lexicity scene kitchen` |
 | Palavras, ou sentidos de palavras, que o WordNet não tem | 108 na Fase 2 (software, IA, casa) e 106 na 2b (conectivos, phrasal verbs, expressões) | [lexico_extra.jsonl](../lexico_extra.jsonl) |
-| Notas de gramática | 14, sobre artigos e preposições | [grammar.toml](../grammar.toml), `lexicity word in` |
+| Notas de gramática | 29, em 7 temas | [grammar.toml](../grammar.toml), `lexicity word in` |
 
 **O que os 99% não dizem:** o validador confere se a palavra está na frase, não se o sentido é o certo. Na leitura de 100 frases de B2 a C2, 8 tinham erro sério e o validador aprovou as 8 ([eval/fase2_leitura_b2c2.md](../eval/fase2_leitura_b2c2.md)). Essa leitura foi feita pelo Claude, não por uma pessoa.
 
@@ -27,9 +27,9 @@ O modelo que escreveu as frases é o Gemma 4 12B, escolhido na sua leitura às c
 
 Uma plataforma de aprendizado de inglês cujo núcleo é um **grafo léxico**: palavras, os sentidos de cada uma, as relações entre eles, o nível de dificuldade e a tradução para português. A ideia final é uma cidade 2D em que clicar num lugar (cozinha, parque) mostra o vocabulário daquele contexto, com um tutor que decide o que ensinar.
 
-Ele junta três objetivos seus (registrados em [00_context.md](00_context.md)):
+Ele junta três objetivos:
 
-1. Um projeto de NLP diferente dos agentes que você vinha fazendo, cobrindo o Bloco 3 do roadmap (GraphDB e GraphRAG), onde os estudos tinham parado.
+1. Um projeto de NLP com grafos (GraphDB e GraphRAG).
 2. Machine learning: treinar um modelo você mesmo (Fase 3).
 3. A sua ideia de software para aprender línguas.
 
@@ -41,13 +41,14 @@ E serve de peça de portfólio. O argumento não é "fiz um app de vocabulário"
 |---|---|
 | [README.md](../README.md) | Visão geral e comandos |
 | [specs/BRAINSTORM.md](../specs/BRAINSTORM.md) | Visão do projeto inteiro, hipóteses H1 a H5, riscos |
-| [docs/01_plan.md](01_plan.md) | Detalhe das Fases 2 a 5 |
+| [docs/roadmap.md](roadmap.md) | Estado das fases e plano das que faltam |
 | [specs/SHIPPED.md](../specs/SHIPPED.md) | Fase 1 como foi entregue (requisitos e testes) |
 | [specs/DEFINE.md](../specs/DEFINE.md) | Requisitos da Fase 2 (R1 a R12) |
 | [specs/DESIGN.md](../specs/DESIGN.md) | Como a Fase 2 é construída. |
 | [specs/FASE_2B.md](../specs/FASE_2B.md) | Fase 2b: notas de gramática, `a`/`an` e palavras novas, com fontes e licenças |
-| [docs/03_caveats.md](03_caveats.md) | Riscos e limites |
-| [docs/04_compute.md](04_compute.md) | Plano de GPU externa, com os tempos medidos |
+| [docs/limitations.md](limitations.md) | Limites conhecidos |
+| [specs/MAPA_V2.md](../specs/MAPA_V2.md) | O app web: cidade, cenários e gramática |
+| [docs/04_compute.md](04_compute.md) | GPU externa, com os tempos medidos |
 
 | Fase | Conteúdo | Estado |
 |---|---|---|
@@ -56,7 +57,7 @@ E serve de peça de portfólio. O argumento não é "fiz um app de vocabulário"
 | 2b | Notas de gramática, `a`/`an` e palavras que o WordNet não tem | Entregue em 2026-12-23 |
 | 3 | Modelo de ML treinado por você (transformer de flexão verbal) | Não começou |
 | 4 | Agente tutor | Não começou |
-| 5 | Interface de cidade 2D | Não começou |
+| 5 | Interface de cidade 2D | Cidade e 3 lugares ilustrados publicados em 2026-12-26 |
 
 ---
 
@@ -727,6 +728,7 @@ Lê-se: partindo da palavra `kitchen`, siga o sentido, o conceito e até dois "�
 - [tests/test_phase1.py](../tests/test_phase1.py): aceite da Fase 1 contra um Neo4j real. Fixa as contagens esperadas, então uma mudança nas fontes ou na ingestão quebra o teste.
 - [tests/test_phase2.py](../tests/test_phase2.py): limpeza do PT e validador, com itens escritos à mão que devem passar e que devem reprovar.
 - [tests/test_phase2b.py](../tests/test_phase2b.py): `a`/`an` pelo som, notas completas e ligadas às palavras, e classes novas no léxico extra.
+- [tests/test_export.py](../tests/test_export.py): os JSON do app só levam frases aprovadas, e cenário com palavra ou arte inexistente faz o export falhar.
 - [.github/workflows/ci.yml](../.github/workflows/ci.yml): **CI** (integração contínua). A cada push, o GitHub cria uma máquina limpa, sobe um Neo4j, ingere tudo do zero e roda os testes. Prova que o projeto funciona fora da sua máquina.
 
 O `pilot/` não tem teste.
@@ -737,15 +739,15 @@ Repositório: https://github.com/Roberto207/lexicity
 
 ## 10. O que falta
 
-**Fase 3 (ML), Fase 4 (tutor) e Fase 5 (interface).** A Fase 3 ainda não tem spec.
+**Fase 3 (ML), Fase 4 (tutor) e os cenários dos outros 18 lugares.** A Fase 3 ainda não tem spec.
 
 Pendências conhecidas das Fases 2 e 2b:
 
-- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais. Em correção: dois LLMs vão julgar cada frase ([spec](../specs/CORRECAO_FRASES.md)). As 15 que a leitura achou já foram reescritas em [correcoes_frases.jsonl](../correcoes_frases.jsonl).
+- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais. Em correção: dois LLMs julgaram cada frase, 2.614 estão escondidas, e falta reescrevê-las e julgá-las de novo ([spec](../specs/CORRECAO_FRASES.md)). As 15 que a leitura achou já foram reescritas em [correcoes_frases.jsonl](../correcoes_frases.jsonl).
 - Os 2.829 verbos compostos do WordNet não têm nível, então não receberam frase. Falta uma lista de frequência para escolher os que valem a pena.
 - O nível das palavras novas e das notas é estimado, não medido.
 
-**Pergunta em aberto para a Fase 4:** o tutor precisa de um LLM respondendo ao vivo, sem API paga e sem GPU na sua máquina. As opções estão em [04_compute.md](04_compute.md).
+**Pergunta em aberto para a Fase 4:** o tutor precisa de um LLM respondendo ao vivo, sem API paga e sem GPU na sua máquina. Ainda não há solução escolhida.
 
 ---
 

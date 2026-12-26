@@ -1,0 +1,90 @@
+/* Estilo do app: pensado primeiro para tela estreita de celular. */
+:root { --fundo: #f7f5ef; --cartao: #fff; --texto: #1f2a30; --fraco: #5d6b73; --destaque: #23485c;
+  --termo: #8a3b12; --termo-fundo: #fbe6d4; --certo: #1f7a45; --erro: #b3362c; }
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #12181c; --cartao: #1c252b; --texto: #e8edf0; --fraco: #9fb0ba; --destaque: #8cc4e0;
+    --termo: #ffc48f; --termo-fundo: #4a2f1c; --certo: #6fd09a; --erro: #ff9a8f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
+header, main { max-width: 620px; margin: 0 auto; padding: 8px 12px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.marca { font-weight: 700; font-size: 20px; text-decoration: none; }
+#offline { font-size: 12px; color: var(--fraco); }
+main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+a { color: var(--destaque); }
+h2 { margin: 12px 0 8px; font-size: 22px; }
+h2 small { font-weight: 400; color: var(--fraco); font-size: 15px; }
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--cartao);
+  border-top: 1px solid #8884; padding-bottom: env(safe-area-inset-bottom); }
+nav a { flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 18px; color: var(--fraco); }
+nav a span { font-size: 12px; }
+nav a[aria-current] { color: var(--destaque); font-weight: 700; }
+button, .botao, select, input { font: inherit; min-height: 44px; border-radius: 10px; border: 1px solid #8886;
+  background: var(--cartao); color: var(--texto); padding: 6px 14px; }
+button, .botao { cursor: pointer; }
+.botao { display: inline-flex; align-items: center; text-decoration: none; }
+input { width: 100%; }
+.barra { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.aviso, .conta { color: var(--fraco); text-align: center; }
+/* A cidade ocupa a altura livre entre o topo e a barra; só ela rola para os lados. */
+.na-cidade main { max-width: none; padding: 0; }
+.cidade { overflow-x: auto; overflow-y: hidden; height: calc(100dvh - 104px - env(safe-area-inset-bottom)); min-height: 420px; background: #8fd070; }
+.cidade svg { height: 100%; width: auto; display: block; }
+.cidade text { font-family: system-ui, sans-serif; }
+.lugar:hover .toque, .lugar:focus-visible .toque { fill: #ffffff33; }
+/* Cenário: cabe inteiro na tela, para a troca de cena não exigir rolagem. */
+.cenario .barra { justify-content: center; margin-top: 10px; }
+.trocar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.trocar h2 { margin: 0; text-align: center; font-size: 19px; }
+.trocar small { display: block; font-size: 13px; }
+.quadro { position: relative; aspect-ratio: 360 / 440; width: min(100%, (100dvh - 250px) * 360 / 440); min-width: min(100%, 330px); margin: 0 auto;
+  border-radius: 14px; overflow: hidden; touch-action: pan-y; }
+.fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.objeto { position: absolute; min-height: 0; padding: 0; border: 0; background: none; }
+.objeto img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 2px #0004); transition: transform .15s; }
+.objeto:hover img, .objeto:focus-visible img { transform: scale(1.08); }
+.painel { width: min(100%, 620px); max-width: none; max-height: 80dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 18px 18px 0 0;
+  background: var(--fundo); color: var(--texto); }
+.painel::backdrop { background: #0007; }
+.painel > div { padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
+.fechar { display: block; margin-left: auto; }
+.cartao { background: var(--cartao); border-radius: 14px; padding: 12px 14px; margin: 10px 0; border: 1px solid #8883;
+  content-visibility: auto; contain-intrinsic-size: auto 220px; }
+.cartao p { margin: 4px 0; }
+.topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.topo h3 { margin: 0; font-size: 20px; }
+.etiqueta { white-space: nowrap; flex-shrink: 0; font-size: 12px; color: var(--fraco); border: 1px solid #8886; border-radius: 6px; padding: 0 6px; margin-left: 4px; }
+.nivel { font-weight: 700; }
+.pt { color: var(--destaque); }
+.definicao { color: var(--fraco); font-size: 14px; }
+.frase { border-top: 1px solid #8883; margin-top: 8px; padding-top: 4px; }
+.voz { display: none; min-width: 44px; padding: 0; border: 0; background: transparent; }
+.tem-voz .voz { display: inline-block; }
+.acoes { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
+.sei[aria-pressed="true"] { background: #2e7d4f; color: #fff; border-color: #2e7d4f; }
+.reportar summary { min-height: 44px; display: flex; align-items: center; color: var(--fraco); font-size: 14px; cursor: pointer; }
+.reportar input { margin-bottom: 6px; }
+.pergunta { font-size: 32px; text-align: center; font-weight: 700; }
+.proximo { margin-top: 10px; }
+.livro { background: var(--cartao); border-radius: 6px 16px 16px 6px; border-left: 8px solid #b5763a; padding: 12px 16px 16px; }
+.livro h2 { font: 700 24px/1.25 Georgia, serif; margin: 4px 0 10px; }
+.livro h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--fraco); margin: 20px 0 4px; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0;
+  color: var(--texto); text-decoration: none; border-bottom: 1px solid #8883; }
+.voltar { display: inline-flex; align-items: center; min-height: 44px; color: var(--fraco); text-decoration: none; }
+.tema-nota { margin: 0; color: var(--fraco); font-size: 14px; }
+.resumo { font-size: 17px; }
+.termo { font-weight: 700; color: var(--termo); background: var(--termo-fundo); border-radius: 5px; padding: 0 4px; }
+.uso { border-left: 3px solid #b5763a88; padding: 2px 0 2px 12px; margin: 16px 0; }
+.uso p, .comparar p { margin: 3px 0; }
+.quando { font-weight: 600; }
+.exemplo { font-size: 18px; }
+.traducao { color: var(--fraco); }
+.comparar { background: #8881; border-radius: 12px; padding: 2px 14px 12px; margin-top: 20px; }
+.comparar h3 { margin-top: 12px; }
+.certo { color: var(--certo); }
+.errado { color: var(--erro); }
+.fontes { font-size: 13px; }
+.paginas { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 20px; }

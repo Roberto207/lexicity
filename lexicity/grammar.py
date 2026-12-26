@@ -1,5 +1,6 @@
 """Notas de gramática das palavras funcionais e escolha entre a e an (specs/FASE_2B.md).
 Existe porque o WordNet não tem artigos nem preposições, e são eles que mais erramos vindo do português."""
+import json
 import re
 import tomllib
 from functools import lru_cache
@@ -21,22 +22,31 @@ OPTIONAL MATCH (n)-[old:ABOUT]->() DELETE old
 WITH DISTINCT n, r UNWIND r.words AS w
 MERGE (f:FunctionWord {lemma: w}) SET f.source = 'grammar.toml'
 MERGE (n)-[:ABOUT]->(f)
-RETURN count(DISTINCT n) AS n
 """
+# Nota que saiu do arquivo sai do grafo: o grammar.toml é a fonte única.
+Q_PRUNE = "MATCH (n:GrammarNote) WHERE NOT n.id IN $ids DETACH DELETE n"
 Q_NOTES = """
 MATCH (:FunctionWord {lemma: $word})<-[:ABOUT]-(n:GrammarNote)
 RETURN n {.*} AS note ORDER BY n.level_est, n.id
 """
 
 
+def read() -> list[dict]:
+    """As notas do grammar.toml; existe porque a carga no grafo e o export do app leem o mesmo arquivo."""
+    with NOTES.open("rb") as f:
+        return tomllib.load(f)["note"]
+
+
 def load(driver) -> int:
     """Grava as notas do grammar.toml no grafo; recarregar atualiza as existentes, para o arquivo ser a fonte única."""
-    with NOTES.open("rb") as f:
-        rows = [{"id": n["id"], "words": n["words"], "props": {k: v for k, v in n.items() if k != "words"}}
-                for n in tomllib.load(f)["note"]]
+    # usos é lista de listas, que o Neo4j não guarda como propriedade: vai como texto JSON.
+    rows = [{"id": n["id"], "words": n["words"], "props": {k: v for k, v in n.items() if k != "words"}
+             | {"usos": json.dumps(n["usos"], ensure_ascii=False)}} for n in read()]
     for q in Q_CONSTRAINTS:
         driver.execute_query(q)
-    return driver.execute_query(Q_LOAD, rows=rows).records[0]["n"]
+    driver.execute_query(Q_PRUNE, ids=[r["id"] for r in rows])
+    driver.execute_query(Q_LOAD, rows=rows)
+    return len(rows)
 
 
 def notes(driver, word: str) -> list[dict]:
