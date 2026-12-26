@@ -8,11 +8,13 @@ Gerado por `lexicity generate report`. 11401 frases, modelo `gemma-4-12b-q8`, re
 
 | Frase | Itens | % |
 |---|---|---|
-| `aprovado` | 4001 | 99.2% |
+| `aprovado` | 3055 | 75.8% |
+| `suspeito` | 946 | 23.5% |
 | `reprovado` | 31 | 0.8% |
 
 | Motivo da reprovação | Itens | % |
 |---|---|---|
+| `juiz` | 946 | 23.5% |
 | `sem_o_lema` | 31 | 0.8% |
 
 | Tradução da palavra no grafo | Itens | % |
@@ -32,23 +34,25 @@ Fração média de palavras acima do nível: 14.5%.
 
 | Frase | Itens | % |
 |---|---|---|
-| `aprovado` | 6563 | 99.3% |
+| `aprovado` | 5010 | 75.8% |
+| `suspeito` | 1553 | 23.5% |
 | `reprovado` | 49 | 0.7% |
 
 | Motivo da reprovação | Itens | % |
 |---|---|---|
+| `juiz` | 1553 | 23.5% |
 | `sem_o_lema` | 49 | 0.7% |
 
 | Tradução da palavra no grafo | Itens | % |
 |---|---|---|
-| `pt_ok` | 3536 | 53.5% |
+| `pt_ok` | 3537 | 53.5% |
 | `pt_ausente_no_grafo` | 1622 | 24.5% |
-| `pt_divergente` | 1454 | 22.0% |
+| `pt_divergente` | 1453 | 22.0% |
 
 | Tradução da palavra fora da frase | Itens | % |
 |---|---|---|
-| `False` | 5989 | 90.6% |
-| `True` | 623 | 9.4% |
+| `False` | 5994 | 90.7% |
+| `True` | 618 | 9.3% |
 
 Fração média de palavras acima do nível: 1.5%.
 
@@ -56,12 +60,14 @@ Fração média de palavras acima do nível: 1.5%.
 
 | Frase | Itens | % |
 |---|---|---|
-| `aprovado` | 750 | 99.1% |
-| `reprovado` | 7 | 0.9% |
+| `aprovado` | 638 | 84.3% |
+| `suspeito` | 115 | 15.2% |
+| `reprovado` | 4 | 0.5% |
 
 | Motivo da reprovação | Itens | % |
 |---|---|---|
-| `sem_o_lema` | 7 | 0.9% |
+| `juiz` | 115 | 15.2% |
+| `sem_o_lema` | 4 | 0.5% |
 
 | Tradução da palavra no grafo | Itens | % |
 |---|---|---|
@@ -71,16 +77,17 @@ Fração média de palavras acima do nível: 1.5%.
 
 | Tradução da palavra fora da frase | Itens | % |
 |---|---|---|
-| `False` | 699 | 92.3% |
-| `True` | 58 | 7.7% |
+| `False` | 700 | 92.5% |
+| `True` | 57 | 7.5% |
 
 ## Como ler
 
 - `pt_divergente` não é erro comprovado: o português do grafo é incompleto.
 - `pt_fora_da_frase` verdadeiro quase sempre é sinônimo; serve para achar incoerências, não para reprovar.
 - A fração acima do nível superestima: o nível de cada palavra é o menor entre os sentidos dela.
-- O validador não confere se a frase usa o sentido certo; isso só a leitura mostra.
-- Frases repetidas: 311 textos servem a mais de um sentido (657 itens).
+- O validador não confere se a frase usa o sentido certo; isso fica com os juízes e a leitura.
+- `suspeito`: reprovada pelos juízes (`suspeitas.jsonl`); fica no grafo, mas não aparece na consulta nem no app.
+- Frases repetidas: 310 textos servem a mais de um sentido (655 itens).
 
 ## Cenas: 21, com 1685 itens
 

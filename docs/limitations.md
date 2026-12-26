@@ -1,0 +1,26 @@
+# Limitations
+
+## Content
+
+- **Some visible sentences are still wrong.** In a reading of 100 B2-C2 sentences, 8 had a serious error (95% interval: about 4% to 15%). The LLM judges catch 10 of 16 known serious errors, so hiding what they flag lowers the rate but does not remove the problem. The new rate has not been measured yet.
+- **The judges also hide good sentences**: 15.4% of the good ones in the calibration set. They are being rewritten and judged again.
+- **Most of the review was done by a language model.** Claude read the B2-C2 sample, the place vocabulary and the added words. Human reading covered the pilot and 100 items from A1 to B1.
+- **CEFR levels are estimates.** The authors of the source assigned them with an LLM. Levels of added words and grammar notes are estimates made in this project.
+- **Portuguese is incomplete.** OpenWN-PT covers 77.8% of the senses with a level, and some lemmas are rare or odd.
+- **Grammar notes simplify.** They were rewritten from Wikipedia and Wiktionary, with sources linked, and were not reviewed by an English teacher.
+
+## Coverage
+
+- WordNet 3.0 dates from 2006. 214 newer or missing items were added in `lexico_extra.jsonl`.
+- 2,829 WordNet multi-word verbs have no level, so they have no sentence.
+- Only 13.7% of the senses with a level have an antonym.
+- 18 of the 21 places have no illustrated scenes yet.
+
+## Benchmark
+
+Graph against vector search uses WordNet's edges as the answer key, so the graph is right by construction. The benchmark measures what embeddings lose on structural questions; it does not show that graphs are better in general.
+
+## App
+
+- Progress and reports stay in the browser of each device. There is no account or sync.
+- Pronunciation uses the voice installed on the device and is hidden when there is no English voice.

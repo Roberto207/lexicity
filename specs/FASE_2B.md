@@ -1,6 +1,6 @@
 # Fase 2b: gramática e palavras que faltam
 
-**Status:** entregue em 2026-12-23 | **Critérios:** C9 a C14
+**Status:** entregue em 2026-12-23 | **Critérios:** C9 a C14 de [loop_fase2b.md](../loops/loop_fase2b.md)
 
 ## Problema
 

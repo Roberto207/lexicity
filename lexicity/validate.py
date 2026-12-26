@@ -7,11 +7,13 @@ from os.path import commonprefix
 from lexicity.queries import clean_pt, lemmas
 
 MAX_WORDS = 20
+MAX_GAP = 3  # palavras entre o verbo e a partícula: put [his mistake] down to
+POSSESSIVES = {"my", "your", "his", "her", "its", "our", "their"}
 TOKEN = re.compile(r"[A-Za-z]+(?:'[a-z]+)?")
 
 Q_SENSE = """
 MATCH (w:Word)-[:HAS_SENSE]->(s:Sense {id: $sense_id})-[:IN_SYNSET]->(y:Synset)
-RETURN w.lemma AS lemma, s.cefr AS cefr,
+RETURN w.lemma AS lemma, w.pos AS pos, s.cefr AS cefr,
        EXISTS { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {lang: 'en'}) WHERE e.lemma =~ '[A-Z].*' } AS proper,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(p:Word {lang: 'pt'}) RETURN DISTINCT p.lemma } AS pt
 """
@@ -72,17 +74,20 @@ def pt_outside(word_pt: str, pt: str) -> bool:
                    for w in words for t in _pt_words(pt))
 
 
-def _contains(driver, text: str, tokens: list[str], lemma: str) -> bool:
-    """A frase usa o lema, com uma palavra dele podendo estar flexionada (fridges, living rooms, puts up with)?"""
-    # Lema com hífen ou ponto (well-known, A.M.) não sobrevive à separação em tokens: procura no texto.
-    if "-" in lemma or "." in lemma:
+def _contains(driver, text: str, tokens: list[str], lemma: str, pos: str = "") -> bool:
+    """A frase usa o lema, com uma palavra dele podendo estar flexionada (fridges, living rooms, puts up with)?
+    Aceita outro possessivo (off the top of my head) e, em verbo, o objeto no meio (put his mistake down to)."""
+    # Lema com hífen, ponto ou número (well-known, A.M., F1 score) não sobrevive à separação em tokens: procura no texto.
+    if re.search(r"[-.\d]", lemma):
         return bool(re.search(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE))
     parts = lemma.lower().split()
-    for i in range(len(tokens) - len(parts) + 1):
-        window = [t.lower() for t in tokens[i : i + len(parts)]]
-        changed = [(t, p) for t, p in zip(window, parts) if t != p]
-        if not changed or (len(changed) == 1 and changed[0][1] in lemmas(driver, changed[0][0])):
-            return True
+    words = [t.lower() for t in tokens]
+    for gap in range(MAX_GAP + 1 if pos == "v" and len(parts) > 1 else 1):
+        for i in range(len(words) - len(parts) - gap + 1):
+            window = [words[i], *words[i + 1 + gap : i + gap + len(parts)]]
+            changed = [(t, p) for t, p in zip(window, parts) if t != p and not {t, p} <= POSSESSIVES]
+            if not changed or (len(changed) == 1 and changed[0][1] in lemmas(driver, changed[0][0])):
+                return True
     return False
 
 
@@ -93,7 +98,7 @@ def example(driver, sense_id: str, text: str) -> dict:
     tokens = TOKEN.findall(text)
     if len(tokens) > MAX_WORDS:
         status, reason = "reprovado", "longa"
-    elif not _contains(driver, text, tokens, sense["lemma"]):
+    elif not _contains(driver, text, tokens, sense["lemma"], sense["pos"]):
         status, reason = "reprovado", "sem_o_lema"
     else:
         status, reason = "aprovado", None

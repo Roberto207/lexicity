@@ -1,4 +1,6 @@
 """Testes da Fase 2b (specs/FASE_2B.md): notas de gramática, a/an e classes novas."""
+import json
+
 import pytest
 
 from lexicity import generate, grammar, scenes, validate
@@ -21,11 +23,27 @@ def test_c10_c11_notes_are_complete_and_linked(driver):
     assert grammar.notes(driver, "kitchen") == []
 
 
+def test_v6_v7_notes_cover_the_topics_and_are_well_formed():
+    notes = {n["id"]: n for n in grammar.read()}
+    assert {"a-an", "the", "am-is-are", "was-were", "do-does", "have-has", "there-is-are", "verbo-com-s", "ing", "passado",
+            "present-perfect", "used-to", "lugar", "tempo", "duracao-prazo", "plural", "some-any", "much-many", "this-that",
+            "possessivos", "will-going-to", "can-could", "must-should", "perguntas-wh", "comparativos", "if",
+            "who-which-that", "make-do", "ing-ou-to"} <= set(notes)
+    for n in notes.values():
+        assert len(n["usos"]) >= 2 and all(len(u) == 3 for u in n["usos"]) and n["sources"] and n["tema"], n["id"]
+        for text in (n["rule"], n["right"], n["wrong"], n["why"], *[t for u in n["usos"] for t in u]):
+            assert text.count("`") % 2 == 0, (n["id"], text)  # crase sem par quebraria o destaque
+
+
 def test_phrasal_verb_may_inflect_in_any_word(driver):
-    contains = lambda text, lemma: validate._contains(driver, text, validate.TOKEN.findall(text), lemma)
+    contains = lambda text, lemma, pos="v": validate._contains(driver, text, validate.TOKEN.findall(text), lemma, pos)
     assert contains("She puts up with the noise.", "put up with")
     assert contains("We ran out of milk.", "run out of")
     assert not contains("She puts the box up.", "put up with")
+    assert contains("I put his mistake down to a lack of experience.", "put down to")
+    assert contains("I can't say it off the top of my head.", "off the top of your head", "r")
+    assert contains("The F1 score is high.", "F1 score", "n")
+    assert not contains("The living and dining rooms are big.", "living room", "n")  # objeto no meio só vale em verbo
 
 
 def test_c13_extra_accepts_connectives_but_noun_and_verb_need_a_hypernym(driver, tmp_path, monkeypatch):
@@ -43,3 +61,15 @@ def test_c13_extra_accepts_connectives_but_noun_and_verb_need_a_hypernym(driver,
     finally:
         driver.execute_query("MATCH (n {source: 'llm'}) WHERE n.id CONTAINS '-de-teste' OR n.id CONTAINS 'teste-pt' "
                              "DETACH DELETE n")
+
+
+def test_hand_fixes_survive_a_reload(driver, tmp_path):
+    fix = json.loads(generate.FIXES.read_text(encoding="utf-8").splitlines()[0])
+    bad = {"sense_id": fix["sense_id"], "text": "Frase errada.", "pt": "x", "word_pt": "x", "model": "teste-fix"}
+    (tmp_path / "p.jsonl").write_text(json.dumps(bad), encoding="utf-8")
+    try:
+        generate.load(driver, tmp_path / "p.jsonl")
+        got = driver.execute_query("MATCH (x:Example {model: 'teste-fix'}) RETURN x.text AS t, x.corrigida_por AS c").records[0]
+        assert (got["t"], got["c"]) == (fix["text"], "claude")
+    finally:
+        driver.execute_query("MATCH (x:Example {model: 'teste-fix'}) DETACH DELETE x")

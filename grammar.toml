@@ -1,156 +1,530 @@
-# Notas de gramática para palavras funcionais, que o WordNet não tem (specs/FASE_2B.md).
-# Regras reescritas em português a partir da fonte de cada nota; os exemplos são próprios.
+# Notas de gramática para o app e o grafo (specs/FASE_2B.md e specs/MAPA_V2.md).
+# Regras reescritas em português a partir das fontes de cada nota; os exemplos são próprios.
+# Termo em inglês vai entre crases e sai destacado no app. Cada uso é: quando, exemplo, tradução.
 
 [[note]]
-id = "a-an-som"
-title = "a ou an: vale o som, não a letra"
+id = "a-an"
+tema = "Artigos"
+title = "Quando usar a ou an"
 words = ["a", "an"]
 level_est = "A1"
-rule = "Use an antes de som de vogal e a antes de som de consoante. A letra não decide: hour começa com h mudo (an hour) e university começa com o som de 'iu' (a university). Sigla lida letra a letra segue o nome da primeira letra (an MRI, an MP3); sigla lida como palavra segue o som da palavra (a NATO member)."
-right = "It took an hour to walk to a university."
-wrong = "It took a hour to walk to an university."
-why = "Hour começa com som de vogal; university, com som de consoante."
-sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
-
-[[note]]
-id = "a-an-uso"
-title = "a/an: um qualquer, só no singular contável"
-words = ["a", "an"]
-level_est = "A1"
-rule = "Use a ou an com substantivo contável no singular quando não importa qual é, ou na primeira vez que ele aparece. Não use com plural nem com incontáveis (information, advice, water)."
-right = "I have a car."
+rule = "`a` e `an` querem dizer um ou uma. Quem decide entre os dois é o som que vem depois, não a letra."
+usos = [
+  ["`an` antes de som de vogal", "I ate `an` apple.", "Eu comi uma maçã."],
+  ["`a` antes de som de consoante", "She has `a` dog.", "Ela tem um cachorro."],
+  ["`an` quando o h é mudo", "It took `an` hour.", "Levou uma hora."],
+  ["`a` quando a letra é vogal, mas o som é de 'iu'", "He goes to `a` university.", "Ele estuda numa universidade."],
+  ["Com coisa que se conta, no singular, quando não importa qual é", "I need `a` pen.", "Preciso de uma caneta."],
+]
+right = "I have `a` car."
 wrong = "I have car."
-why = "O português aceita 'tenho carro'; em inglês, o substantivo contável no singular precisa de artigo ou de outro determinante (my car, this car)."
+why = "O português aceita 'tenho carro'. Em inglês, uma coisa contável no singular precisa de `a`, `an` ou outra palavra no lugar, como `my`. Com plural e com incontáveis (water, advice) não se usa `a` nem `an`."
 sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
 
 [[note]]
-id = "the-uso"
-title = "the: quem ouve sabe qual é"
+id = "the"
+tema = "Artigos"
+title = "Quando usar the (e quando não usar artigo)"
 words = ["the"]
 level_est = "A1"
-rule = "Use the quando a coisa é única ou já ficou clara pelo contexto. Serve para singular, plural e incontável."
-right = "I bought a book. The book is about cats."
-wrong = "I bought a book. A book is about cats."
-why = "É o mesmo livro da primeira frase, e o ouvinte já sabe qual é. Com a book, pareceria outro livro."
+rule = "Use `the` quando quem ouve sabe de qual coisa você fala. Para falar de algo em geral, não use artigo."
+usos = [
+  ["A coisa já apareceu na conversa", "I bought a book. `The` book is about cats.", "Comprei um livro. O livro é sobre gatos."],
+  ["Só existe uma, ou o contexto deixa claro", "Close `the` door, please.", "Feche a porta, por favor."],
+  ["Sem artigo: algo em geral, no plural ou incontável", "Dogs like water.", "Os cachorros gostam de água."],
+  ["Sem artigo: a maioria dos nomes de pessoas, cidades e países", "I love Brazil.", "Eu amo o Brasil."],
+]
+right = "Life is short."
+wrong = "`The` life is short."
+why = "O português usa artigo para falar da vida em geral; o inglês não. Alguns nomes de países fogem da regra e levam `the`: `the` United States."
 sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
 
 [[note]]
-id = "sem-artigo"
-title = "Sem artigo: coisas em geral e nomes próprios"
-words = ["the", "a", "an"]
+id = "am-is-are"
+tema = "Verbo to be e auxiliares"
+title = "Quando usar am, is ou are"
+words = ["am", "is", "are"]
+level_est = "A1"
+rule = "Os três são o verbo `be` (ser ou estar) no presente. A pessoa decide qual usar."
+usos = [
+  ["`am` só com I", "I `am` tired.", "Eu estou cansado."],
+  ["`is` com he, she, it ou uma coisa só", "The soup `is` hot.", "A sopa está quente."],
+  ["`are` com you, we, they ou mais de um", "My friends `are` here.", "Meus amigos estão aqui."],
+  ["Pergunta: o verbo vem antes da pessoa", "`Are` you ready?", "Você está pronto?"],
+  ["Negativa: `not` depois do verbo", "She `is not` at home.", "Ela não está em casa."],
+]
+right = "She `is` a doctor."
+wrong = "She `are` a doctor."
+why = "She é uma pessoa só, então pede `is`. Na fala, encurta-se: I'm, she's, they're."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_verbs&oldid=1383235232", "https://en.wiktionary.org/w/index.php?title=be&oldid=96336559"]
+
+[[note]]
+id = "was-were"
+tema = "Verbo to be e auxiliares"
+title = "Quando usar was ou were"
+words = ["was", "were"]
+level_est = "A1"
+rule = "São o passado de `am`, `is` e `are`: era, estava ou foi."
+usos = [
+  ["`was` com I, he, she, it ou uma coisa só", "The movie `was` good.", "O filme foi bom."],
+  ["`were` com you, we, they ou mais de um", "We `were` at the park.", "Nós estávamos no parque."],
+  ["Pergunta: o verbo vem antes", "`Were` they late?", "Eles se atrasaram?"],
+]
+right = "They `were` happy."
+wrong = "They `was` happy."
+why = "They é plural, então pede `were`. Com you, use sempre `were`, mesmo falando com uma pessoa só."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_verbs&oldid=1383235232"]
+
+[[note]]
+id = "do-does"
+tema = "Verbo to be e auxiliares"
+title = "Quando usar do ou does"
+words = ["do", "does", "don't", "doesn't"]
+level_est = "A1"
+rule = "`do` e `does` montam perguntas e negativas no presente com verbos comuns. Eles não são traduzidos."
+usos = [
+  ["`do` com I, you, we, they", "`Do` you like coffee?", "Você gosta de café?"],
+  ["`does` com he, she, it", "`Does` she work here?", "Ela trabalha aqui?"],
+  ["Negativa: `don't`", "I `don't` eat meat.", "Eu não como carne."],
+  ["Negativa: `doesn't`", "He `doesn't` drive.", "Ele não dirige."],
+]
+right = "`Does` she like music?"
+wrong = "`Does` she likes music?"
+why = "O s já está em `does`; por isso o outro verbo volta à forma simples. Com `be` e `can` não se usa `do`: Are you ready? Can you swim?"
+sources = ["https://en.wikipedia.org/w/index.php?title=Do-support&oldid=1386583952"]
+
+[[note]]
+id = "have-has"
+tema = "Verbo to be e auxiliares"
+title = "Quando usar have ou has"
+words = ["have", "has"]
+level_est = "A1"
+rule = "Os dois querem dizer ter. `has` é a forma de he, she e it."
+usos = [
+  ["`have` com I, you, we, they", "I `have` two brothers.", "Eu tenho dois irmãos."],
+  ["`has` com he, she, it", "The house `has` a garden.", "A casa tem um jardim."],
+  ["Pergunta e negativa voltam para `have`", "Does he `have` a car?", "Ele tem carro?"],
+]
+right = "She `has` a cat."
+wrong = "She `have` a cat."
+why = "Com she, o verbo muda para `has`. Depois de `does` ou `doesn't`, porém, volta a ser `have`."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_verbs&oldid=1383235232", "https://en.wiktionary.org/w/index.php?title=have&oldid=96573222"]
+
+[[note]]
+id = "there-is-are"
+tema = "Verbo to be e auxiliares"
+title = "Quando usar there is ou there are"
+words = ["there"]
+level_est = "A1"
+rule = "Os dois dizem que algo existe em um lugar: tem ou há."
+usos = [
+  ["`there is` com um só ou com incontável", "`There is` a bank near here.", "Tem um banco aqui perto."],
+  ["`there are` com mais de um", "`There are` five chairs.", "Tem cinco cadeiras."],
+  ["Pergunta: troque a ordem", "`Is there` any milk?", "Tem leite?"],
+]
+right = "`There is` a problem."
+wrong = "`Have` a problem."
+why = "O português usa 'tem' para existir. Em inglês, `have` só indica quem possui algo."
+sources = ["https://en.wikipedia.org/w/index.php?title=Existential_clause&oldid=1367016634", "https://en.wiktionary.org/w/index.php?title=there_is&oldid=93484035", "https://en.wiktionary.org/w/index.php?title=there_are&oldid=89634006"]
+
+[[note]]
+id = "verbo-com-s"
+tema = "Verbos no presente e no passado"
+title = "Quando o verbo ganha s no final"
+words = ["he", "she", "it"]
+level_est = "A1"
+rule = "No presente, o verbo ganha `s` com he, she, it ou uma pessoa ou coisa só."
+usos = [
+  ["A maioria: só `s`", "He share`s` his food.", "Ele divide a comida dele."],
+  ["Depois de s, sh, ch, x, z e de consoante + o: `es`", "She go`es` to school.", "Ela vai à escola."],
+  ["Consoante + y: troca por `ies`", "He stud`ies` at night.", "Ele estuda à noite."],
+  ["Vogal + y: só `s`", "She play`s` the piano.", "Ela toca piano."],
+]
+right = "My sister work`s` here."
+wrong = "My sister work here."
+why = "My sister equivale a she. Com I, you, we e they o verbo fica sem `s`, e `can`, `must` e `will` nunca ganham `s`."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_verbs&oldid=1383235232"]
+
+[[note]]
+id = "ing"
+tema = "Verbos no presente e no passado"
+title = "Quando usar o verbo com -ing"
+words = []
 level_est = "A2"
-rule = "Não use the para falar de algo em geral (plural ou incontável), nem antes da maioria dos nomes de pessoas, cidades e países. Alguns nomes fogem disso, então aprenda o artigo junto com o nome."
-right = "Life is short, and I love Brazil."
-wrong = "The life is short, and I love the Brazil."
-why = "O português usa artigo nos dois casos (a vida, o Brasil); o inglês não."
-sources = ["https://en.wikipedia.org/w/index.php?title=English_articles&oldid=1392598557"]
+rule = "`am`, `is` ou `are` + verbo com `-ing` mostra algo em andamento ou temporário. O presente simples mostra rotina."
+usos = [
+  ["Acontece agora", "I `am reading`.", "Estou lendo."],
+  ["Temporário", "She `is living` with her aunt this month.", "Ela está morando com a tia este mês."],
+  ["Combinado para breve", "We `are leaving` tomorrow.", "Vamos embora amanhã."],
+  ["Rotina: presente simples, sem `-ing`", "I `read` every night.", "Eu leio toda noite."],
+]
+right = "I `know` the answer."
+wrong = "I `am knowing` the answer."
+why = "Verbos de estado, como know, believe e need, em geral não usam `-ing`."
+sources = ["https://en.wikipedia.org/w/index.php?title=Uses_of_English_verb_forms&oldid=1390832223"]
 
 [[note]]
-id = "at-tempo"
-title = "at: hora e momento exato"
-words = ["at"]
-level_est = "A1"
-rule = "Use at com horas e com pontos no tempo: at 7 o'clock, at noon, at midnight. Também se diz at night."
-right = "The class starts at 7 o'clock."
-wrong = "The class starts in 7 o'clock."
-why = "Hora é um ponto no tempo, não um período."
-sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074"]
-
-[[note]]
-id = "on-tempo"
-title = "on: dias e datas"
-words = ["on"]
-level_est = "A1"
-rule = "Use on com dias da semana e com datas que incluem o dia: on Monday, on May 10th, on my birthday."
-right = "We have a meeting on Monday."
-wrong = "We have a meeting in Monday."
-why = "O português usa 'na segunda' e leva a in; com dia, o inglês usa on."
-sources = ["https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
-
-[[note]]
-id = "in-tempo"
-title = "in: meses, anos e partes do dia"
-words = ["in"]
-level_est = "A1"
-rule = "Use in com períodos: in May, in 2026, in the summer, in the morning. À noite é at night, e com o dia da semana volta o on (on Monday morning). Também indica quanto falta: in two days (daqui a dois dias)."
-right = "I was born in May."
-wrong = "I was born on May."
-why = "Mês sozinho é período; on só aparece quando há o dia (on May 10th)."
-sources = ["https://en.wiktionary.org/w/index.php?title=in&oldid=96423445", "https://en.wiktionary.org/w/index.php?title=at&oldid=96411074", "https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
-
-[[note]]
-id = "at-lugar"
-title = "at: um ponto ou o local de uma atividade"
-words = ["at"]
+id = "passado"
+tema = "Verbos no presente e no passado"
+title = "Quando usar o passado simples (-ed e did)"
+words = ["did", "didn't"]
 level_est = "A2"
-rule = "Use at para um ponto (at the bus stop, at the door) e para o lugar visto pela atividade (at work, at school, at home)."
-right = "I am waiting at the bus stop."
-wrong = "I am waiting in the bus stop."
-why = "O ponto de ônibus é visto como um ponto de referência, não como um espaço fechado."
-sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074"]
+rule = "Use para algo que terminou em um momento passado. O verbo é igual para todas as pessoas."
+usos = [
+  ["Regular: `-ed`", "I work`ed` yesterday.", "Eu trabalhei ontem."],
+  ["Irregular: forma própria", "She `went` home.", "Ela foi para casa."],
+  ["Pergunta: `did` + verbo simples", "`Did` you see it?", "Você viu?"],
+  ["Negativa: `didn't` + verbo simples", "He `didn't` call.", "Ele não ligou."],
+]
+right = "`Did` you `go`?"
+wrong = "`Did` you `went`?"
+why = "O passado já está em `did`; por isso o outro verbo volta à forma simples."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_verbs&oldid=1383235232", "https://en.wikipedia.org/w/index.php?title=Do-support&oldid=1386583952"]
 
 [[note]]
-id = "on-lugar"
-title = "on: em cima, encostado ou a bordo"
-words = ["on"]
+id = "present-perfect"
+tema = "Verbos no presente e no passado"
+title = "Quando usar have done ou did"
+words = ["ever", "never", "already", "yet"]
+level_est = "B1"
+rule = "`have` ou `has` + particípio liga o passado ao presente. O passado simples conta algo encerrado, com data."
+usos = [
+  ["Experiência, sem dizer quando", "I `have been` to Chile.", "Já fui ao Chile."],
+  ["Começou antes e continua", "She `has lived` here since 2020.", "Ela mora aqui desde 2020."],
+  ["Resultado que importa agora", "I `have lost` my keys.", "Perdi minhas chaves."],
+  ["Com data ou momento encerrado: passado simples", "I `went` to Chile in 2019.", "Fui ao Chile em 2019."],
+]
+right = "I `saw` her yesterday."
+wrong = "I `have seen` her yesterday."
+why = "Yesterday é um momento encerrado, então pede o passado simples."
+sources = ["https://en.wikipedia.org/w/index.php?title=Uses_of_English_verb_forms&oldid=1390832223"]
+
+[[note]]
+id = "used-to"
+tema = "Verbos no presente e no passado"
+title = "Quando usar used to"
+words = ["used"]
+level_est = "B1"
+rule = "`used to` + verbo fala de um hábito ou situação do passado que acabou."
+usos = [
+  ["Hábito que acabou", "I `used to` smoke.", "Eu fumava."],
+  ["Situação que mudou", "This `used to` be a school.", "Isto era uma escola."],
+  ["Pergunta e negativa: `use to` depois de `did`", "Did you `use to` live here?", "Você morava aqui?"],
+]
+right = "I `used to` play football."
+wrong = "I `use to` play football."
+why = "Na afirmativa é sempre `used`. Para um hábito de hoje, use `usually`: I usually play football."
+sources = ["https://en.wiktionary.org/w/index.php?title=used_to&oldid=95843140", "https://en.wikipedia.org/w/index.php?title=Uses_of_English_verb_forms&oldid=1390832223"]
+
+[[note]]
+id = "lugar"
+tema = "Lugar e tempo"
+title = "Quando usar at, on, in ou to com lugar"
+words = ["at", "on", "in", "to"]
+level_est = "A1"
+rule = "`in` é dentro, `on` é em contato com uma superfície, `at` é um ponto e `to` é movimento até o destino."
+usos = [
+  ["`in`: dentro de um espaço, cidade ou país", "She lives `in` Brazil.", "Ela mora no Brasil."],
+  ["`on`: em cima ou encostado", "The keys are `on` the table.", "As chaves estão na mesa."],
+  ["`on`: ônibus, trem, avião, bicicleta", "I'm `on` the bus.", "Estou no ônibus."],
+  ["`at`: um ponto ou o local de uma atividade", "He is `at` work.", "Ele está no trabalho."],
+  ["`to`: ir até um lugar", "We went `to` the beach.", "Fomos à praia."],
+]
+right = "I went `to` the beach."
+wrong = "I went `in` the beach."
+why = "O português diz 'fui na praia'. Com verbo de movimento, o inglês usa `to`. Home não leva `to`: go home."
+sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074", "https://en.wiktionary.org/w/index.php?title=on&oldid=96586865", "https://en.wiktionary.org/w/index.php?title=in&oldid=96423445", "https://en.wiktionary.org/w/index.php?title=to&oldid=96322624", "https://en.wiktionary.org/w/index.php?title=home&oldid=96448660"]
+
+[[note]]
+id = "tempo"
+tema = "Lugar e tempo"
+title = "Quando usar at, on ou in com tempo"
+words = ["at", "on", "in"]
+level_est = "A1"
+rule = "Do mais exato para o mais amplo: `at` para hora, `on` para dia, `in` para mês, ano e período."
+usos = [
+  ["`at`: horas e momentos exatos", "The class starts `at` 7 o'clock.", "A aula começa às 7 horas."],
+  ["`on`: dias e datas", "We met `on` Monday.", "Nós nos vimos na segunda."],
+  ["`in`: meses, anos e estações", "I was born `in` May.", "Nasci em maio."],
+  ["`in`: partes do dia, mas `at` night", "I run `in` the morning.", "Eu corro de manhã."],
+  ["`in`: quanto falta", "It starts `in` two days.", "Começa daqui a dois dias."],
+]
+right = "See you `on` Friday."
+wrong = "See you `in` Friday."
+why = "'Na sexta' leva a pensar em `in`, mas dia da semana pede `on`, mesmo com parte do dia: `on` Friday morning."
+sources = ["https://en.wiktionary.org/w/index.php?title=at&oldid=96411074", "https://en.wiktionary.org/w/index.php?title=on&oldid=96586865", "https://en.wiktionary.org/w/index.php?title=in&oldid=96423445"]
+
+[[note]]
+id = "duracao-prazo"
+tema = "Lugar e tempo"
+title = "Quando usar for, since, during, by ou until"
+words = ["for", "since", "during", "by", "until"]
+level_est = "B1"
+rule = "Cada uma responde a uma pergunta: por quanto tempo, desde quando, durante o quê, até que prazo ou até que momento."
+usos = [
+  ["`for`: por quanto tempo", "I slept `for` two hours.", "Dormi por duas horas."],
+  ["`since`: desde quando", "I have lived here `since` 2023.", "Moro aqui desde 2023."],
+  ["`during`: durante um evento", "He slept `during` the film.", "Ele dormiu durante o filme."],
+  ["`by`: prazo, no máximo até", "Send it `by` Friday.", "Envie até sexta."],
+  ["`until`: continua até", "I'll be here `until` Friday.", "Fico aqui até sexta."],
+]
+right = "I waited `for` two hours."
+wrong = "I waited `during` two hours."
+why = "O português diz 'durante duas horas'. Com quantidade de tempo, o inglês usa `for`."
+sources = ["https://en.wiktionary.org/w/index.php?title=for&oldid=96562824", "https://en.wiktionary.org/w/index.php?title=since&oldid=96400325", "https://en.wiktionary.org/w/index.php?title=during&oldid=95635811", "https://en.wiktionary.org/w/index.php?title=by&oldid=96385659", "https://en.wiktionary.org/w/index.php?title=until&oldid=95588588"]
+
+[[note]]
+id = "plural"
+tema = "Quantidade e nomes"
+title = "Quando usar s, es ou ies no plural"
+words = []
+level_est = "A1"
+rule = "O plural quase sempre termina em `s`. O final da palavra decide a grafia, e alguns plurais são irregulares."
+usos = [
+  ["A maioria: `s`", "two car`s`", "dois carros"],
+  ["Depois de s, sh, ch, x: `es`", "three box`es`", "três caixas"],
+  ["Consoante + y: `ies`", "two cit`ies`", "duas cidades"],
+  ["Irregulares: decore", "one child, two `children`", "uma criança, duas crianças"],
+  ["Incontáveis: sem plural", "some `information`", "algumas informações"],
+]
+right = "The red cars are fast."
+wrong = "The `reds` cars are fast."
+why = "Em inglês, só o substantivo vai para o plural. O adjetivo nunca muda."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_plurals&oldid=1377122153"]
+
+[[note]]
+id = "some-any"
+tema = "Quantidade e nomes"
+title = "Quando usar some ou any"
+words = ["some", "any"]
 level_est = "A2"
-rule = "Use on para contato com uma superfície (on the table, on the wall) e para transporte coletivo ou montado (on a bus, on a plane, on a bicycle)."
-right = "Your keys are on the table."
-wrong = "Your keys are in the table."
-why = "In indicaria que as chaves estão dentro da mesa."
-sources = ["https://en.wiktionary.org/w/index.php?title=on&oldid=96586865"]
+rule = "Os dois indicam uma quantidade sem dizer quanto. `some` é mais comum em afirmações; `any`, em perguntas e negativas."
+usos = [
+  ["`some` em afirmações", "I have `some` money.", "Tenho algum dinheiro."],
+  ["`any` em negativas", "I don't have `any` money.", "Não tenho nenhum dinheiro."],
+  ["`any` em perguntas", "Do you have `any` questions?", "Você tem alguma pergunta?"],
+  ["`some` ao oferecer ou pedir", "Would you like `some` tea?", "Quer um chá?"],
+]
+right = "I don't have `any` friends here."
+wrong = "I don't have `some` friends here."
+why = "A negativa com `not` pede `any`. Em afirmações, `any` quer dizer qualquer: `Any` bus will do."
+sources = ["https://en.wiktionary.org/w/index.php?title=some&oldid=96403248", "https://en.wiktionary.org/w/index.php?title=any&oldid=95937446"]
 
 [[note]]
-id = "in-lugar"
-title = "in: dentro de um espaço, cidade ou país"
-words = ["in"]
+id = "much-many"
+tema = "Quantidade e nomes"
+title = "Quando usar much, many ou a lot of"
+words = ["much", "many", "lot"]
+level_est = "A2"
+rule = "`many` vai com o que se conta; `much`, com o que não se conta. `a lot of` serve para os dois."
+usos = [
+  ["`many` com plural", "How `many` people came?", "Quantas pessoas vieram?"],
+  ["`much` com incontável", "I don't have `much` time.", "Não tenho muito tempo."],
+  ["`a lot of` com os dois, comum em afirmações", "She has `a lot of` friends.", "Ela tem muitos amigos."],
+]
+right = "How `much` money do you need?"
+wrong = "How `many` money do you need?"
+why = "Money é incontável em inglês; o que se conta são dollars ou coins."
+sources = ["https://en.wiktionary.org/w/index.php?title=much&oldid=95941326", "https://en.wiktionary.org/w/index.php?title=many&oldid=96602918", "https://en.wikipedia.org/w/index.php?title=English_determiners&oldid=1377729127"]
+
+[[note]]
+id = "this-that"
+tema = "Quantidade e nomes"
+title = "Quando usar this, that, these ou those"
+words = ["this", "that", "these", "those"]
 level_est = "A1"
-rule = "Use in para o que está dentro de um espaço ou de limites: in the box, in the kitchen, in Brazil, in São Paulo."
-right = "My sister lives in Brazil."
-wrong = "My sister lives at Brazil."
-why = "País e cidade são áreas com limites, não pontos."
-sources = ["https://en.wiktionary.org/w/index.php?title=in&oldid=96423445"]
+rule = "A escolha depende de duas coisas: está perto ou longe, e é um ou mais de um."
+usos = [
+  ["`this`: um, perto", "`This` is my bag.", "Esta é a minha bolsa."],
+  ["`these`: vários, perto", "`These` shoes are new.", "Estes sapatos são novos."],
+  ["`that`: um, longe", "`That` house is old.", "Aquela casa é velha."],
+  ["`those`: vários, longe", "`Those` birds are loud.", "Aqueles pássaros são barulhentos."],
+]
+right = "`These` books are mine."
+wrong = "`This` books are mine."
+why = "Books é plural, então pede `these`."
+sources = ["https://en.wikipedia.org/w/index.php?title=Demonstrative&oldid=1372144772", "https://en.wiktionary.org/w/index.php?title=this&oldid=96425648", "https://en.wiktionary.org/w/index.php?title=these&oldid=95815319"]
 
 [[note]]
-id = "for-since"
-title = "for: duração; since: ponto de partida"
-words = ["for", "since"]
-level_est = "B1"
-rule = "Com algo que começou antes e continua, use for com a duração (for three years) e since com o início (since 2023). O verbo vai no present perfect."
-right = "I have lived here for three years."
-wrong = "I live here since three years."
-why = "Three years é duração, então pede for; e o presente simples não serve para algo que vem do passado."
-sources = ["https://en.wiktionary.org/w/index.php?title=for&oldid=96562824", "https://en.wiktionary.org/w/index.php?title=since&oldid=96400325"]
-
-[[note]]
-id = "during-for"
-title = "during: quando; for: por quanto tempo"
-words = ["during", "for"]
-level_est = "B1"
-rule = "During vem antes de um evento ou período com nome e responde 'quando?' (during the film). For vem antes de uma quantidade de tempo e responde 'por quanto tempo?' (for two hours)."
-right = "I slept for two hours during the flight."
-wrong = "I slept during two hours."
-why = "O português diz 'durante duas horas'; com quantidade de tempo, o inglês usa for."
-sources = ["https://en.wiktionary.org/w/index.php?title=during&oldid=95635811", "https://en.wiktionary.org/w/index.php?title=for&oldid=96562824"]
-
-[[note]]
-id = "by-until"
-title = "by: prazo; until: continua até"
-words = ["by", "until"]
-level_est = "B1"
-rule = "By marca o limite para algo acontecer uma vez (até, no máximo). Until diz que uma situação continua até aquele momento."
-right = "Send the report by Friday. I will be here until Friday."
-wrong = "Send the report until Friday."
-why = "'Até' vira by quando é prazo e until quando é duração. Na negativa, not until quer dizer 'só em': not until Friday, só na sexta."
-sources = ["https://en.wiktionary.org/w/index.php?title=by&oldid=96385659", "https://en.wiktionary.org/w/index.php?title=until&oldid=95588588"]
-
-[[note]]
-id = "to-destino"
-title = "to: movimento até um lugar"
-words = ["to"]
+id = "possessivos"
+tema = "Quantidade e nomes"
+title = "Quando usar my, his, her, its, their e 's"
+words = ["my", "your", "his", "her", "its", "our", "their"]
 level_est = "A1"
-rule = "Use to com verbos de movimento (go, come, drive, travel) e o destino. In diz onde algo está. Home sozinho não leva to: go home."
-right = "I went to the beach yesterday."
-wrong = "I went in the beach yesterday."
-why = "O português diz 'fui na praia'; com destino, o inglês usa to."
-sources = ["https://en.wiktionary.org/w/index.php?title=to&oldid=96322624", "https://en.wiktionary.org/w/index.php?title=in&oldid=96423445", "https://en.wiktionary.org/w/index.php?title=home&oldid=96448660"]
+rule = "O possessivo concorda com o dono, não com a coisa. Com nome de pessoa, use `'s`."
+usos = [
+  ["`his`: dele", "`His` sister is a nurse.", "A irmã dele é enfermeira."],
+  ["`her`: dela", "`Her` brother is a cook.", "O irmão dela é cozinheiro."],
+  ["`its`: de uma coisa ou bicho", "The dog hurt `its` leg.", "O cachorro machucou a pata."],
+  ["`'s`: o dono vem primeiro", "Ana`'s` car is red.", "O carro da Ana é vermelho."],
+  ["Plural com s: só o apóstrofo", "my parents`'` house", "a casa dos meus pais"],
+]
+right = "Ana loves `her` son."
+wrong = "Ana loves `his` son."
+why = "Son é menino, mas quem manda é a dona, Ana: `her`. E `its` não é `it's`, que quer dizer it is."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_possessive&oldid=1389856828"]
+
+[[note]]
+id = "will-going-to"
+tema = "Futuro e modais"
+title = "Quando usar will ou going to"
+words = ["will", "going", "won't"]
+level_est = "A2"
+rule = "Os dois falam do futuro, e muitas vezes tanto faz. `going to` destaca um plano ou sinal de agora; `will`, uma decisão na hora, promessa ou previsão."
+usos = [
+  ["`going to`: plano já feito", "I'm `going to` study tonight.", "Vou estudar hoje à noite."],
+  ["`going to`: há sinais agora", "Look at the clouds! It's `going to` rain.", "Olhe as nuvens! Vai chover."],
+  ["`will`: decisão na hora", "I `will` open the door.", "Eu abro a porta."],
+  ["`will`: promessa ou previsão", "I `will` call you.", "Eu te ligo."],
+]
+right = "She `will` help us."
+wrong = "She `will` helps us."
+why = "Depois de `will` o verbo fica na forma simples, sem `s` e sem `to`."
+sources = ["https://en.wikipedia.org/w/index.php?title=Going-to_future&oldid=1360210576", "https://en.wikipedia.org/w/index.php?title=English_modal_auxiliary_verbs&oldid=1386418941"]
+
+[[note]]
+id = "can-could"
+tema = "Futuro e modais"
+title = "Quando usar can ou could"
+words = ["can", "can't", "could", "couldn't"]
+level_est = "A1"
+rule = "`can` é poder ou saber fazer algo. `could` é o passado de habilidade e um pedido mais educado."
+usos = [
+  ["`can`: habilidade", "She `can` swim.", "Ela sabe nadar."],
+  ["`can`: permissão", "You `can` sit here.", "Você pode sentar aqui."],
+  ["`could`: habilidade no passado", "I `could` read at five.", "Eu sabia ler aos cinco anos."],
+  ["`could`: pedido educado", "`Could` you help me?", "Você poderia me ajudar?"],
+]
+right = "I `can` drive."
+wrong = "I `can to` drive."
+why = "Depois de `can` e `could` o verbo vem direto, sem `to`."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_modal_auxiliary_verbs&oldid=1386418941"]
+
+[[note]]
+id = "must-should"
+tema = "Futuro e modais"
+title = "Quando usar must, have to ou should"
+words = ["must", "should", "mustn't", "shouldn't"]
+level_est = "A2"
+rule = "`must` e `have to` são obrigação; `should` é conselho."
+usos = [
+  ["`have to`: obrigação, em geral de fora", "I `have to` work tomorrow.", "Tenho que trabalhar amanhã."],
+  ["`must`: obrigação forte ou regra", "You `must` stop at the red light.", "Você deve parar no sinal vermelho."],
+  ["`should`: conselho", "You `should` rest.", "Você deveria descansar."],
+  ["`must not`: é proibido", "You `must not` smoke here.", "É proibido fumar aqui."],
+  ["`don't have to`: não precisa", "You `don't have to` pay.", "Você não precisa pagar."],
+]
+right = "You `don't have to` come."
+wrong = "You `must not` come."
+why = "Para dizer que não é necessário, use `don't have to`. `must not` proíbe."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_modal_auxiliary_verbs&oldid=1386418941", "https://en.wiktionary.org/w/index.php?title=have_to&oldid=95708218", "https://en.wiktionary.org/w/index.php?title=must&oldid=96386580", "https://en.wiktionary.org/w/index.php?title=should&oldid=96208829"]
+
+[[note]]
+id = "perguntas-wh"
+tema = "Frases"
+title = "Quando usar what, who, where, when, why e how"
+words = ["what", "who", "where", "when", "why", "how", "which"]
+level_est = "A1"
+rule = "A palavra de pergunta vem primeiro, seguida do auxiliar e da pessoa."
+usos = [
+  ["`what`: o quê", "`What` do you want?", "O que você quer?"],
+  ["`who`: quem", "`Who` is she?", "Quem é ela?"],
+  ["`where`: onde", "`Where` do you live?", "Onde você mora?"],
+  ["`when`: quando", "`When` does it start?", "Quando começa?"],
+  ["`why`: por quê", "`Why` are you sad?", "Por que você está triste?"],
+  ["`how`: como", "`How` does it work?", "Como funciona?"],
+]
+right = "Where `do` you work?"
+wrong = "Where you work?"
+why = "Falta o auxiliar. Só se dispensa `do` quando a palavra de pergunta é o sujeito: Who lives here?"
+sources = ["https://en.wikipedia.org/w/index.php?title=Interrogative_word&oldid=1386080322", "https://en.wikipedia.org/w/index.php?title=Do-support&oldid=1386583952"]
+
+[[note]]
+id = "comparativos"
+tema = "Frases"
+title = "Quando usar -er, more, -est ou most"
+words = ["more", "most", "than", "better", "worse"]
+level_est = "A2"
+rule = "Para comparar dois, use `-er` ou `more`, com `than`. Para o maior de todos, `the` + `-est` ou `most`."
+usos = [
+  ["Adjetivo curto: `-er than`", "She is tall`er than` me.", "Ela é mais alta que eu."],
+  ["Adjetivo longo: `more … than`", "This is `more` expensive `than` that.", "Isto é mais caro que aquilo."],
+  ["O maior de todos, curto: `the -est`", "It's `the` old`est` house.", "É a casa mais antiga."],
+  ["O maior de todos, longo: `the most`", "It's `the most` beautiful beach.", "É a praia mais bonita."],
+  ["Irregulares: `better`, `worse`", "My phone is `better than` yours.", "Meu celular é melhor que o seu."],
+]
+right = "This is `easier`."
+wrong = "This is `more easier`."
+why = "Use só uma marca: `-er` ou `more`, nunca as duas."
+sources = ["https://en.wikipedia.org/w/index.php?title=Degrees_of_comparison_of_adjectives_and_adverbs&oldid=1391570849", "https://en.wiktionary.org/w/index.php?title=than&oldid=96126513"]
+
+[[note]]
+id = "if"
+tema = "Frases"
+title = "Quando usar if com presente, will ou would"
+words = ["if", "would"]
+level_est = "B1"
+rule = "O tempo do verbo mostra se a condição é um fato, algo provável ou imaginário."
+usos = [
+  ["Fato sempre verdadeiro: presente + presente", "`If` you heat ice, it `melts`.", "Se você aquece gelo, ele derrete."],
+  ["Provável no futuro: presente + `will`", "`If` it `rains`, I `will` stay home.", "Se chover, vou ficar em casa."],
+  ["Imaginário: passado + `would`", "`If` I `had` money, I `would` travel.", "Se eu tivesse dinheiro, viajaria."],
+]
+right = "If it `rains`, I will stay."
+wrong = "If it `will rain`, I will stay."
+why = "Em geral, a parte com `if` não leva `will`, mesmo falando do futuro."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_conditional_sentences&oldid=1272201371"]
+
+[[note]]
+id = "who-which-that"
+tema = "Frases"
+title = "Quando usar who, which ou that para ligar frases"
+words = ["who", "which", "that"]
+level_est = "B1"
+rule = "Os três equivalem a 'que' e ligam uma informação ao nome anterior."
+usos = [
+  ["`who`: pessoas", "The man `who` called is my boss.", "O homem que ligou é meu chefe."],
+  ["`which`: coisas", "The bus `which` goes downtown is late.", "O ônibus que vai ao centro está atrasado."],
+  ["`that`: pessoas ou coisas, sem vírgula", "The book `that` I read was good.", "O livro que eu li era bom."],
+  ["Pode sumir quando não é o sujeito", "The book I read was good.", "O livro que eu li era bom."],
+]
+right = "The woman `who` lives here is kind."
+wrong = "The woman `which` lives here is kind."
+why = "`which` não se usa para pessoas."
+sources = ["https://en.wikipedia.org/w/index.php?title=English_relative_clauses&oldid=1383143064"]
+
+[[note]]
+id = "make-do"
+tema = "Frases"
+title = "Quando usar make ou do"
+words = ["make", "do"]
+level_est = "B1"
+rule = "Os dois traduzem fazer. `make` costuma criar um resultado; `do` costuma ser tarefa ou atividade."
+usos = [
+  ["`make`: criar ou preparar", "I `made` a cake.", "Fiz um bolo."],
+  ["`do`: tarefas e atividades", "I `do` my homework at night.", "Faço a lição à noite."],
+  ["Combinações fixas com `make`", "Don't `make` a mistake.", "Não cometa um erro."],
+  ["Combinações fixas com `do`", "Can you `do` me a favor?", "Pode me fazer um favor?"],
+]
+right = "I need to `make` a decision."
+wrong = "I need to `do` a decision."
+why = "A ideia geral ajuda, mas há combinações fixas: aprenda o par inteiro, como `make` a decision."
+sources = ["https://en.wiktionary.org/w/index.php?title=make&oldid=96330431", "https://en.wiktionary.org/w/index.php?title=do&oldid=96621713"]
+
+[[note]]
+id = "ing-ou-to"
+tema = "Frases"
+title = "Quando usar -ing ou to depois do verbo"
+words = []
+level_est = "B1"
+rule = "O primeiro verbo decide a forma do segundo."
+usos = [
+  ["`-ing` depois de enjoy, finish, avoid", "I enjoy `cooking`.", "Gosto de cozinhar."],
+  ["`to` depois de want, need, decide, hope", "I want `to learn` English.", "Quero aprender inglês."],
+  ["`-ing` depois de preposição", "Thanks for `helping`.", "Obrigado por ajudar."],
+  ["Com stop, muda o sentido", "He stopped `smoking`. He stopped `to smoke`.", "Ele parou de fumar. Ele parou para fumar."],
+]
+right = "I want `to go`."
+wrong = "I want `going`."
+why = "Want pede `to`. Não há regra que cubra todos os verbos, então aprenda o verbo junto com a forma."
+sources = ["https://en.wikipedia.org/w/index.php?title=Uses_of_English_verb_forms&oldid=1390832223", "https://en.wiktionary.org/w/index.php?title=stop&oldid=96621736"]

@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import generate, grammar, ingest, queries, scenes
+from lexicity import export, generate, grammar, ingest, judge, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -39,6 +39,13 @@ def main() -> None:
     p_exp.add_argument("--limit", type=int, help="só os N primeiros sentidos, para ensaio")
     p_load = gen.add_parser("load", help="valida um .jsonl gerado e grava no grafo")
     p_load.add_argument("file", type=Path)
+    p_jud = gen.add_parser("judge", help="monta os arquivos do Kaggle em que dois LLMs conferem cada frase")
+    p_jud.add_argument("--calibration", action="store_true", help="só as frases já lidas, para medir os juízes")
+    p_jud.add_argument("--regen", action="store_true", help="só as frases regeneradas (segunda rodada)")
+    p_mark = gen.add_parser("mark", help="esconde as frases que os juízes reprovaram")
+    p_mark.add_argument("answers", type=Path, help="pasta com os .jsonl dos dois juízes")
+    p_mark.add_argument("--again", action="store_true", help="segunda rodada, com a regra mais tolerante a sense_ok")
+    gen.add_parser("regen", help="monta o arquivo do Kaggle que reescreve as suspeitas")
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)
@@ -52,6 +59,7 @@ def main() -> None:
     p_show = sub.add_parser("scene", help="palavras de uma cena")
     p_show.add_argument("id", choices=list(scenes.SCENES))
     p_show.add_argument("--max-level", default="C2", choices=queries.LEVELS)
+    sub.add_parser("export", help="grava em web/data os JSON que o app web lê")
     sub.add_parser("grammar", help="grava as notas de gramática (grammar.toml) no grafo")
     p_art = sub.add_parser("article", help="a ou an antes de uma palavra, pelo som")
     p_art.add_argument("text")
@@ -67,6 +75,8 @@ def main() -> None:
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
+        elif args.cmd == "export":
+            print(export.export(d))
         elif args.cmd == "grammar":
             print(f"{grammar.load(d)} notas de gramática no grafo")
         elif args.cmd == "generate" and args.step == "export":
@@ -75,6 +85,12 @@ def main() -> None:
             print(f"{len(senses)} sentidos; importe no Kaggle: {generate.BUILD} ({generate.BUILD.stat().st_size // 1024} KiB)")
         elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
+        elif args.cmd == "generate" and args.step == "judge":
+            judge.build_again(d) if args.regen else judge.build(d, args.calibration)
+        elif args.cmd == "generate" and args.step == "mark":
+            judge.mark(d, judge.REGEN_ITEMS if args.again else judge.ITEMS, args.answers, args.again)
+        elif args.cmd == "generate" and args.step == "regen":
+            judge.build_regen(d)
         elif args.cmd == "generate":
             generate.report(d)
             print(f"gravados {generate.REPORT} e {generate.AUDIT}")
