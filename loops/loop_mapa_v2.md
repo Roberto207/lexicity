@@ -15,7 +15,7 @@
 
 ## Estado
 
-Voltas: 4/30 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/2
+Voltas: 5/30 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/2
 **Próximo passo:** CI verde, merges e conferência da URL pública (V10).
 **Bloqueados:** nenhum.
 
@@ -24,3 +24,4 @@ Voltas: 4/30 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/2
 2. V1, V2 | cidade em SVG com 21 lugares, `web/cidade.js` no lugar dos cartões | direto | prova: no Chrome a 360 px, 21 lugares, menor toque 132 × 60 px, cidade rola 300 px e a página 0
 3. V3, V4, V5, V8 | 9 cenários em `web/cenarios.json`, tela em `web/cenarios.js`, arte própria e Fluent Emoji em `web/arte/`; "Ações e ideias" virou "Mais palavras", porque a lista também tem substantivos | direto | prova: no Chrome, 94 de 94 objetos abrem o cartão certo, 9 a 12 por cenário, menor toque 45 px; export falha com palavra ou arte inexistente (2 testes); com o servidor desligado, cidade, 9 cenários e gramática abrem
 4. V9 | README em inglês e português com capturas, `roadmap.md` e `limitations.md` no lugar de quatro docs, descrição e tópicos no GitHub | direto | prova: 44 testes rápidos passam, 5 comandos do README rodam, 0 links quebrados, 0 citações a projetos ou estudos pessoais
+5. V10 | CI falhou em 2 testes do export: o grafo do CI não tem o vocabulário dos lugares | direto | prova: log do run 52004064274 | o teste passa a pular a checagem dos cenários só quando o grafo não tem vocabulário nenhum; a checagem no export não mudou

@@ -91,7 +91,7 @@ The sentences and the place vocabulary are generated on a GPU and are not in the
 | Judging and rewriting | `generate judge`, `generate mark`, `generate regen` |
 | Reports | `stats`, `bench` (needs the `bench` extra), `generate report` |
 
-With the graph loaded, build and serve the web app:
+With the place vocabulary and the sentences loaded, build and serve the web app (`export` stops if a scene uses a word that is not in the graph):
 
 ```bash
 .venv/bin/lexicity export                # writes web/data/*.json

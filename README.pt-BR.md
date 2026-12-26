@@ -91,7 +91,7 @@ As frases e o vocabulário dos lugares são gerados em GPU e não estão no repo
 | Julgamento e reescrita | `generate judge`, `generate mark`, `generate regen` |
 | Relatórios | `stats`, `bench` (exige o extra `bench`), `generate report` |
 
-Com o grafo carregado, gere e sirva o app web:
+Com o vocabulário dos lugares e as frases carregados, gere e sirva o app web (o `export` para se um cenário usar palavra que não está no grafo):
 
 ```bash
 .venv/bin/lexicity export                # grava web/data/*.json
