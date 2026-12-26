@@ -209,21 +209,33 @@ function telaBusca() {
 }
 
 // ---------- livro de gramática ----------
+/** Troca `termo` por um elemento em destaque, para a palavra em inglês não se misturar à explicação. */
+const realcar = (texto) => texto.split("`").map((t, i) => (i % 2 ? el("b", { class: "termo", lang: "en" }, t) : t));
+
 function telaGramatica(pagina) {
-  const ordem = [...notas].sort((a, b) => a.level_est.localeCompare(b.level_est));
-  const n = ordem[pagina - 1];
-  if (!n) {
-    return el("section", { class: "livro" }, el("h2", {}, "📖 Gramática"), el("p", {}, "Índice"),
-      el("ol", {}, ordem.map((x, i) => el("li", {}, el("a", { href: `#/gramatica/${i + 1}` }, x.title, el("span", { class: "etiqueta" }, x.level_est))))));
+  const nota = notas[pagina - 1];
+  if (!nota) {
+    const temas = Map.groupBy ? Map.groupBy(notas, (n) => n.tema)
+      : notas.reduce((m, n) => m.set(n.tema, [...(m.get(n.tema) || []), n]), new Map());
+    return el("section", { class: "livro" }, el("h2", {}, "Gramática"),
+      [...temas].map(([tema, lista]) => el("div", { class: "tema" }, el("h3", {}, tema),
+        lista.map((n) => el("a", { class: "linha", href: `#/gramatica/${notas.indexOf(n) + 1}` },
+          el("span", {}, n.title), el("span", { class: "etiqueta" }, n.level_est))))));
   }
   const ir = (alvo, texto) => el("a", { class: "botao", href: `#/gramatica/${alvo}` }, texto);
-  return el("section", { class: "livro" }, el("a", { href: "#/gramatica" }, "← índice"),
-    el("h2", {}, n.title), el("span", { class: "etiqueta nivel" }, n.level_est), el("p", {}, n.rule),
-    el("p", { class: "certo", lang: "en" }, `✓ ${n.right}`), el("p", { class: "errado", lang: "en" }, `✗ ${n.wrong}`),
-    el("p", {}, n.why),
-    el("p", { class: "fontes" }, "Fonte: ", n.sources.map((u, i) => el("a", { href: u, rel: "noopener", target: "_blank" }, `[${i + 1}] `))),
-    el("div", { class: "paginas" }, pagina > 1 ? ir(pagina - 1, "← anterior") : el("span"),
-      el("span", {}, `${pagina} / ${ordem.length}`), pagina < ordem.length ? ir(pagina + 1, "próxima →") : el("span")));
+  return el("section", { class: "livro" },
+    el("a", { class: "voltar", href: "#/gramatica" }, "← Índice"),
+    el("p", { class: "tema-nota" }, nota.tema, el("span", { class: "etiqueta" }, nota.level_est)),
+    el("h2", {}, nota.title), el("p", { class: "resumo" }, realcar(nota.rule)),
+    nota.usos.map(([quando, exemplo, traducao]) => el("div", { class: "uso" }, el("p", { class: "quando" }, realcar(quando)),
+      el("p", { class: "exemplo", lang: "en" }, realcar(exemplo), " ", botaoVoz(exemplo.replaceAll("`", ""), "ouvir o exemplo")),
+      el("p", { class: "traducao" }, traducao))),
+    el("div", { class: "comparar" }, el("h3", {}, "Erro comum"),
+      el("p", { class: "errado", lang: "en" }, "✗ ", realcar(nota.wrong)),
+      el("p", { class: "certo", lang: "en" }, "✓ ", realcar(nota.right)), el("p", {}, realcar(nota.why))),
+    el("p", { class: "fontes" }, "Fontes: ", nota.sources.map((u, i) => el("a", { href: u, rel: "noopener", target: "_blank" }, `[${i + 1}] `))),
+    el("div", { class: "paginas" }, pagina > 1 ? ir(pagina - 1, "← Anterior") : el("span"),
+      el("span", {}, `${pagina} de ${notas.length}`), pagina < notas.length ? ir(pagina + 1, "Próxima →") : el("span")));
 }
 
 // ---------- reportes e créditos ----------

@@ -1,7 +1,6 @@
 """Exporta o grafo para os JSON que o app web lê (specs/MAPA.md).
 Existe porque o app publicado não tem servidor nem Neo4j: o celular só lê arquivos."""
 import json
-import tomllib
 from pathlib import Path
 
 from lexicity import grammar, queries, scenes
@@ -41,9 +40,7 @@ def places(driver) -> list[dict]:
 
 def export(driver, out: Path = OUT) -> dict[str, int]:
     """Grava lugares, dicionário e gramática; rodar de novo é o que leva as frases corrigidas ao app."""
-    with grammar.NOTES.open("rb") as f:
-        notes = tomllib.load(f)["note"]
-    files = {"lugares": places(driver), "dicionario": dictionary(driver), "gramatica": notes}
+    files = {"lugares": places(driver), "dicionario": dictionary(driver), "gramatica": grammar.read()}
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -1,7 +1,9 @@
 /* Estilo do app: pensado primeiro para tela estreita de celular. */
-:root { --fundo: #f7f5ef; --cartao: #fff; --texto: #1f2a30; --fraco: #5d6b73; --destaque: #23485c; }
+:root { --fundo: #f7f5ef; --cartao: #fff; --texto: #1f2a30; --fraco: #5d6b73; --destaque: #23485c;
+  --termo: #8a3b12; --termo-fundo: #fbe6d4; --certo: #1f7a45; --erro: #b3362c; }
 @media (prefers-color-scheme: dark) {
-  :root { --fundo: #12181c; --cartao: #1c252b; --texto: #e8edf0; --fraco: #9fb0ba; --destaque: #8cc4e0; }
+  :root { --fundo: #12181c; --cartao: #1c252b; --texto: #e8edf0; --fraco: #9fb0ba; --destaque: #8cc4e0;
+    --termo: #ffc48f; --termo-fundo: #4a2f1c; --certo: #6fd09a; --erro: #ff9a8f; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
@@ -37,7 +39,7 @@ input { width: 100%; }
 .cartao p { margin: 4px 0; }
 .topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .topo h3 { margin: 0; font-size: 20px; }
-.etiqueta { font-size: 12px; color: var(--fraco); border: 1px solid #8886; border-radius: 6px; padding: 0 6px; margin-left: 4px; }
+.etiqueta { white-space: nowrap; flex-shrink: 0; font-size: 12px; color: var(--fraco); border: 1px solid #8886; border-radius: 6px; padding: 0 6px; margin-left: 4px; }
 .nivel { font-weight: 700; }
 .pt { color: var(--destaque); }
 .definicao { color: var(--fraco); font-size: 14px; }
@@ -50,10 +52,23 @@ input { width: 100%; }
 .reportar input { margin-bottom: 6px; }
 .pergunta { font-size: 32px; text-align: center; font-weight: 700; }
 .proximo { margin-top: 10px; }
-.livro { background: var(--cartao); border-radius: 6px 16px 16px 6px; border-left: 8px solid var(--destaque);
-  padding: 8px 16px 16px; font-family: Georgia, serif; min-height: 65vh; }
-.livro li a { display: block; padding: 10px 0; }
-.certo { color: #2e8b57; }
-.errado { color: #c0453b; }
+.livro { background: var(--cartao); border-radius: 6px 16px 16px 6px; border-left: 8px solid #b5763a; padding: 12px 16px 16px; }
+.livro h2 { font: 700 24px/1.25 Georgia, serif; margin: 4px 0 10px; }
+.livro h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--fraco); margin: 20px 0 4px; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0;
+  color: var(--texto); text-decoration: none; border-bottom: 1px solid #8883; }
+.voltar { display: inline-flex; align-items: center; min-height: 44px; color: var(--fraco); text-decoration: none; }
+.tema-nota { margin: 0; color: var(--fraco); font-size: 14px; }
+.resumo { font-size: 17px; }
+.termo { font-weight: 700; color: var(--termo); background: var(--termo-fundo); border-radius: 5px; padding: 0 4px; }
+.uso { border-left: 3px solid #b5763a88; padding: 2px 0 2px 12px; margin: 16px 0; }
+.uso p, .comparar p { margin: 3px 0; }
+.quando { font-weight: 600; }
+.exemplo { font-size: 18px; }
+.traducao { color: var(--fraco); }
+.comparar { background: #8881; border-radius: 12px; padding: 2px 14px 12px; margin-top: 20px; }
+.comparar h3 { margin-top: 12px; }
+.certo { color: var(--certo); }
+.errado { color: var(--erro); }
 .fontes { font-size: 13px; }
 .paginas { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 20px; }

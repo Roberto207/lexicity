@@ -1,6 +1,6 @@
 # Lexicity: primeira versão do mapa, publicada na Vercel
 
-**Status:** em construção (aprovada em 2026-12-26) | **Loop:** [loop_mapa.md](../loops/loop_mapa.md)
+**Status:** entregue em 2026-12-26 | **Loop:** [loop_mapa.md](../loops/loop_mapa.md)
 
 ## Context
 O objetivo é usar o Lexicity no celular já, para testar a interface e pensar em recursos, enquanto a correção de frases espera a fila de GPU do Kaggle. É a parte de UI da Fase 5 (`docs/01_plan.md`), adiantada e sem agente nem modelo treinado. Ideia boa: não depende das Fases 3 e 4, e as frases corrigidas entram depois com um novo export e deploy.

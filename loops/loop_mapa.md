@@ -1,6 +1,6 @@
 # Loop: primeira versão do mapa publicada e usável no celular
 
-**Status:** em andamento
+**Status:** concluído em 2026-12-26 (PR #2)
 **Uso do plano:** início - | fim -
 **Spec:** [MAPA.md](../specs/MAPA.md)
 

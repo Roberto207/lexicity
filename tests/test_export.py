@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from lexicity import export, generate, queries, scenes
+from lexicity import export, generate, grammar, queries, scenes
 
 FRIDGE, KITCHEN = "omw-en-fridge-03273913-n", "omw-en-kitchen-03619890-n"
 
@@ -30,7 +30,7 @@ def test_m1_places_dictionary_and_notes(driver, exported):
         assert [i[1] for i in place["itens"]] == [r["sense_id"] for r in queries.scene(driver, place["id"])]
     ids = {e["id"] for e in exported["dicionario"]}
     assert {FRIDGE, KITCHEN} <= ids and {i[1] for p in exported["lugares"] for i in p["itens"]} <= ids
-    assert len(exported["gramatica"]) == 14
+    assert exported["gramatica"] == grammar.read()
 
 
 def test_m2_only_approved_sentences_leave_the_graph(driver, exported):
