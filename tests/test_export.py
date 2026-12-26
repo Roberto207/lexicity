@@ -38,3 +38,15 @@ def test_m2_only_approved_sentences_leave_the_graph(driver, exported):
     texts = {e["ex"]["text"] for e in exported["dicionario"] if e["ex"]}
     assert texts <= approved and "Zzz close the door." not in texts
     assert next(e for e in exported["dicionario"] if e["id"] == KITCHEN) is not None
+
+
+@pytest.mark.parametrize("change", [{"palavra": "zzz"}, {"arte": "zzz"}])
+def test_v5_scene_with_unknown_word_or_art_fails(tmp_path, change):
+    views = json.loads((export.WEB / "cenarios.json").read_text(encoding="utf-8"))
+    places = [{"id": k, "itens": [[o["palavra"], ""] for v in vs for o in v["objetos"]]} for k, vs in views.items()]
+    export.check_scenes(places)  # o arquivo real passa
+    views["forest"][0]["objetos"][0].update(change)
+    path = tmp_path / "cenarios.json"
+    path.write_text(json.dumps(views), encoding="utf-8")
+    with pytest.raises(ValueError, match="zzz"):
+        export.check_scenes(places, path)

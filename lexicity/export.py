@@ -5,7 +5,8 @@ from pathlib import Path
 
 from lexicity import grammar, queries, scenes
 
-OUT = Path(__file__).resolve().parent.parent / "web" / "data"  # fora do git (dados de terceiros, ver NOTICE)
+WEB = Path(__file__).resolve().parent.parent / "web"
+OUT = WEB / "data"  # fora do git (dados de terceiros, ver NOTICE)
 
 # Todo sentido que já teve frase ou está numa cena; só a frase aprovada mais recente sai junto.
 Q_DICTIONARY = """
@@ -38,9 +39,24 @@ def places(driver) -> list[dict]:
             for key, s in scenes.SCENES.items()]
 
 
+def check_scenes(places: list[dict], path: Path = WEB / "cenarios.json") -> None:
+    """Falha se um cenário citar palavra fora do lugar ou arte que não existe; no app isso seria um objeto quebrado."""
+    words = {p["id"]: {lemma for lemma, _ in p["itens"]} for p in places}
+    errors = []
+    for place, views in json.loads(path.read_text(encoding="utf-8")).items():
+        for view in views:
+            objects = view["objetos"]
+            errors += [f"{place}: palavra {o['palavra']}" for o in objects if o["palavra"] not in words.get(place, ())]
+            errors += [f"{place}: arte {a}" for a in [view["fundo"], *(o["arte"] for o in objects)]
+                       if not (WEB / "arte" / f"{a}.svg").exists()]
+    if errors:
+        raise ValueError("cenarios.json inválido: " + "; ".join(errors))
+
+
 def export(driver, out: Path = OUT) -> dict[str, int]:
     """Grava lugares, dicionário e gramática; rodar de novo é o que leva as frases corrigidas ao app."""
     files = {"lugares": places(driver), "dicionario": dictionary(driver), "gramatica": grammar.read()}
+    check_scenes(files["lugares"])
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (out / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

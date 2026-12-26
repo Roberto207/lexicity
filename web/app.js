@@ -11,7 +11,7 @@ const ICONES = {
 };
 
 const tela = document.getElementById("tela");
-let lugares, verbetes, notas, indice; // indice: id -> verbete
+let lugares, verbetes, notas, cenarios, indice; // indice: id -> verbete
 
 // ---------- utilidades ----------
 /** Cria um elemento; o texto entra como nó de texto, porque o conteúdo vem de LLM e não pode virar HTML. */
@@ -88,9 +88,11 @@ const mapa = () => telaCidade(new Map(lugares.map((l) => [l.id, l.nome]))); // d
 // ---------- lugar e revisão ----------
 const itensDe = (lugar) => lugar.itens.map(([lema, id]) => [lema, indice.get(id)]);
 
-function telaLugar(id) {
+function telaLugar(id, parte) {
   const lugar = lugares.find((l) => l.id === id);
   if (!lugar) return mapa();
+  const cenas = cenarios[id];
+  if (cenas && parte !== "lista") return telaCenario(lugar, cenas, itensDe(lugar), cenas[parte - 1] ? Number(parte) : 1); // cenarios.js
   const lista = el("div", {});
   const filtro = el("select", { "aria-label": "nível máximo", onchange: () => desenhar() },
     el("option", { value: "" }, "todos os níveis"), NIVEIS.map((n) => el("option", { value: n }, `até ${n}`)));
@@ -99,7 +101,8 @@ function telaLugar(id) {
     .filter(([, v]) => !filtro.value || !nivel(v) || nivel(v) <= filtro.value).map(([lema, v]) => cartao(v, lema)));
   desenhar();
   return el("section", {}, el("h2", {}, `${ICONES[id]} ${lugar.nome}`, el("small", { lang: "en" }, ` ${lugar.name}`)),
-    el("div", { class: "barra" }, el("a", { class: "botao", href: `#/revisar/${id}` }, "Revisar"), filtro), lista);
+    el("div", { class: "barra" }, cenas && el("a", { class: "botao", href: `#/lugar/${id}` }, "← Cenários"),
+      el("a", { class: "botao", href: `#/revisar/${id}` }, "Revisar"), filtro), lista);
 }
 
 function telaRevisar(id) {
@@ -207,14 +210,16 @@ function telaMais() {
         ". O dicionário deste app, que inclui lemas em português, é distribuído sob a mesma licença."),
       el("li", {}, "CMU Pronouncing Dictionary, Copyright 1993-2015 Carnegie Mellon University, BSD de 2 cláusulas."),
       el("li", {}, "Notas de gramática reescritas a partir da Wikipédia e do Wiktionary, ",
-        el("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/" }, "CC BY-SA 4.0"), "; fontes em cada nota.")),
+        el("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/" }, "CC BY-SA 4.0"), "; fontes em cada nota."),
+      el("li", {}, "Parte dos objetos dos cenários: Fluent Emoji, Copyright (c) Microsoft Corporation, ",
+        el("a", { href: "arte/fluent/LICENSE" }, "licença MIT"), ". O resto da arte é do Lexicity.")),
     el("p", {}, el("a", { href: "https://github.com/Roberto207/lexicity" }, "Código no GitHub")));
 }
 
 // ---------- rotas e partida ----------
 function desenharRota() {
-  const [rota = "", arg] = location.hash.replace(/^#\/?/, "").split("/");
-  const telas = { lugar: () => telaLugar(arg), revisar: () => telaRevisar(arg), busca: telaBusca,
+  const [rota = "", arg, parte] = location.hash.replace(/^#\/?/, "").split("/");
+  const telas = { lugar: () => telaLugar(arg, parte), revisar: () => telaRevisar(arg), busca: telaBusca,
     gramatica: () => telaGramatica(Number(arg)), mais: telaMais };
   const conteudo = (telas[rota] || mapa)();
   tela.replaceChildren(conteudo);
@@ -226,12 +231,12 @@ function desenharRota() {
 
 async function partir() {
   const json = async (nome) => {
-    const r = await fetch(`data/${nome}.json`);
+    const r = await fetch(`${nome}.json`);
     if (!r.ok) throw new Error(`${nome}: ${r.status}`);
     return r.json();
   };
   try {
-    [lugares, verbetes, notas] = await Promise.all(["lugares", "dicionario", "gramatica"].map(json));
+    [lugares, verbetes, notas, cenarios] = await Promise.all(["data/lugares", "data/dicionario", "data/gramatica", "cenarios"].map(json));
   } catch (erro) {
     console.error(erro);
     tela.replaceChildren(el("p", { class: "aviso" }, "Não foi possível carregar os dados. Verifique a conexão e recarregue."));

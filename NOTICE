@@ -24,5 +24,9 @@ quem redistribuir o grafo gerado (por exemplo, um dump do Neo4j) precisa respeit
    Licença das fontes: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O link e, quando
    disponível, a revisão usada estão em cada nota. O arquivo é distribuído sob a mesma licença.
 
+6. Fluent Emoji (web/arte/fluent/), usado em parte dos objetos dos cenários
+   Copyright (c) Microsoft Corporation. Licença MIT, copiada em web/arte/fluent/LICENSE.
+   Estes arquivos são versionados aqui. O resto de web/arte/ é arte própria do Lexicity.
+
 O app publicado (web/) serve um dicionário derivado dessas fontes (web/data/, gerado por `lexicity export` e não
 versionado), distribuído sob CC BY-SA por incluir lemas do OpenWN-PT, com os créditos na própria página.

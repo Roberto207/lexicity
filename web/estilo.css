@@ -34,6 +34,22 @@ input { width: 100%; }
 .cidade svg { height: 100%; width: auto; display: block; }
 .cidade text { font-family: system-ui, sans-serif; }
 .lugar:hover .toque, .lugar:focus-visible .toque { fill: #ffffff33; }
+/* Cenário: cabe inteiro na tela, para a troca de cena não exigir rolagem. */
+.cenario .barra { justify-content: center; margin-top: 10px; }
+.trocar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.trocar h2 { margin: 0; text-align: center; font-size: 19px; }
+.trocar small { display: block; font-size: 13px; }
+.quadro { position: relative; aspect-ratio: 360 / 440; width: min(100%, (100dvh - 250px) * 360 / 440); min-width: min(100%, 330px); margin: 0 auto;
+  border-radius: 14px; overflow: hidden; touch-action: pan-y; }
+.fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.objeto { position: absolute; min-height: 0; padding: 0; border: 0; background: none; }
+.objeto img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 2px #0004); transition: transform .15s; }
+.objeto:hover img, .objeto:focus-visible img { transform: scale(1.08); }
+.painel { width: min(100%, 620px); max-width: none; max-height: 80dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 18px 18px 0 0;
+  background: var(--fundo); color: var(--texto); }
+.painel::backdrop { background: #0007; }
+.painel > div { padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
+.fechar { display: block; margin-left: auto; }
 .cartao { background: var(--cartao); border-radius: 14px; padding: 12px 14px; margin: 10px 0; border: 1px solid #8883;
   content-visibility: auto; contain-intrinsic-size: auto 220px; }
 .cartao p { margin: 4px 0; }
