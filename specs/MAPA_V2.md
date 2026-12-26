@@ -1,6 +1,6 @@
 # Lexicity v2: cidade de verdade, cenários com objetos, gramática reorganizada e docs de portfólio
 
-**Status:** em construção (aprovada em 2026-12-26) | **Loop:** [loop_mapa_v2.md](../loops/loop_mapa_v2.md) | **Antes:** [MAPA.md](MAPA.md)
+**Status:** entregue em 2026-12-26 ([loop](../loops/loop_mapa_v2.md))
 
 ## Context
 A v1 está em https://lexicity.vercel.app. O primeiro teste aprovou a busca e os cartões de palavra e pediu:
@@ -62,4 +62,4 @@ Imagens de terceiros em `referencias/`, fora do git.
 - [x] V7 (essencial) QUANDO uma nota for aberta ENTÃO os termos entre crases DEVEM aparecer destacados e nenhuma crase DEVE sobrar no texto. | JS e captura
 - [x] V8 Sem rede, cidade, cenários do piloto e gramática DEVEM abrir. | servidor desligado
 - [x] V9 (essencial) README nas duas línguas com captura e comandos que rodam; nenhum doc público DEVE ter notas pessoais de planejamento. | busca nos arquivos
-- [ ] V10 (essencial) Suíte e CI verdes; versão nova na URL pública. | pytest, `gh pr checks`, `curl`
+- [x] V10 (essencial) Suíte e CI verdes; versão nova na URL pública. | pytest, `gh pr checks`, `curl`
