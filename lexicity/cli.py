@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import generate, grammar, ingest, judge, queries, scenes
+from lexicity import export, generate, grammar, ingest, judge, queries, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -59,6 +59,7 @@ def main() -> None:
     p_show = sub.add_parser("scene", help="palavras de uma cena")
     p_show.add_argument("id", choices=list(scenes.SCENES))
     p_show.add_argument("--max-level", default="C2", choices=queries.LEVELS)
+    sub.add_parser("export", help="grava em web/data os JSON que o app web lê")
     sub.add_parser("grammar", help="grava as notas de gramática (grammar.toml) no grafo")
     p_art = sub.add_parser("article", help="a ou an antes de uma palavra, pelo som")
     p_art.add_argument("text")
@@ -74,6 +75,8 @@ def main() -> None:
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
+        elif args.cmd == "export":
+            print(export.export(d))
         elif args.cmd == "grammar":
             print(f"{grammar.load(d)} notas de gramática no grafo")
         elif args.cmd == "generate" and args.step == "export":

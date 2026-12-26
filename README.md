@@ -87,3 +87,15 @@ Earlier on 2026-10-02 Roberto struck `jurisprudente` (the public RAG legal flags
 
 - Whether `jurisprudente` resumes, and if so how it shares time with this project.
 - Whether the Kaggle, Colab and Lightning limits in `04_compute.md` still hold (they come from third-party blogs and were not checked on the providers' own pages).
+
+## App web
+
+Publicado em <https://lexicity.vercel.app>: mapa com 21 lugares, busca em inglês e português, livro de gramática e revisão.
+É um site estático (`web/`, sem servidor e sem build) que lê os JSON exportados do grafo e funciona sem rede depois da primeira visita.
+
+```bash
+docker compose up -d
+lexicity export                      # grava web/data/*.json (fora do git)
+python3 -m http.server -d web        # teste local em http://localhost:8000
+cd web && vercel deploy --prod       # publica
+```

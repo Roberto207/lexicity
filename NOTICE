@@ -23,3 +23,6 @@ quem redistribuir o grafo gerado (por exemplo, um dump do Neo4j) precisa respeit
 5. Notas de gramática (grammar.toml), reescritas a partir da Wikipédia e do Wiktionary
    Licença das fontes: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). O link e, quando
    disponível, a revisão usada estão em cada nota. O arquivo é distribuído sob a mesma licença.
+
+O app publicado (web/) serve um dicionário derivado dessas fontes (web/data/, gerado por `lexicity export` e não
+versionado), distribuído sob CC BY-SA por incluir lemas do OpenWN-PT, com os créditos na própria página.
