@@ -1,6 +1,6 @@
 # Correção das frases com sentido errado
 
-**Status:** julgando o lote no Kaggle (2026-12-24) | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
+**Status:** entregue em 2026-12-26 | **Loop:** [loop_correcao_frases.md](../loops/loop_correcao_frases.md)
 
 ## Problema
 
@@ -48,6 +48,18 @@ O único que escapou foi `monitor`. Parte das 13 boas que ele chamou de `serio` 
 | qualquer um dos dois (**adotada**) | 10 | 19,0% | - |
 
 Juntar também os juízes da rodada 1 chega no máximo a 11, já acima de 20% das boas.
+
+## Resultado (2026-12-26)
+
+Segunda rodada, com regra mais tolerante: some a frase com algum aviso além de `sense_ok`, ou com `sense_ok` falso nos dois juízes.
+
+| Frases reescritas | Itens |
+|---|---|
+| aprovadas | 1.717 |
+| suspeitas de novo | 931 |
+| reprovadas pelo validador | 41 |
+
+Na leitura final de 100 frases visíveis, 3 tinham erro sério ([fase2_leitura_final.md](../eval/fase2_leitura_final.md)).
 
 ## Limites
 

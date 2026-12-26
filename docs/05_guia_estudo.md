@@ -6,11 +6,11 @@ Escrito em 2026-12-22 e revisado em 2026-12-26. Os links apontam para os arquivo
 
 ## 0. Onde paramos
 
-**Fase 2 e Fase 2b encerradas em 23/12/2026.** A correção de frases está em andamento e o app está em <https://lexicity.vercel.app>, com a cidade e 3 lugares ilustrados. Próxima: Fase 3 (ML).
+**Fase 2 e Fase 2b encerradas em 23/12/2026.** A correção de frases terminou em 26/12/2026 e o app está em <https://lexicity.vercel.app>, com a cidade e 3 lugares ilustrados. Próxima: Fase 3 (ML).
 
 | O que existe no grafo | Quanto | Onde ver |
 |---|---|---|
-| Frases de exemplo com tradução, de A1 a C2 | 11.401: 99% passam no validador, e 2.614 estão escondidas como suspeitas pelos juízes | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
+| Sentidos com frase de exemplo e tradução | 11.609, dos quais 10.628 têm uma frase visível; os outros 981 só têm frases escondidas (suspeitas ou reprovadas) | [eval/fase2_validacao.md](../eval/fase2_validacao.md) |
 | Cenas | 21, com ao menos 30 substantivos e 30 verbos cada | `lexicity scene kitchen` |
 | Palavras, ou sentidos de palavras, que o WordNet não tem | 108 na Fase 2 (software, IA, casa) e 106 na 2b (conectivos, phrasal verbs, expressões) | [lexico_extra.jsonl](../lexico_extra.jsonl) |
 | Notas de gramática | 29, em 7 temas | [grammar.toml](../grammar.toml), `lexicity word in` |
@@ -744,7 +744,7 @@ Repositório: https://github.com/Roberto207/lexicity
 
 Pendências conhecidas das Fases 2 e 2b:
 
-- Cerca de 8% das frases de B2 a C2 (entre 4% e 15%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais. Em correção: dois LLMs julgaram cada frase, 2.614 estão escondidas, e falta reescrevê-las e julgá-las de novo ([spec](../specs/CORRECAO_FRASES.md)). As 15 que a leitura achou já foram reescritas em [correcoes_frases.jsonl](../correcoes_frases.jsonl).
+- Cerca de 3% das frases visíveis (entre 1% e 8,5%, pela amostra de 100) têm erro sério de sentido, tradução ou inglês, e não se sabe quais ([leitura](../eval/fase2_leitura_final.md)). Dois LLMs julgaram cada frase; as 2.689 suspeitas foram reescritas e julgadas de novo, e 1.717 voltaram ao app ([spec](../specs/CORRECAO_FRASES.md)). As erradas que as leituras acharam foram reescritas em [correcoes_frases.jsonl](../correcoes_frases.jsonl).
 - Os 2.829 verbos compostos do WordNet não têm nível, então não receberam frase. Falta uma lista de frequência para escolher os que valem a pena.
 - O nível das palavras novas e das notas é estimado, não medido.
 

@@ -19,7 +19,7 @@ Um modelo de linguagem escreve milhares de frases de exemplo, mas ninguém sabe 
 | Parte | Tamanho |
 |---|---|
 | Sentidos de palavras com nível CEFR | 10.644 |
-| Frases de exemplo geradas, de A1 a C2 | 11.401 (8.703 visíveis hoje) |
+| Sentidos com frase de exemplo visível no app | 10.628 dos 11.609 que receberam uma |
 | Lugares | 21, cada um com ao menos 30 substantivos e 30 verbos |
 | Lugares com cenários ilustrados | 3 (floresta, cozinha, escritório): 9 cenários, 94 objetos clicáveis |
 | Notas de gramática | 29, cada uma com suas fontes |
@@ -59,9 +59,10 @@ flowchart LR
 | Validador por regras | 99% aprovadas, mas ele confere se a palavra está na frase, não se o sentido é o certo |
 | Leitura de 100 frases de B2 a C2 | 8 tinham erro sério, e o validador tinha aprovado as 8 |
 | Dois LLMs juízes, contra 306 frases já lidas | Pegam 10 dos 16 erros sérios e marcam por engano 15,4% das boas |
-| Estado atual | 2.614 frases suspeitas escondidas enquanto são reescritas e julgadas de novo |
+| Reescrita | 2.689 frases suspeitas reescritas e julgadas de novo: 1.717 aprovadas, 972 seguem escondidas |
+| Leitura de 100 frases visíveis depois disso, de todos os níveis | 3 tinham erro sério (intervalo de 95%: cerca de 1% a 8,5%); corrigidas em seguida |
 
-Essa leitura foi feita pelo Claude, não por uma pessoa. Os relatórios estão em [eval/](eval/) e os limites em [docs/limitations.md](docs/limitations.md).
+As duas leituras foram feitas pelo Claude, não por uma pessoa, e cobrem níveis diferentes, então 8 e 3 não se comparam diretamente. Os relatórios estão em [eval/](eval/) e os limites em [docs/limitations.md](docs/limitations.md).
 
 ## Como rodar
 

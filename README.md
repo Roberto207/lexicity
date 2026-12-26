@@ -19,7 +19,7 @@ A language model can write thousands of example sentences, but nobody knows whic
 | Part | Size |
 |---|---|
 | Word senses with a CEFR level | 10,644 |
-| Generated example sentences, A1 to C2 | 11,401 (8,703 currently shown) |
+| Senses with an example sentence shown in the app | 10,628 of the 11,609 that received one |
 | Places | 21, each with at least 30 nouns and 30 verbs |
 | Places with illustrated scenes | 3 (forest, kitchen, office): 9 scenes, 94 clickable objects |
 | Grammar notes | 29, each with its sources |
@@ -59,9 +59,10 @@ flowchart LR
 | Rule validator | 99% approved, but it checks that the word is present, not that its sense is right |
 | Reading of 100 B2-C2 sentences | 8 had a serious error, and the validator had approved all 8 |
 | Two LLM judges, against 306 sentences already read | Catch 10 of the 16 serious errors and wrongly flag 15.4% of the good ones |
-| Current state | 2,614 suspect sentences hidden while they are rewritten and judged again |
+| Rewriting | 2,689 suspect sentences rewritten and judged again: 1,717 approved, 972 still hidden |
+| Reading of 100 shown sentences after that, all levels | 3 had a serious error (95% interval: about 1% to 8.5%); fixed afterwards |
 
-That reading was done by Claude, not by a person. Reports are in [eval/](eval/), and the limits are discussed in [docs/limitations.md](docs/limitations.md).
+Both readings were done by Claude, not by a person, and they cover different levels, so 8 and 3 are not directly comparable. Reports are in [eval/](eval/), and the limits are discussed in [docs/limitations.md](docs/limitations.md).
 
 ## Run it
 
