@@ -55,11 +55,11 @@ Imagens de terceiros em `referencias/`, fora do git.
 ## Critérios (prova)
 - [x] V1 (essencial) A cidade DEVE mostrar os 21 lugares com fachada própria e rótulo, sem cartões; cada um com toque de ao menos 44 × 44 px em 360 px de largura. | medida por JS e captura
 - [x] V2 (essencial) QUANDO se arrastar a cidade ENTÃO só ela DEVE rolar de lado; as outras telas NÃO DEVEM ter rolagem horizontal. | JS
-- [ ] V3 (essencial) QUANDO um objeto de cenário for tocado ENTÃO DEVE abrir o cartão da palavra dele. | todos os objetos do piloto, por script
-- [ ] V4 (essencial) Floresta, cozinha e escritório DEVEM ter ao menos 3 cenários com 8 a 12 objetos cada, todos com toque de ao menos 44 px. | script e captura
-- [ ] V5 (essencial) SE `cenarios.json` citar palavra ou arte inexistente ENTÃO o export DEVE falhar. | pytest
+- [x] V3 (essencial) QUANDO um objeto de cenário for tocado ENTÃO DEVE abrir o cartão da palavra dele. | todos os objetos do piloto, por script
+- [x] V4 (essencial) Floresta, cozinha e escritório DEVEM ter ao menos 3 cenários com 8 a 12 objetos cada, todos com toque de ao menos 44 px. | script e captura
+- [x] V5 (essencial) SE `cenarios.json` citar palavra ou arte inexistente ENTÃO o export DEVE falhar. | pytest
 - [x] V6 (essencial) As notas DEVEM cobrir todas as linhas da tabela, com ao menos 2 usos e uma fonte cada. | pytest
 - [x] V7 (essencial) QUANDO uma nota for aberta ENTÃO os termos entre crases DEVEM aparecer destacados e nenhuma crase DEVE sobrar no texto. | JS e captura
-- [ ] V8 Sem rede, cidade, cenários do piloto e gramática DEVEM abrir. | servidor desligado
-- [ ] V9 (essencial) README nas duas línguas com captura e comandos que rodam; nenhum doc público DEVE ter notas pessoais de planejamento. | busca nos arquivos
+- [x] V8 Sem rede, cidade, cenários do piloto e gramática DEVEM abrir. | servidor desligado
+- [x] V9 (essencial) README nas duas línguas com captura e comandos que rodam; nenhum doc público DEVE ter notas pessoais de planejamento. | busca nos arquivos
 - [ ] V10 (essencial) Suíte e CI verdes; versão nova na URL pública. | pytest, `gh pr checks`, `curl`

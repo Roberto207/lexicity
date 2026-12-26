@@ -4,13 +4,13 @@
 **Data:** 2026-12-13
 **Escopo deste documento:** o projeto inteiro (visão). A Fase 1 foi entregue: ver `SHIPPED.md` (spec completa na tag `fase-1`).
 
-Substitui a visão e a Fase 1 de `docs/01_plan.md`, que agora guarda só os detalhes das Fases 2 a 5. A seção de caveats continua em `docs/03_caveats.md`.
+O estado das fases fica em `docs/roadmap.md` e os limites em `docs/limitations.md`.
 
 ## Problema percebido
 
 Apps de vocabulário tratam palavras como itens soltos de uma lista. A relação entre elas (sinônimo, antônimo, "é um tipo de", tradução, nível de proficiência) fica escondida ou some. O Lexicity parte do contrário: o conteúdo é um **grafo léxico**, e a interface (uma cidade 2D com lugares clicáveis) é só uma forma de navegar nele.
 
-Para Roberto, o projeto também precisa servir de peça de portfólio que una três coisas: NLP com grafos (Bloco 3 do roadmap), um modelo de ML treinado por ele e um agente que de fato decide algo.
+Para Roberto, o projeto também precisa servir de peça de portfólio que una três coisas: NLP com grafos, um modelo de ML treinado por ele e um agente que de fato decide algo.
 
 ## Hipóteses
 
@@ -48,7 +48,6 @@ Rodado localmente com o pacote `wn` 1.1.1 e o arquivo do Zenodo (MD5 conferido):
 - **Licença em cascata:** o PT é CC BY-SA. Publicar um dump do grafo com PT obriga a liberar o dump também em CC BY-SA. O repositório não versiona dados, só o código que os baixa.
 - **Nível CEFR estimado por LLM:** os autores avisam que o nível é estimativa de modelo (GPT-4o comparando glosas). Não serve como verdade absoluta para decisão de ensino.
 - **Inglês só no WordNet 3.0:** fixar em `omw-en:1.4` congela o vocabulário em 2006. Migrar para OEWN depois exige converter sense keys.
-- **`jurisprudente` indefinido:** se voltar, os dois projetos disputam tempo (ver `docs/03_caveats.md`).
 
 ## Perguntas em aberto
 
