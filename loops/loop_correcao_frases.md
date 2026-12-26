@@ -44,6 +44,8 @@ O Neo4j só é necessário a partir do item 4; ligar apenas nessa hora. A rodada
 
 **Em andamento (2026-12-26, ~15h30):** 2.689 frases marcadas `suspeito` (`suspeitas.jsonl`); notebook `lexicity-regen` rodando. Depois: baixar em `data/regen/`, `generate load`, `generate judge --regen`, subir como `lexicity-juiz-regen` (1 notebook), baixar em `data/juiz_regen/`, `generate mark --again data/juiz_regen`, C4, C7, C8. Se o C7 passar de 3 erros sérios, o Roberto aceita afrouxar a meta (2026-12-26): registrar o número medido.
 
+**Plano B do `lexicity-regen` (2026-12-26):** a GPU do Kaggle segue em fila, então `pilot/kaggle_body.py` passou a rodar também sem GPU, na CPU da máquina de TPU (a TPU em si não roda CUDA). Mede 50 frases e para se a previsão passar de 7,5 h. Testado localmente só com um modelo de 135 M; a velocidade com o Gemma 12B não foi medida.
+
 **Bloqueados:** nenhum.
 
 ## Registro
