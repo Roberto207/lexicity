@@ -70,7 +70,8 @@ function reportar(verbete) {
   return caixa;
 }
 
-function cartao(v, lema = v.w) {
+/** Cartão de um sentido; `outros` são os demais [sentido, traduções novas] da palavra, recolhidos para a busca não repetir cartões. */
+function cartao(v, lema = v.w, outros = []) {
   const pt = traducoes(v);
   return el("article", { class: "cartao" },
     el("div", { class: "topo" }, el("h3", { lang: "en" }, lema), botaoVoz(lema, "ouvir a palavra"),
@@ -79,7 +80,10 @@ function cartao(v, lema = v.w) {
     el("p", { class: "definicao", lang: "en" }, v.d),
     v.ex && el("div", { class: "frase" },
       el("p", { lang: "en" }, v.ex.text, " ", botaoVoz(v.ex.text, "ouvir a frase")), el("p", { class: "pt" }, v.ex.pt)),
-    el("div", { class: "acoes" }, botaoSei(v.id), v.ex && reportar(v)));
+    el("div", { class: "acoes" }, botaoSei(v.id), v.ex && reportar(v)),
+    outros.length > 0 && el("details", { class: "outros" }, el("summary", {}, `Outros sentidos (${outros.length}) ▾`),
+      outros.map(([o, novas]) => el("div", { class: "frase" }, el("p", { class: "pt" }, novas.join(", ")),
+        el("p", { class: "definicao", lang: "en" }, o.d), o.ex && el("p", { lang: "en" }, o.ex.text)))));
 }
 
 // ---------- mapa ----------
@@ -129,19 +133,41 @@ function telaRevisar(id) {
 }
 
 // ---------- busca ----------
-let chaves; // [verbete, [lema e traduções sem acento]], montado na primeira busca
+let grupos; // [[verbete, [lema e traduções sem acento]], ...] por palavra e classe, montado na primeira busca
 
-/** Sentidos cujo lema ou tradução contém o termo; os que começam por ele vêm primeiro. */
+/** Uma entrada [sentido principal, outros sentidos] por palavra e classe em que o termo inicia uma palavra do lema ou da
+ *  tradução. Agrupa porque o WordNet separa sentidos quase iguais (`take` verbo tem 20) e a lista ficava repetida. */
 function buscar(termo) {
   const t = semAcento(termo.trim());
   if (t.length < 2) return null;
-  chaves ??= verbetes.map((v) => [v, [v.w, ...traducoes(v)].map(semAcento)]);
-  const achados = [];
-  for (const [v, textos] of chaves) {
-    const posicao = textos.some((x) => x === t) ? 0 : textos.some((x) => x.startsWith(t)) ? 1 : textos.some((x) => x.includes(t)) ? 2 : null;
-    if (posicao !== null) achados.push([posicao, v]);
+  if (!grupos) {
+    grupos = new Map();
+    for (const v of verbetes) {
+      const chave = `${v.w}|${CLASSES[v.p]}`;
+      if (!grupos.has(chave)) grupos.set(chave, []);
+      grupos.get(chave).push([v, [v.w, ...traducoes(v)].map(semAcento)]);
+    }
   }
-  return achados.sort((a, b) => a[0] - b[0]).slice(0, 50).map(([, v]) => v);
+  // 0: é o lema ou a primeira tradução; 1: é outra tradução; 2: inicia uma palavra; 3: não casa.
+  const posicao = (textos) => (textos.slice(0, 2).includes(t) ? 0 : textos.includes(t) ? 1 : textos.some((x) => ` ${x}`.includes(` ${t}`)) ? 2 : 3);
+  // Principal: o que casa melhor com o termo, depois o que tem tradução, frase e nível mais baixo.
+  const ordem = ([v, textos]) => `${posicao(textos)}${traducoes(v).length ? 0 : 1}${v.ex ? 0 : 1}${nivel(v) || "Z"}`;
+  const achados = [];
+  for (const grupo of grupos.values()) {
+    const [[principal, textos], ...resto] = grupo.map((g) => [ordem(g), g]).sort((a, b) => a[0].localeCompare(b[0])).map(([, g]) => g);
+    if (posicao(textos) === 3) continue;
+    // Cada outro sentido leva só as traduções ainda não mostradas; sem nenhuma, não acrescenta nada e fica fora.
+    const base = (x) => semAcento(x).replace(/-se$/, "");
+    const vistas = new Set(traducoes(principal).map(base));
+    const outros = [];
+    for (const [v] of resto) {
+      const novas = traducoes(v).filter((x) => !vistas.has(base(x)));
+      novas.forEach((x) => vistas.add(base(x)));
+      if (novas.length) outros.push([v, novas]);
+    }
+    achados.push([posicao(textos), principal, outros]);
+  }
+  return achados.sort((a, b) => a[0] - b[0]).slice(0, 50).map(([, v, outros]) => [v, outros]);
 }
 
 let ultimaBusca = "";
@@ -152,7 +178,7 @@ function telaBusca() {
     ultimaBusca = campo.value;
     const achados = buscar(campo.value);
     saida.replaceChildren(...(achados === null ? [el("p", { class: "aviso" }, "Digite ao menos 2 letras.")]
-      : achados.length ? achados.map((v) => cartao(v)) : [el("p", { class: "aviso" }, "Nada encontrado.")]));
+      : achados.length ? achados.map(([v, outros]) => cartao(v, v.w, outros)) : [el("p", { class: "aviso" }, "Nada encontrado.")]));
   };
   let espera;
   campo.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(atualizar, 200); });

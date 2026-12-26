@@ -687,6 +687,7 @@ Cria um ambiente virtual (bibliotecas isoladas deste projeto) e instala o pacote
 | `.venv/bin/lexicity stats` | Recalcula a cobertura e grava `eval/fase1_cobertura.md` |
 | `.venv/bin/lexicity generate export` | Monta `data/kaggle_generate.py` com os 4.032 sentidos de A1 a B1, para rodar no Kaggle |
 | `.venv/bin/lexicity generate load <arquivo.jsonl>` | Valida cada frase gerada e grava no grafo, inclusive as reprovadas |
+| `.venv/bin/lexicity generate load frases_extra.jsonl` | Grava as frases escritas à mão para sentidos sem nível, que o lote não cobre (ex.: `lean`, enxuto) |
 | `.venv/bin/lexicity generate export --missing` | O mesmo, só para os sentidos que ainda não têm frase |
 | `.venv/bin/lexicity scene kitchen --max-level B1` | Palavras de uma cena até um nível |
 | `.venv/bin/lexicity scenes extra` | Grava as palavras novas de `lexico_extra.jsonl` |
