@@ -113,4 +113,6 @@ python3 -m http.server -d web            # http://localhost:8000
 
 ## Dados e licenças
 
+O código e a arte própria estão sob a [licença MIT](LICENSE). As notas de gramática (`grammar.toml`) estão sob CC BY-SA 4.0, como as fontes delas.
+
 Os dados baixados não são versionados. O dicionário publicado inclui lemas do OpenWN-PT e é distribuído sob CC BY-SA. Parte dos objetos dos cenários vem do Fluent Emoji, da Microsoft (MIT); o resto da arte foi feito para este projeto. Detalhes no [NOTICE](NOTICE).
