@@ -41,6 +41,11 @@ def main() -> None:
     p_load.add_argument("file", type=Path)
     p_jud = gen.add_parser("judge", help="monta os arquivos do Kaggle em que dois LLMs conferem cada frase")
     p_jud.add_argument("--calibration", action="store_true", help="só as frases já lidas, para medir os juízes")
+    p_jud.add_argument("--regen", action="store_true", help="só as frases regeneradas (segunda rodada)")
+    p_mark = gen.add_parser("mark", help="esconde as frases que os juízes reprovaram")
+    p_mark.add_argument("answers", type=Path, help="pasta com os .jsonl dos dois juízes")
+    p_mark.add_argument("--again", action="store_true", help="segunda rodada, com a regra mais tolerante a sense_ok")
+    gen.add_parser("regen", help="monta o arquivo do Kaggle que reescreve as suspeitas")
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)
@@ -78,7 +83,11 @@ def main() -> None:
         elif args.cmd == "generate" and args.step == "load":
             generate.load(d, args.file)
         elif args.cmd == "generate" and args.step == "judge":
-            judge.build(d, args.calibration)
+            judge.build_again(d) if args.regen else judge.build(d, args.calibration)
+        elif args.cmd == "generate" and args.step == "mark":
+            judge.mark(d, judge.REGEN_ITEMS if args.again else judge.ITEMS, args.answers, args.again)
+        elif args.cmd == "generate" and args.step == "regen":
+            judge.build_regen(d)
         elif args.cmd == "generate":
             generate.report(d)
             print(f"gravados {generate.REPORT} e {generate.AUDIT}")

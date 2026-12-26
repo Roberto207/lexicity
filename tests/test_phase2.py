@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from lexicity import generate, ingest, queries, scenes, validate
+from lexicity import generate, ingest, judge, queries, scenes, validate
 from lexicity.queries import clean_pt, word_info
 
 
@@ -163,3 +163,31 @@ def test_proposed_uses_the_graph_spelling(driver, tmp_path):
     path.write_text(json.dumps({"scene": "x", "pos": "noun", "words": ["t-shirt", "hairdryer", "Sink", "zzz"]}), encoding="utf-8")
     assert [w for _, _, w in scenes.proposed(driver, path)] == ["T-shirt", "hair dryer", "sink", "zzz"]
     assert validate.scene_item(driver, "T-shirt", scenes.candidates(driver, "T-shirt", "noun")[0]["id"]) == "sem_nivel"
+
+
+def test_judge_rule_is_stricter_in_the_first_round():
+    one_sense, both_sense, other = [{"sense_ok"}, set()], [{"sense_ok"}, {"sense_ok"}], [set(), {"pt_ok"}]
+    assert [judge.hide(f, False) for f in (one_sense, both_sense, other, [set(), set()])] == [True, True, True, False]
+    assert [judge.hide(f, True) for f in (one_sense, both_sense, other, [set(), set()])] == [False, True, True, False]
+
+
+def test_suspect_sentence_is_hidden_and_survives_reload(driver, tmp_path, monkeypatch):
+    suspects, answers, asked = tmp_path / "suspeitas.jsonl", tmp_path / "juizes", tmp_path / "itens.jsonl"
+    monkeypatch.setattr(generate, "SUSPECTS", suspects)
+    text = "The zzz milk is in the fridge."
+    path = tmp_path / "modelo-de-teste.jsonl"
+    path.write_text(json.dumps({"sense_id": FRIDGE, "text": text, "pt": "O leite.", "word_pt": "geladeira"}), encoding="utf-8")
+    asked.write_text(json.dumps({"n": 0, "sense_id": FRIDGE, "text": text}), encoding="utf-8")
+    answers.mkdir()
+    for model in judge.MODELS:
+        (answers / f"{model}.jsonl").write_text(json.dumps({"n": 0} | {k: k != "pt_ok" for k in judge.CHECKS}), encoding="utf-8")
+    shown = lambda: [x["text"] for s in word_info(driver, "fridge") for x in s["examples"]]
+    try:
+        generate.load(driver, path)
+        assert text in shown()
+        assert judge.mark(driver, asked, answers) == 1
+        assert text not in shown()
+        generate.load(driver, path)
+        assert text not in shown()
+    finally:
+        driver.execute_query("MATCH (x:Example {model: 'modelo-de-teste'}) DETACH DELETE x")

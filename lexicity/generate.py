@@ -17,6 +17,7 @@ PILOT = Path(__file__).resolve().parent.parent / "pilot"
 BUILD = PILOT.parent / "data" / "kaggle_generate.py"
 REPORT = PILOT.parent / "eval" / "fase2_validacao.md"
 FIXES = PILOT.parent / "correcoes_frases.jsonl"  # frases reescritas depois da leitura: sense_id, text, pt, word_pt
+SUSPECTS = PILOT.parent / "suspeitas.jsonl"  # frases que os juízes reprovaram: sense_id, text, rodada, avisos
 AUDIT = REPORT.with_name("fase2_auditoria.md")
 AUDIT_RESULT = REPORT.with_name("fase2_auditoria_resultado.md")  # escrito à mão, entra no relatório
 READING = REPORT.with_name("fase2_leitura_b2c2.md")  # idem, leitura de 100 frases de B2 a C2
@@ -39,6 +40,8 @@ class Task(NamedTuple):
 EXAMPLE = Task("prompt.txt", 0.7, 300, {
     "type": "object", "additionalProperties": False, "required": ["text", "pt", "word_pt"],
     "properties": {k: {"type": "string"} for k in ("text", "pt", "word_pt")}})
+# Prompt próprio dá outra prompt_version, então a frase nova vira outro nó e a suspeita não é apagada.
+REGEN = EXAMPLE._replace(prompt="prompt_regen.txt")
 
 Q_TARGETS = """
 MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
@@ -66,7 +69,7 @@ RETURN count(x) AS n
 
 
 Q_ALL = """
-MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)<-[:ILLUSTRATES]-(x:Example {prompt_version: $version})
+MATCH (w:Word)-[:HAS_SENSE]->(s:Sense)<-[:ILLUSTRATES]-(x:Example) WHERE x.prompt_version IN $versions
 MATCH (s)-[:IN_SYNSET]->(y:Synset)
 RETURN x {.*} AS x, w.lemma AS lemma, y.definition AS definition, s.cefr AS cefr ORDER BY x.id
 """
@@ -106,7 +109,12 @@ def build_script(items: list[dict], models: dict, path: Path, task: Task = EXAMP
     path.write_text(header + (PILOT / "kaggle_body.py").read_text(encoding="utf-8"), encoding="utf-8")
 
 
-def _row(driver, item: dict, defaults: dict) -> dict:
+def read_jsonl(path: Path) -> list[dict]:
+    """Lê um .jsonl inteiro; existe porque carga, juiz e regeneração leem o mesmo formato."""
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def _row(driver, item: dict, defaults: dict, suspects: set) -> dict:
     """Valida um item gerado e o transforma no nó Example; reprovado também é gravado, com o motivo."""
     props = {k: item.get(k, v) for k, v in defaults.items()} | {"corrigida_por": item.get("corrigida_por")}
     if all(isinstance(item.get(k), str) for k in ("text", "pt", "word_pt")):
@@ -114,6 +122,8 @@ def _row(driver, item: dict, defaults: dict) -> dict:
         props |= validate.example(driver, item["sense_id"], item["text"])
         props["pt_status"] = validate.pt_status(driver, item["sense_id"], item["word_pt"])
         props["pt_fora_da_frase"] = validate.pt_outside(item["word_pt"], item["pt"])
+        if props["status"] == "aprovado" and (item["sense_id"], item["text"]) in suspects:
+            props |= {"status": "suspeito", "motivo": "juiz"}
     else:
         props |= {"status": "reprovado", "motivo": "json_invalido", "raw": str(item.get("raw", ""))}
     key = f"{item['sense_id']}|{props['model']}|{props['prompt_version']}"
@@ -123,16 +133,16 @@ def _row(driver, item: dict, defaults: dict) -> dict:
 def load(driver, path: Path) -> int:
     """Valida e grava um .jsonl gerado (R10); MERGE pelo sentido, modelo e prompt permite recarregar.
     Os campos de proveniência vêm de cada item; o nome do arquivo e a hora atual são só o reserva.
-    As correções de FIXES entram no lugar da frase gerada, para sobreviverem a uma recarga."""
+    As correções de FIXES e as marcas de SUSPECTS são reaplicadas, para sobreviverem a uma recarga."""
     defaults = {"model": path.stem, "model_revision": None, "prompt_version": prompt_version(),
                 "run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
-    read = lambda p: [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
-    fixes = {f["sense_id"]: f | {"corrigida_por": "claude"} for f in read(FIXES)}
-    items = [i | fixes.get(i["sense_id"], {}) for i in read(path)]
+    fixes = {f["sense_id"]: f | {"corrigida_por": "claude"} for f in read_jsonl(FIXES)}
+    items = [i | fixes.get(i["sense_id"], {}) for i in read_jsonl(path)]
+    suspects = {(s["sense_id"], s["text"]) for s in read_jsonl(SUSPECTS)} if SUSPECTS.exists() else set()
     driver.execute_query(Q_CONSTRAINT)
     written = 0
     for i in range(0, len(items), CHUNK):
-        rows = [_row(driver, item, defaults) for item in items[i : i + CHUNK]]
+        rows = [_row(driver, item, defaults, suspects) for item in items[i : i + CHUNK]]
         written += driver.execute_query(Q_EXAMPLES, rows=rows).records[0]["n"]
         print(f"[{datetime.now():%H:%M:%S}] {written}/{len(items)} itens gravados", flush=True)
     return written
@@ -141,7 +151,7 @@ def load(driver, path: Path) -> int:
 def report(driver) -> None:
     """Grava as taxas de cada status (R11), por faixa de nível, e sorteia os itens da auditoria manual.
     A auditoria não é sobrescrita se já existir, porque recebe anotações à mão."""
-    rows = [r.data() for r in driver.execute_query(Q_ALL, version=prompt_version(), routing_="r").records]
+    rows = [r.data() for r in driver.execute_query(Q_ALL, versions=[prompt_version(), prompt_version(REGEN)], routing_="r").records]
     bands = {"A1 a B1": [r for r in rows if r["cefr"] and min(r["cefr"]) <= "B1"],
              "B2 a C2": [r for r in rows if r["cefr"] and min(r["cefr"]) > "B1"],
              "sem nível (cenas e palavras novas)": [r for r in rows if not r["cefr"]]}
@@ -175,7 +185,8 @@ def report(driver) -> None:
         "- `pt_divergente` não é erro comprovado: o português do grafo é incompleto.",
         "- `pt_fora_da_frase` verdadeiro quase sempre é sinônimo; serve para achar incoerências, não para reprovar.",
         "- A fração acima do nível superestima: o nível de cada palavra é o menor entre os sentidos dela.",
-        "- O validador não confere se a frase usa o sentido certo; isso só a leitura mostra.",
+        "- O validador não confere se a frase usa o sentido certo; isso fica com os juízes e a leitura.",
+        "- `suspeito`: reprovada pelos juízes (`suspeitas.jsonl`); fica no grafo, mas não aparece na consulta nem no app.",
         f"- Frases repetidas: {len(shared)} textos servem a mais de um sentido ({sum(shared)} itens).", "",
         f"## Cenas: {n_scenes}, com {sum(r['n'] for r in items)} itens", "",
         "| Status | Itens |", "|---|---|", *[f"| `{r['s']}` | {r['n']} |" for r in items], "",
