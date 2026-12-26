@@ -1,7 +1,7 @@
 // Service worker: guarda o app e os dados para funcionar sem rede.
 // Rede primeiro, para frases corrigidas chegarem no deploy seguinte; o cache só vale quando ela falha.
-const CACHE = "lexicity-v1";
-const ARQUIVOS = ["./", "index.html", "app.js", "estilo.css", "manifest.webmanifest", "icone.svg", "icone-192.png",
+const CACHE = "lexicity-v2";
+const ARQUIVOS = ["./", "index.html", "app.js", "cidade.js", "estilo.css", "manifest.webmanifest", "icone.svg", "icone-192.png",
   "data/lugares.json", "data/dicionario.json", "data/gramatica.json"];
 
 self.addEventListener("install", (e) => {

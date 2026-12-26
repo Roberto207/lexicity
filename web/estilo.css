@@ -28,12 +28,12 @@ button, .botao { cursor: pointer; }
 input { width: 100%; }
 .barra { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .aviso, .conta { color: var(--fraco); text-align: center; }
-.mapa { width: 100%; height: auto; display: block; }
-.mapa text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #1f2a30; }
-.mapa .icone { font-size: 24px; }
-.mapa .rotulo { font-size: 12px; font-weight: 600; }
-.mapa .bairro { text-anchor: start; font-size: 12px; font-weight: 700; text-transform: uppercase; fill: #4a5660; }
-.lugar:focus-visible rect:first-child, .lugar:hover rect:first-child { fill: #ffffff99; }
+/* A cidade ocupa a altura livre entre o topo e a barra; só ela rola para os lados. */
+.na-cidade main { max-width: none; padding: 0; }
+.cidade { overflow-x: auto; overflow-y: hidden; height: calc(100dvh - 104px - env(safe-area-inset-bottom)); min-height: 420px; background: #8fd070; }
+.cidade svg { height: 100%; width: auto; display: block; }
+.cidade text { font-family: system-ui, sans-serif; }
+.lugar:hover .toque, .lugar:focus-visible .toque { fill: #ffffff33; }
 .cartao { background: var(--cartao); border-radius: 14px; padding: 12px 14px; margin: 10px 0; border: 1px solid #8883;
   content-visibility: auto; contain-intrinsic-size: auto 220px; }
 .cartao p { margin: 4px 0; }

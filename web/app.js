@@ -3,13 +3,6 @@
 
 const NIVEIS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const CLASSES = { n: "substantivo", v: "verbo", a: "adjetivo", s: "adjetivo", r: "advérbio", c: "conjunção", p: "preposição" };
-const BAIRROS = [
-  { nome: "Natureza", cor: "#dcefd4", lugares: ["forest", "park", "beach"] },
-  { nome: "Casa", cor: "#fbe8d3", lugares: ["kitchen", "bathroom", "bedroom", "living_room"] },
-  { nome: "Estudo e trabalho", cor: "#e2e4f7", lugares: ["classroom", "ai_lab", "software_company", "office"] },
-  { nome: "Centro", cor: "#f6e2ea", lugares: ["restaurant", "supermarket", "clothing_store", "cinema", "museum", "stadium"] },
-  { nome: "Serviços e viagem", cor: "#dbeef1", lugares: ["hospital", "hotel", "train_station", "airport"] },
-];
 const ICONES = {
   forest: "🌲", park: "🌳", beach: "🏖️", kitchen: "🍳", bathroom: "🛁", bedroom: "🛏️", living_room: "🛋️",
   classroom: "🏫", ai_lab: "🤖", software_company: "💻", office: "🗂️", restaurant: "🍽️", supermarket: "🛒",
@@ -90,51 +83,7 @@ function cartao(v, lema = v.w) {
 }
 
 // ---------- mapa ----------
-const SVG = "http://www.w3.org/2000/svg";
-function s(tag, attrs, ...filhos) {
-  const node = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.append(...filhos);
-  return node;
-}
-
-function predio(lugar, x, y, largura, i) {
-  const meio = x + largura / 2;
-  const telhado = ["#c8553d", "#3d6f8e", "#7a5c99", "#4f8a5b"][i % 4];
-  const natureza = ["forest", "park", "beach"].includes(lugar.id);
-  const desenho = natureza
-    ? [s("ellipse", { cx: meio, cy: y + 46, rx: 44, ry: 26, fill: lugar.id === "beach" ? "#f2dc9b" : "#9cc98a" })]
-    : [s("rect", { x: meio - 34, y: y + 30, width: 68, height: 44, rx: 3, fill: "#fffdf8", stroke: "#5b4b3a" }),
-       s("polygon", { points: `${meio - 40},${y + 32} ${meio},${y + 6} ${meio + 40},${y + 32}`, fill: telhado })];
-  return s("a", { href: `#/lugar/${lugar.id}`, class: "lugar", "aria-label": `${lugar.nome} (${lugar.name})` },
-    s("rect", { x: x + 3, y, width: largura - 6, height: 100, rx: 10, fill: "transparent" }),
-    ...desenho,
-    s("text", { x: meio, y: y + 60, class: "icone" }, ICONES[lugar.id] || "📍"),
-    s("text", { x: meio, y: y + 92, class: "rotulo" }, lugar.nome));
-}
-
-function mapa() {
-  const porId = new Map(lugares.map((l) => [l.id, l]));
-  const partes = [];
-  let y = 0;
-  BAIRROS.forEach((bairro) => {
-    const colunas = bairro.lugares.length === 4 ? 2 : 3;
-    const linhas = Math.ceil(bairro.lugares.length / colunas);
-    const altura = 30 + linhas * 104;
-    partes.push(s("rect", { x: 4, y, width: 352, height: altura, rx: 16, fill: bairro.cor }),
-      s("text", { x: 16, y: y + 20, class: "bairro" }, bairro.nome));
-    bairro.lugares.forEach((id, i) => {
-      const largura = 344 / colunas;
-      partes.push(predio(porId.get(id), 8 + (i % colunas) * largura, y + 28 + Math.floor(i / colunas) * 104, largura, i));
-    });
-    // rua entre um bairro e o seguinte
-    partes.push(s("rect", { x: 0, y: y + altura + 4, width: 360, height: 16, fill: "#8d9399" }),
-      s("line", { x1: 8, x2: 352, y1: y + altura + 12, y2: y + altura + 12, stroke: "#fff", "stroke-width": 2, "stroke-dasharray": "12 10" }));
-    y += altura + 24;
-  });
-  return el("section", {}, el("p", { class: "aviso" }, "Toque num lugar para ver as palavras."),
-    s("svg", { viewBox: `0 0 360 ${y}`, class: "mapa", role: "group", "aria-label": "Mapa da cidade" }, ...partes));
-}
+const mapa = () => telaCidade(new Map(lugares.map((l) => [l.id, l.nome]))); // desenho em cidade.js
 
 // ---------- lugar e revisão ----------
 const itensDe = (lugar) => lugar.itens.map(([lema, id]) => [lema, indice.get(id)]);
@@ -267,7 +216,9 @@ function desenharRota() {
   const [rota = "", arg] = location.hash.replace(/^#\/?/, "").split("/");
   const telas = { lugar: () => telaLugar(arg), revisar: () => telaRevisar(arg), busca: telaBusca,
     gramatica: () => telaGramatica(Number(arg)), mais: telaMais };
-  tela.replaceChildren((telas[rota] || mapa)());
+  const conteudo = (telas[rota] || mapa)();
+  tela.replaceChildren(conteudo);
+  document.body.classList.toggle("na-cidade", conteudo.className === "cidade");
   const aba = ["busca", "gramatica", "mais"].includes(rota) ? rota : "mapa";
   for (const a of document.querySelectorAll("nav a")) a.toggleAttribute("aria-current", a.dataset.aba === aba);
   window.scrollTo(0, 0);

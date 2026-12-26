@@ -53,8 +53,8 @@ Escolhas: cenários meus + Fluent Emoji; andar de lado, inspirado nas referênci
 Imagens de terceiros em `referencias/`, fora do git.
 
 ## Critérios (prova)
-- [ ] V1 (essencial) A cidade DEVE mostrar os 21 lugares com fachada própria e rótulo, sem cartões; cada um com toque de ao menos 44 × 44 px em 360 px de largura. | medida por JS e captura
-- [ ] V2 (essencial) QUANDO se arrastar a cidade ENTÃO só ela DEVE rolar de lado; as outras telas NÃO DEVEM ter rolagem horizontal. | JS
+- [x] V1 (essencial) A cidade DEVE mostrar os 21 lugares com fachada própria e rótulo, sem cartões; cada um com toque de ao menos 44 × 44 px em 360 px de largura. | medida por JS e captura
+- [x] V2 (essencial) QUANDO se arrastar a cidade ENTÃO só ela DEVE rolar de lado; as outras telas NÃO DEVEM ter rolagem horizontal. | JS
 - [ ] V3 (essencial) QUANDO um objeto de cenário for tocado ENTÃO DEVE abrir o cartão da palavra dele. | todos os objetos do piloto, por script
 - [ ] V4 (essencial) Floresta, cozinha e escritório DEVEM ter ao menos 3 cenários com 8 a 12 objetos cada, todos com toque de ao menos 44 px. | script e captura
 - [ ] V5 (essencial) SE `cenarios.json` citar palavra ou arte inexistente ENTÃO o export DEVE falhar. | pytest

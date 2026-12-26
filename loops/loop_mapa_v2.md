@@ -15,9 +15,10 @@
 
 ## Estado
 
-Voltas: 1/30 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/2
-**Próximo passo:** cidade (V1, V2).
+Voltas: 2/30 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 0/2
+**Próximo passo:** cenários do piloto (V3, V4, V5, V8).
 **Bloqueados:** nenhum.
 
 ## Registro
 1. V6, V7 | 29 notas em 7 temas, formato com usos e termos destacados | direto | prova: 16 testes passam; no Chrome, 29 de 29 notas com destaque, sem crase sobrando nem rolagem lateral
+2. V1, V2 | cidade em SVG com 21 lugares, `web/cidade.js` no lugar dos cartões | direto | prova: no Chrome a 360 px, 21 lugares, menor toque 132 × 60 px, cidade rola 300 px e a página 0
