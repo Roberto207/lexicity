@@ -1,6 +1,6 @@
 # Loop: corrigir as frases com sentido errado
 
-**Status:** em andamento (falta só o CI do C8)
+**Status:** concluído em 2026-12-26, PR #5
 **Uso do plano:** início 57% da janela de 5 h | fim -
 **Spec:** [CORRECAO_FRASES.md](../specs/CORRECAO_FRASES.md)
 
@@ -17,7 +17,7 @@
 - [x] C5 (essencial) As frases com erro sério já lidas DEVEM estar corrigidas em `correcoes_frases.jsonl` e no grafo, e sobreviver a uma recarga. | prova: consulta e teste
 - [x] C6 (essencial) O validador DEVE aceitar objeto no meio do verbo composto e troca de possessivo. | prova: teste com os dois casos
 - [x] C7 (essencial) Uma leitura de 100 frases novas, sorteadas entre as aprovadas (semente 11) e feita por um subagente que não escreveu nada, DEVE achar no máximo 3 erros sérios. | prova: arquivo com os 100 itens
-- [ ] C8 (essencial) Suíte completa, CI verde e documentos atualizados com as taxas novas. | prova: saída do pytest, link do CI, busca nos arquivos
+- [x] C8 (essencial) Suíte completa, CI verde e documentos atualizados com as taxas novas. | prova: saída do pytest, link do CI, busca nos arquivos
 
 **Posso sozinho:** editar o projeto; gravar no Neo4j local; criar e rodar notebooks privados no Kaggle pelo Chrome e baixar os resultados para `data/` e `notebooks/`.
 **Git:** commit sim | push sim | PR sim | merge sim, só com CI verde
@@ -27,7 +27,7 @@
 
 ## Estado
 
-Voltas: 11/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 2/6
+Voltas: 12/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 2/6
 
 **Decisão do Roberto (2026-12-26):** para regenerar, vale a regra atual (2.694 frases). Para marcar `suspeito` depois da segunda rodada: algum aviso além de `sense_ok`, ou `sense_ok` falso nos dois juízes. Na primeira rodada essa regra pega 9 de 16 sérios (abaixo da meta de 10, aceito) e 9,3% das boas.
 
@@ -46,3 +46,4 @@ Voltas: 11/25 | Sem progresso: 0/3 | Só conferindo: 0/3 | Subagentes: 2/6
 9. C3 | segundo julgamento e marcação | direto | prova: 2.689 respostas por juiz; 1.717 aprovadas, 931 suspeitas, 41 reprovadas
 10. C4 | teste com uma frase `suspeito`, na consulta e no export | direto | prova: `tests/test_export.py`, 5 passam
 11. C7 | leitura de 100 frases, semente 11 | sonnet, esforço médio | prova: `eval/fase2_leitura_final.md`, 3 sérios | a lista foi sem as definições, e o leitor as buscou no WordNet; as 3 foram corrigidas depois
+12. C8 | suíte, documentos, PR e site publicado | direto | prova: 46 testes passam; CI verde no PR #5; arquivos públicos iguais aos locais
