@@ -1,4 +1,4 @@
-# Geração no Kaggle (T4 x2, internet ligada): baixa o llama.cpp, roda cada modelo de MODELS nos ITEMS
+# Geração no Kaggle (T4 x2 ou, sem GPU, a CPU da máquina de TPU; internet ligada): baixa o llama.cpp, roda cada modelo de MODELS nos ITEMS
 # e grava /kaggle/working/<modelo>.jsonl. As variáveis em maiúsculas vêm do cabeçalho
 # montado por lexicity/generate.py (serve às frases, às cenas e ao piloto).
 #
@@ -13,7 +13,7 @@
 #
 # Ordem de execução: (1) baixa o llama.cpp; (2) para cada modelo, sobe um servidor HTTP local com ele
 # na GPU; (3) manda um pedido por item, SLOTS de cada vez; (4) grava uma linha JSON por resposta.
-import json, os, subprocess, time, urllib.request, uuid
+import json, os, shutil, subprocess, time, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import hf_hub_download
 
@@ -23,6 +23,8 @@ URL = "http://127.0.0.1:8080"  # o servidor roda na própria máquina do Kaggle
 # Com 32 vagas o Gemma 4 26B não coube na memória em 24/12 (o contexto cresce com as vagas); 16 custa pouco tempo a mais.
 SLOTS = 16
 CONTEXT = 1536  # tokens por pedido: prompt, item e resposta; o juiz é a tarefa mais longa
+GPU = shutil.which("nvidia-smi") is not None  # a TPU não roda CUDA: na máquina dela o modelo vai para a CPU
+CPU_LIMIT = 7.5 * 3600  # segundos; acima disso o lote arrisca não caber na sessão de TPU
 RUN_ID = str(uuid.uuid4())     # identifica esta execução em todos os itens gerados
 
 def sh(cmd):
@@ -36,17 +38,19 @@ def sh(cmd):
 BUILD = "b13638"
 RELEASE = f"https://github.com/ggml-org/llama.cpp/releases/download/{BUILD}"
 os.makedirs("/tmp/llama", exist_ok=True)
-for asset in (f"llama-{BUILD}-bin-ubuntu-cuda-12.8-x64.tar.gz", f"cudart-llama-{BUILD}-bin-ubuntu-cuda-12.8-x64.tar.gz"):
+CUDA = (f"llama-{BUILD}-bin-ubuntu-cuda-12.8-x64.tar.gz", f"cudart-llama-{BUILD}-bin-ubuntu-cuda-12.8-x64.tar.gz")
+for asset in CUDA if GPU else (f"llama-{BUILD}-bin-ubuntu-x64.tar.gz",):
     sh(f"curl -fsSL {RELEASE}/{asset} | tar -xz -C /tmp/llama")
 # Procura o executável dentro do que foi descompactado e informa ao Linux (LD_LIBRARY_PATH)
 # em quais pastas estão as bibliotecas .so de que ele precisa.
 files = [os.path.join(d, f) for d, _, fs in os.walk("/tmp/llama") for f in fs]
 SERVER = next(f for f in files if f.endswith("/llama-server"))
 os.environ["LD_LIBRARY_PATH"] = ":".join(sorted({os.path.dirname(f) for f in files if ".so" in f})) + ":" + os.environ.get("LD_LIBRARY_PATH", "")
-# Falha cedo se o programa não enxergar a GPU: na CPU o lote levaria muito mais que a sessão.
+# Falha cedo se há GPU e o programa não a enxerga: o lote rodaria na CPU de uma máquina com poucos núcleos.
 devices = subprocess.run([SERVER, "--list-devices"], capture_output=True, text=True)
 print(devices.stdout, devices.stderr[-2000:], flush=True)
-assert "CUDA" in devices.stdout, "o binário não enxerga a GPU"
+assert not GPU or "CUDA" in devices.stdout, "o binário não enxerga a GPU"
+print("GPU" if GPU else f"CPU com {os.cpu_count()} núcleos", flush=True)
 
 # ----- 2. um pedido ao modelo -----
 def generate(item):
@@ -86,7 +90,7 @@ for name, (repo, file, revision) in MODELS.items():
         #   --jinja            usa o molde de conversa que vem com o modelo
         #   --reasoning off    responde direto, sem gerar raciocínio antes
         log = open(f"/kaggle/working/{name}.server.log", "w")
-        server = subprocess.Popen([SERVER, "-m", path, "-ngl", "99", "-c", str(CONTEXT * SLOTS),
+        server = subprocess.Popen([SERVER, "-m", path, "-ngl", "99" if GPU else "0", "-c", str(CONTEXT * SLOTS),
                                    "-np", str(SLOTS), "--jinja", "--reasoning", "off", "--port", "8080"], stdout=log, stderr=log)
         # Carregar o modelo demora: tenta /health uma vez por segundo, por até uns 10 minutos.
         for _ in range(600):
@@ -98,9 +102,9 @@ for name, (repo, file, revision) in MODELS.items():
             except OSError:
                 time.sleep(1)
         # Confere na placa (nvidia-smi) que os pesos foram mesmo para a GPU, somando as duas.
-        used = subprocess.check_output("nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits", shell=True, text=True).split()
+        used = subprocess.check_output("nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits", shell=True, text=True).split() if GPU else []
         print(name, "memória GPU em MiB:", used, flush=True)
-        if sum(map(int, used)) < 5000:
+        if GPU and sum(map(int, used)) < 5000:
             raise RuntimeError("o modelo não está na GPU")
         # ----- 4. o lote -----
         start, items = time.time(), []
@@ -117,9 +121,15 @@ for name, (repo, file, revision) in MODELS.items():
                 f.flush()
                 if len(items) % 10 == 0:
                     print(name, len(items), f"itens em {time.time() - start:.0f} s", flush=True)
+                if not GPU and len(items) == 50:  # a velocidade na CPU não é conhecida: mede e desiste cedo se não couber
+                    total = (time.time() - start) / 50 * len(ITEMS)
+                    print(name, f"previsão: {total / 3600:.1f} h", flush=True)
+                    if total > CPU_LIMIT:
+                        pool.shutdown(wait=False, cancel_futures=True)
+                        raise RuntimeError("não cabe na sessão")
         # Resumo da execução (tempo, tokens, memória), usado para estimar o custo de outros lotes.
         seconds = time.time() - start
-        gpu = subprocess.check_output("nvidia-smi --query-gpu=memory.used --format=csv,noheader", shell=True, text=True).split("\n")
+        gpu = subprocess.check_output("nvidia-smi --query-gpu=memory.used --format=csv,noheader", shell=True, text=True).split("\n") if GPU else []
         meta = {"model": name, "llama_cpp": BUILD, "seconds": round(seconds, 1),
                 "tokens": sum(i["tokens"] for i in items), "gpu_mem": [g for g in gpu if g]}
         print(json.dumps(meta))

@@ -21,6 +21,7 @@ SUSPECTS = PILOT.parent / "suspeitas.jsonl"  # frases que os juízes reprovaram:
 AUDIT = REPORT.with_name("fase2_auditoria.md")
 AUDIT_RESULT = REPORT.with_name("fase2_auditoria_resultado.md")  # escrito à mão, entra no relatório
 READING = REPORT.with_name("fase2_leitura_b2c2.md")  # idem, leitura de 100 frases de B2 a C2
+FINAL_READING = REPORT.with_name("fase2_leitura_final.md")  # idem, 100 frases aprovadas depois da correção
 MAX_INLINE = 900_000  # caracteres de itens que ainda vão legíveis no notebook
 CHUNK = 200  # itens por gravação: uma carga interrompida mantém o que já validou
 # Nome -> (repositório, arquivo, commit no Hugging Face). O commit fixo mantém os pesos reproduzíveis.
@@ -174,10 +175,13 @@ def report(driver) -> None:
     n_scenes = count("MATCH (c:Scene) RETURN count(c)")
     n_new = count("MATCH (s:Sense {lang: 'en', source: 'llm'}) RETURN count(s)")
     n_created = count("MATCH (w:Word {lang: 'en', source: 'llm'}) RETURN count(w)")
+    n_senses = count("MATCH (:Example)-[:ILLUSTRATES]->(s) RETURN count(DISTINCT s)")
+    n_shown = count("MATCH (:Example {status: 'aprovado'})-[:ILLUSTRATES]->(s) RETURN count(DISTINCT s)")
     REPORT.write_text("\n".join([
         "# Fase 2: validação do conteúdo gerado", "",
-        f"Gerado por `lexicity generate report`. {len(rows)} frases, modelo `{first['model']}`, "
+        f"Gerado por `lexicity generate report`. {len(rows)} frases (as reescritas contam junto com as originais), modelo `{first['model']}`, "
         f"revisão `{first['model_revision']}`, prompt `{first['prompt_version']}`.", "",
+        f"**No app:** {n_shown} de {n_senses} sentidos com frase têm uma aprovada, contando as escritas à mão.", "",
         "**Quem revisou:** as cenas, as palavras novas e uma amostra de 100 frases de B2 a C2 foram revisadas pelo Claude, "
         "não por uma pessoa. A leitura humana (Roberto) foi a do piloto e a conferência de 100 itens de A1 a B1.", "",
         *[line for title, group in bands.items() if group for line in band(title, group)],
@@ -193,7 +197,7 @@ def report(driver) -> None:
         f"## Palavras e sentidos novos: {n_new}", "",
         f"Sentidos com `source = llm` (`lexico_extra.jsonl`), com nível estimado. {n_created} são de palavras que o "
         f"WordNet não tem; os outros {n_new - n_created} são sentidos novos de palavras que ele já tinha.", "",
-        *[f.read_text(encoding="utf-8") for f in (AUDIT_RESULT, READING) if f.exists()],
+        *[f.read_text(encoding="utf-8") for f in (AUDIT_RESULT, READING, FINAL_READING) if f.exists()],
     ]), encoding="utf-8")
     if AUDIT.exists():
         return

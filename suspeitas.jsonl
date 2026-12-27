@@ -2687,3 +2687,732 @@
 {"sense_id": "omw-en-yellow-04965661-n", "text": "She wore a beautiful yellow dress to the garden party.", "rodada": 1, "avisos": ["pos_ok"]}
 {"sense_id": "omw-en-yield-01629000-v", "text": "The investment is expected to yield significant profits over the next five years.", "rodada": 1, "avisos": ["sense_ok"]}
 {"sense_id": "omw-en-zucchini-12159804-n", "text": "I added some sliced zucchini to the pasta sauce for extra nutrients.", "rodada": 1, "avisos": ["sense_ok"]}
+{"sense_id": "llm-curate-v", "text": "She will curate the art gallery for the next summer exhibition.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "llm-get_back_to-v", "text": "I am busy right now, but I will get back to you later today.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "llm-on_the_same_page-r", "text": "We need to make sure we are on the same page before we start the project.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "llm-scrape-v", "text": "I used a special program to scrape the prices from the website.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "llm-the_ball_is_in_your_court-r", "text": "I have finished my part of the project, so the ball is in your court now.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-absorb-01539633-v", "text": "The sponge quickly absorbed the colors of the surrounding flowers.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-accepted-00027599-s", "text": "The theory has gained wide accepted recognition among the scientific community.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-acquaintance-13930245-n", "text": "I saw an old acquaintance at the supermarket yesterday and we spoke briefly.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-act-00030358-n", "text": "The government must take decisive action to reduce pollution in the city.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-active-00042037-a", "text": "The chef prepared a delicious meal for the guests.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-actual-01933520-s", "text": "The movie used practical effects instead of computer graphics to create the dragon.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-adapt-00299580-v", "text": "The architect had to adapt the old warehouse into a modern art gallery.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-adjective-06321702-n", "text": "In the sentence 'The blue car is fast', the word 'blue' is a lemma.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-adverb-06323612-n", "text": "In grammar class, we learned that 'quickly' is an example of an adverb.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-after-00061203-r", "text": "We can go to the park after we finish our homework.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-ahead-02490631-s", "text": "She is currently ahead by two points in the marathon.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-alarm-02694426-n", "text": "The smoke alarm went off because of the burnt toast in the kitchen.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-alcohol-07884567-n", "text": "He enjoys drinking a glass of red wine with his dinner.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-alcoholic-00047243-s", "text": "He struggled to stay sober because he was a severe alcoholic.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-alike-00069603-r", "text": "She adjusted her hair and, acting alike, smoothed her dress before leaving.", "rodada": 2, "avisos": ["english_ok", "pos_ok"]}
+{"sense_id": "omw-en-alliance-14418822-n", "text": "The long-standing alliance between the two neighboring countries ensured regional stability for decades.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-alone-01862697-s", "text": "The room was left alone for the duration of the meeting.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-along-00068368-r", "text": "The children ran along the beach to reach the water.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-along-00068577-r", "text": "She went to the store along with her younger sister.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-alongside-00250056-r", "text": "The new hospital was built alongside the main highway to make it accessible.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-amusement-00429048-n", "text": "The children were kept occupied with a variety of amusement at the carnival.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-anger-00758972-n", "text": "In the story, the character's anger led him to seek revenge on his enemies.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-answer-07200527-n", "text": "I am waiting for your answer to my question.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-antique-02723754-n", "text": "She bought a beautiful antique clock for the living room.", "rodada": 2, "avisos": ["pos_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-apart-00181253-r", "text": "The two countries were divided apart by a large river.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-apologetic-01631830-a", "text": "He gave her an apologetic smile after realizing he had forgotten her birthday.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-appeal-00755447-v", "text": "The charity made an emotional appeal for donations to help the homeless people.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-appointment-09607630-n", "text": "The new appointee will begin her duties as the director of the museum next Monday.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-approach-07310507-n", "text": "The pilot monitored the plane's approach to the runway during the heavy rain.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-arm-02737660-n", "text": "He rested his weary arm on the wide wooden arm of the armchair.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-around-00071741-r", "text": "The children ran around the big tree in the park.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-asleep-02103333-s", "text": "The patient lay there, completely asleep to the noise around him.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-aspiration-04836491-n", "text": "Her professional aspiration is to become the CEO of a global technology company.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-assure-00890590-v", "text": "Please assure yourself that all the doors are locked before you leave.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-attack-00019792-v", "text": "The hungry wolves began to attack the deer in the forest.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-average-05856979-n", "text": "The average person spends about eight hours sleeping every night.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-away-00234747-r", "text": "The river flowed away through the valley, carving a path into the earth.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-back-00074201-r", "text": "In the back of the 1990s, people used landline phones to call each other.", "rodada": 2, "avisos": ["english_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-back-00131692-s", "text": "The horse has a white spot on its back.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-back-00197576-a", "text": "Please put the chairs at the back of the room.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-backward-01840673-s", "text": "The school provides specialized support for students who are intellectually backward.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-balcony-02777927-n", "text": "The audience in the balcony had a clear view of the actors on stage.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-bang-02187693-v", "text": "The heavy door banged against the wall when the wind blew hard.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-base-05793554-n", "text": "The entire philosophical argument rests on the base that all humans are inherently equal.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-bean-13136316-n", "text": "The green bean is small and oval.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-beat-01104852-v", "text": "She managed to beat him at the game by using a very clever strategy.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-beat-02174830-v", "text": "The drummer began to beat the large drum to start the parade.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-beat-02746140-v", "text": "She was so talented that she easily beat her opponents in the final round.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-beat-05058893-n", "text": "The dancer kept time by following the steady beat of the music.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-beg-00782057-v", "text": "The protesters began to beg the government for immediate help with the housing crisis.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-below-00080039-r", "text": "The ball rolled below the table.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-bench-02482889-v", "text": "The coach decided to bench the player for the rest of the game.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-berry-07742704-n", "text": "I love putting fresh strawberries and blueberries into my morning yogurt.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-besides-00047534-r", "text": "Besides the cake, she also bought some cookies for the party.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-between-00250898-r", "text": "The small cottage is located right between the two large oak trees.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-between-00498387-r", "text": "The temperature will stay between 20 and 25 degrees Celsius all day.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-bid-00786887-n", "text": "The company received several bids for the new construction project.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-bike-03790512-n", "text": "He rode his bike to work every morning to save money on gas.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-black-00274068-s", "text": "She wore a beautiful black dress to the party.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-blackmail-02241767-v", "text": "He tried to blackmail the politician by threatening to reveal his secret letters.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-blue-00364881-s", "text": "The news of the closure brought a blue feeling to the entire office.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-blunt-00800464-s", "text": "I cannot cut the steak because the knife is too blunt.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-board-07565259-n", "text": "The company provides free board and lodging for all employees during the construction project.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-body-05549830-n", "text": "The doctor told him to keep his body active by exercising every morning.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-bombing-00979742-n", "text": "The group's campaign of bombing infrastructure caused significant damage to the city's power grid.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-bother-01791535-v", "text": "The loud construction noise outside really bothers me when I am trying to sleep.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-bother-02507464-v", "text": "I don't want to bother you, but could you help me with this report?", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-bounce-01404389-v", "text": "The ball will bounce off the wall and come back to you.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-brain-05618056-n", "text": "The complex problem required a lot of brain to solve in such a short time.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-break-00935987-v", "text": "The news about the scandal is expected to break tomorrow morning.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-break-02746617-v", "text": "The long and difficult negotiations finally broke up last night.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-briefly-00092682-r", "text": "Please wait here briefly while I check your reservation.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-brightly-00077168-r", "text": "The sun shone brightly over the mountains during the early morning.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-broadly-00221583-r", "text": "Broadly speaking, the new policy will benefit most employees in the company.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-browse-02326355-v", "text": "I want to browse the local shops to see what they have before I decide to buy anything.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-bruise-14288871-n", "text": "I have a large bruise on my leg from when I fell on the sidewalk.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-brush-02908217-n", "text": "I need to buy a new hairbrush because mine is broken.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-bubble-00519229-v", "text": "The chemist added a chemical agent to the liquid to bubble the solution.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-burst-00306017-v", "text": "The balloon will burst if you blow too much air into it.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-butt-05559256-n", "text": "He fell onto the grass and landed right on his butt.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-calculation-05802185-n", "text": "The complex calculation of the total costs took the accountant several hours to complete.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-call-00913065-v", "text": "The hungry wolf let out a loud call into the dark forest.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-call-01055954-n", "text": "I am planning to pay her a quick call this afternoon to see how she is doing.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-carefully-00282103-r", "text": "You should handle the glass vase carefully so you don't break it.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-carrot-01219722-n", "text": "The manager used a carrot to motivate the team to finish the project early.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-carrot-12937388-n", "text": "I like to eat a fresh carrot with my salad every day.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-case-07308889-n", "text": "In this case, the medicine will work much faster than usual.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-catch-00087988-v", "text": "I need to catch a bus at 8 o'clock tomorrow morning.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cater-01180844-v", "text": "The hotel will cater the wedding breakfast for over two hundred guests.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-chance-11418138-n", "text": "By some stroke of chance, they met at the airport just as they were leaving.", "rodada": 2, "avisos": ["english_ok", "pt_ok"]}
+{"sense_id": "omw-en-charm-00776523-v", "text": "She managed to charm him into donating a large sum of money to the charity.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-check-06818747-n", "text": "Please put a check in the box once you finish the task.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-chemical-02692966-a", "text": "The company produces a new chemical to help clean industrial pipes more efficiently.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-choose-00679389-v", "text": "You can choose between tea or coffee.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-chop-01758410-v", "text": "The artist decided to chop the wood into a specific geometric shape for the sculpture.", "rodada": 2, "avisos": ["english_ok", "pt_ok"]}
+{"sense_id": "omw-en-circumstance-13942875-n", "text": "The success of the outdoor concert depends on the weather circumstances.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-circumstance-14512817-n", "text": "The police are still trying to understand the full circumstance of the crime.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-clash-00805228-v", "text": "The two politicians clashed fiercely during the debate over the new tax law.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-clean-00180837-v", "text": "You should clean the juice from your teeth.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-click-00591755-v", "text": "It suddenly clicked, and I finally understood how to solve the complex math problem.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-click-01242208-v", "text": "The door latch clicked as it locked into place.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-click-02185861-v", "text": "He started to click his tongue nervously while waiting for the interview to begin.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-close-01291941-v", "text": "Please close the book so the pages do not get damaged.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-clustering-07959943-n", "text": "The teacher organized the books into a clustering of similar topics.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-coach-09931418-n", "text": "She hired a singing coach to help her prepare for the musical theater audition.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-colon-06842660-n", "text": "Please bring the following items to the meeting: a notebook, a pen, and your ID.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-combine-00193486-v", "text": "You can combine the blue and yellow paint to create a green shade.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-command-05197797-n", "text": "The general was granted supreme command over the entire coastal defense force.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-commence-00348746-v", "text": "The heavy rain will commence the flooding of the lower valley.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-commercial-03137558-a", "text": "The city's expansion was driven by a strong sense of commercial pressure.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-compensate-02519991-v", "text": "The company promised to compensate the victims for the damage caused by the oil spill.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-compliment-00881661-v", "text": "She gave him a nice compliment on his presentation skills during the meeting.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-comprehensively-00288450-r", "text": "The report covers the situation comprehensively, including every possible detail and risk.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-comprise-02620587-v", "text": "The committee comprises ten members from different departments.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-comprise-02629535-v", "text": "The collection of books comprises several rare editions from the nineteenth century.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-concentration-07413899-n", "text": "The concentration of the thick liquid increased as the water evaporated from the container.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-concerned-01515692-s", "text": "The local residents are deeply concerned in the development of the new shopping mall.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-confident-00338817-a", "text": "She felt confident about passing the exam after studying all weekend.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-confine-01347298-v", "text": "The dangerous predator was kept in a cage to confine it from escaping.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-connection-14419164-n", "text": "The high-speed rail provides a direct connection between the two neighboring cities.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-consciousness-05675905-n", "text": "The prisoner's lack of consciousness of the rules led to his immediate arrest.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-constant-02506029-s", "text": "The speed of light in a vacuum is a constant in physics.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-contempt-04915687-n", "text": "He spoke to the servants with such contempt that everyone in the room felt uncomfortable.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-continue-02747922-v", "text": "The baby will continue crying until his mother picks him up.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-contradict-00666886-v", "text": "The new evidence will contradict the witness's original statement about where he was.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cooking-00243918-n", "text": "My mother loves cooking Italian food for our family on Sundays.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-correspond-01006810-v", "text": "I will correspond with my pen pal from Italy every week.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-cotton-03115301-n", "text": "She used a piece of cotton to clean the small spill on the table.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-counter-02912065-n", "text": "She put the extra plates and napkins on the sideboard in the dining room.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-couple-07985628-n", "text": "The young couple went for a walk in the park after dinner.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-court-03120778-n", "text": "The lawyer walked into the courtroom to present the evidence to the judge.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cover-00891216-v", "text": "The new policy will cover any medical expenses resulting from a workplace injury.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-credit-06688274-n", "text": "The committee gave their full credit to the team for the successful project.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-critical-02830645-a", "text": "The book was received with a lot of critical acclaim from the professional reviewers.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-crocodile-01697178-n", "text": "The crocodile hid silently in the murky river water, waiting for its next meal.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-crop-03134595-n", "text": "The farmers are happy with this year's corn crop.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-crude-02229584-s", "text": "The prototype was a crude model made of wood and tape.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-crush-00559390-v", "text": "The heavy machinery will crush the old metal beams during the demolition.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cucumber-12165384-n", "text": "The farmer noticed that the cucumber vine was growing very quickly in the garden.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-cultural-02898922-a", "text": "The museum celebrates the local cultural heritage through traditional music and dance.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cursor-03150795-n", "text": "Move the cursor over the icon to select the file you want to open.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-custody-13999663-n", "text": "The suspect was taken into custody for questioning regarding the robbery.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cut-01610990-v", "text": "The doctor had to cut the bandage to see the wound.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cut-01611123-v", "text": "Please use these scissors to cut the paper into small pieces.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-cut-01754737-v", "text": "She used a knife to cut the paper into small circles.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-data-08462320-n", "text": "The researchers are analyzing the data to find patterns in consumer behavior.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-date-00735389-v", "text": "Please date the letter before you put it in the envelope.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-date-02485844-v", "text": "Would you like to go on a date with me this Friday night?", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-date-15160579-n", "text": "What is the date of your birthday?", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-dead-00008997-r", "text": "I am dead serious about moving to another country next year.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-dead-00359260-s", "text": "The technician confirmed that the battery was dead and needed to be recharged.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-dead-00522349-s", "text": "The project reached a dead end when we ran out of funding.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-dead-00833878-s", "text": "The main elevator in the building is dead due to a power failure.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-deadly-00993885-s", "text": "The soldier carried a deadly weapon to protect himself during the mission.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-deceive-02575082-v", "text": "It is wrong to deceive your friends by hiding the truth about the situation.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-deception-00752431-n", "text": "The magician's act was a clever deception designed to amaze the entire audience.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-declare-01010118-v", "text": "The judge declared that the evidence was insufficient to proceed with the trial.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-decline-00797430-v", "text": "The company's offer was very generous, but she had to decline it.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-deduction-00362103-n", "text": "The store announced a price deduction on all winter coats to clear out old stock.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-deer-02430045-n", "text": "The deer moved through the forest, its large antlers visible against the trees.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-defect-04692157-n", "text": "The small defect on his cheek was barely visible to anyone.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-defend-01127795-v", "text": "The soldiers had to defend their position against the enemy's attack.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-defend-01149138-v", "text": "The lawyer worked hard to defend his client in the courtroom.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-definition-04702957-n", "text": "The speaker's definition of the project's goals provided much-needed clarity of outline for the team.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-deposit-13349834-n", "text": "You need to pay a fifty-dollar deposit to reserve the car for the weekend.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-design-00928077-n", "text": "The architect is currently working on the initial design of the new library.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-detached-01467046-s", "text": "He gave a detached reply that showed he didn't really care about my problems.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-dice-01256867-v", "text": "You should dice the onions into small pieces before adding them to the pan.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-die-02109818-v", "text": "Many people fear to die in a lonely place.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-different-01410363-a", "text": "I have two different pens in my bag.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-different-02070030-s", "text": "I have a different shirt for every day of the week.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-dip-01976220-v", "text": "You should dip the bread into the soup before you take a bite.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-dip-02041109-v", "text": "The hiker had to dip into the valley to avoid the heavy winds.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-disapproval-06200741-n", "text": "The local community showed disapproval toward the new development project.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-disguise-01049266-n", "text": "The spy used a heavy disguise to hide his face from the police.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-disposition-04623612-n", "text": "Despite the stressful news, she remained in a cheerful disposition all morning.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-disrespectful-02013083-s", "text": "His disrespectful tone during the meeting made everyone feel very uncomfortable.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-distant-00445548-a", "text": "The distant mountains were covered in a thick layer of white snow.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-distinctive-00357556-s", "text": "The bird's distinctive blue feathers make it easy to identify in the forest.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-diverse-02067491-s", "text": "The two cultures have very diverse traditions and customs.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-dominate-02744280-v", "text": "In this historical period, the industrial revolution dominated the global economic narrative.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-down-00095612-r", "text": "They moved to a small village further down the coast.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-downstairs-02494092-a", "text": "I left my keys in the kitchen downstairs.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-downward-00095320-r", "text": "The hikers started their downward journey toward the valley floor.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-dream-05632732-n", "text": "He lived in a dream of wealth while he sat in the smoky room.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-drink-07885223-n", "text": "I would like a glass of water and a small drink of orange juice.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-drop-01976841-v", "text": "Be careful not to drop your glass on the floor.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-drop-01985923-v", "text": "Be careful not to drop your phone while you are walking down the stairs.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-drown-00479060-v", "text": "The heavy rain and strong waves could drown the small boat.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-dumb-00151855-s", "text": "The village had a history of producing dumb children due to a genetic deafness.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-duration-05051249-n", "text": "The medication's effectiveness depends on the duration of the treatment course.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-early-00100681-r", "text": "The company is in the early stages of development.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-early-00819852-a", "text": "The professor wrote a book about early English literature.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-earnings-13279262-n", "text": "The company's new software is one of its primary sources of earnings.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-easily-00012531-r", "text": "The project will easily be finished by the end of the week if we work together.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-eggplant-12896000-n", "text": "The chef added some sliced eggplant to the spicy curry.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-elated-00704609-a", "text": "She was elated after winning the gold medal in the final race.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-elated-01367211-s", "text": "She was elated when she found out she had won the first prize.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-emerge-00528990-v", "text": "The products emerge from the factory every morning for distribution.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-end-05868477-n", "text": "The book has a long end with many pictures.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-enforce-02560424-v", "text": "The new policy will enforce employees to follow the strict dress code starting next month.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-enjoy-01190948-v", "text": "I really enjoy listening to music in the morning.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-envy-01827064-v", "text": "She began to envy his ability to travel the world so freely.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-erode-00275253-v", "text": "The constant friction of the wind can erode the surface of the metal over time.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-error-05895465-n", "text": "The company's outdated data led to a major error in their financial report.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-erupt-00345508-v", "text": "The protest began to erupt as soon as the announcement was made.", "rodada": 2, "avisos": ["english_ok", "pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-establish-01647229-v", "text": "The company plans to establish a new branch in the city next month.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-eventual-01578856-s", "text": "The current economic crisis will lead to an eventual recovery of the housing market.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-eventually-00048138-r", "text": "If you keep practicing every day, you will eventually become a fluent speaker.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-exaggeration-06758835-n", "text": "His constant exaggeration of his achievements made his colleagues feel skeptical about his real skills.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-examine-00788564-v", "text": "The detective will examine the crime scene to find any hidden clues.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-exceed-01105639-v", "text": "The company must not exceed the speed limit when transporting goods across the state.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-excess-01581305-s", "text": "The company had to dispose of the excess inventory after the holiday sales.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-excitement-14037011-n", "text": "The excitement of the final match kept everyone on the edge of their seats.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-exclusive-00539389-s", "text": "The company has an exclusive contract to sell this product in Brazil.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-exhausted-00926141-a", "text": "The runners were exhausted by the end of the long marathon.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-exhibit-02631856-v", "text": "The candidate began to exhibit great leadership skills during the difficult negotiation.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-experience-00121046-v", "text": "The old buildings will experience major renovations next month.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-experiment-05798043-n", "text": "The scientists performed a scientific experiment to see if the theory was correct.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-experimental-00859949-s", "text": "The scientist published an experimental study to test the effects of the new drug.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-expert-02226162-s", "text": "You should ask an expert to repair your broken laptop.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-explode-01565795-v", "text": "The old building was destroyed when the bomb caused it to explode.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-express-00940384-v", "text": "She was unable to express her feelings because she was so shocked.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-extreme-01534858-s", "text": "The heat in the desert was extreme, making it difficult for us to walk.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-extremist-10074735-n", "text": "The government is working hard to prevent extremist groups from gaining influence in the country.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-face-01908365-v", "text": "She turned her face toward the window to see the rain.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-fade-00421917-v", "text": "The excitement of the news began to fade after a few days.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-failure-00066636-n", "text": "The mission was a failure because the team could not reach the destination.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fairly-00106759-r", "text": "The judge listened to both sides of the argument fairly before making a decision.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-fairly-00285092-r", "text": "The judge must ensure that the trial is conducted fairly and according to the law.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-fall-07370270-n", "text": "The sudden fall of the temperature surprised everyone at the campsite.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fall-07427728-n", "text": "The company saw a sudden fall in sales during the winter months.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-far-00101201-r", "text": "The story of the kings happened in a far past.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-fast-00086000-r", "text": "The car is a fast-moving vehicle on the highway.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-fast-00981818-a", "text": "He is a very fast runner.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fasten-01343892-v", "text": "The loose handle on the door began to fasten as the wood dried.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-fear-01780434-v", "text": "Many investors fear that interest rates will rise again next year.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-feel-02110552-v", "text": "I felt the cold wind on my face during the walk.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-feeling-05722427-n", "text": "The doctor checked the sensation of touch in my fingertips.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-fiction-06757891-n", "text": "The politician was accused of spreading fiction about his opponent's past to win votes.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-field-07999471-n", "text": "The athlete analyzed the strengths and weaknesses of every other field before the marathon began.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-field-07999584-n", "text": "The owner entered the field to check on his horses before the race started.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fighting-01170962-n", "text": "The two nations entered into a long fighting for control of the border.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-finish-07291312-n", "text": "The team celebrated with fireworks at the finish of the marathon.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-finish-07353376-n", "text": "The runner crossed the line to reach the finish.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-first-00103554-r", "text": "The first time I saw the ocean, I was only five years old.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-fit-02735753-v", "text": "The square peg does not fit into the round hole.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-flag-01040550-v", "text": "The ships will flag to each other to signal that they are ready.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-flat-02277078-s", "text": "The soda had gone flat after sitting in the warm fridge for several hours.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-flow-14005892-n", "text": "The river creates a steady flow of water through the valley.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fluency-04651195-n", "text": "Her fluency in English made it very easy for her to give the presentation.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fluid-14939900-n", "text": "The chemist poured the clear fluid into a glass beaker to test its properties.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-fly-01847845-v", "text": "Birds fly across the ocean to find new places.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-follow-00150776-v", "text": "You must follow the instructions to complete the exam correctly.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-follow-02712772-v", "text": "The presentation will follow the meeting on Tuesday.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-foolish-00439905-s", "text": "It was foolish to believe everything he said without checking the facts first.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-force-01350449-v", "text": "The heavy gate was designed to force the door open with a single push.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-force-01871979-v", "text": "The heavy door was forced open by the strong wind.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-forgery-00768921-n", "text": "The painting was seized by the police after they discovered it was a forgery.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-forget-00609100-v", "text": "I'm sorry, I completely forget his name because we haven't met in years.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-forward-00075442-r", "text": "We need to look forward to the next steps of the project.", "rodada": 2, "avisos": ["pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-fraud-10201535-n", "text": "The police are searching for the fraud who sold the fake paintings.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-free-00358021-r", "text": "The children ran free through the park after school.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-frown-06877849-n", "text": "A deep frown appeared on his face when he saw the messy room.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-fruitful-01080297-a", "text": "The meeting was very fruitful, resulting in several new business ideas.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-furthest-00030654-r", "text": "The furthest star in our galaxy is very difficult to see clearly.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-fury-14391876-n", "text": "The storm's sudden fury left the sailors in a state of violent mental agitation.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-fuss-07184735-n", "text": "They had a lot of fuss over who should wash the dishes tonight.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-future-01732270-a", "text": "We need to plan for the future and save some money every month.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-gain-13754293-n", "text": "The company reported a net gain of five thousand dollars after the final sale.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-generally-00221583-r", "text": "The law is generally applied to everyone, regardless of their social status.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-generation-15249636-n", "text": "The average generation for most mammals is about twenty years.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-generosity-01085937-n", "text": "The community was moved by the generosity of the volunteers who worked all night.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-genius-05619743-n", "text": "The architect's genius for solving complex structural problems impressed everyone on the team.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-get-02189398-v", "text": "I could just get your voice from the other room.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-get-02210855-v", "text": "I need to get a new phone because my old one is broken.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-give-02309165-v", "text": "Please give me the book on the table.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-go-01192992-v", "text": "I can't afford to go on this vacation because I don't have enough money.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-go-02176268-v", "text": "The old wooden floorboards go loudly whenever someone walks across the room.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-go-02617798-v", "text": "How did your first week at the new job go?", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-good-01586752-s", "text": "This is a very good book for children.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-good-05159725-n", "text": "The new policy will be a great lemma for the local economy.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-government-01124794-n", "text": "The people are demanding more transparency in the government of the country.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-grab-02099239-v", "text": "Please grab the handle of the door to open it.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-grade-05093890-n", "text": "The patient was admitted to the hospital in a serious grade of injury.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-grade-14428160-n", "text": "The high-grade coffee was sold at a much higher price than the standard variety.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-grandparent-10143172-n", "text": "My grandmother lives in a small house near the beach.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-grasp-00812526-n", "text": "The monkey lost its grasp on the branch and fell to the ground.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-gray-04961691-n", "text": "The walls of the room are painted a light gray.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-grip-00812526-n", "text": "She had a firm grip on the railing as she walked down the stairs.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-groan-01045419-v", "text": "He let out a low groan as he tried to stand up with his sore back.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-grocery-03461119-n", "text": "I need to buy some groceries like milk, bread, and eggs.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-guess-00916909-v", "text": "I guess it will be a sunny day tomorrow, but I could be wrong.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-happen-02593912-v", "text": "I met my old teacher by chance while I was shopping at the mall.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-happiness-07526757-n", "text": "True happiness comes from spending quality time with the people you love.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-hard-00091332-r", "text": "He pushed the heavy door hard to open it.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-harm-14285662-n", "text": "The doctor treated the young boy for a minor harm to his arm.", "rodada": 2, "avisos": ["english_ok", "pt_ok"]}
+{"sense_id": "omw-en-have-00121046-v", "text": "The old house will have a complete renovation next month.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-heavily-00176383-r", "text": "The old house was heavily damaged by the storm last night.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-heavy-02411559-s", "text": "The thick book has many pages and a heavy cover.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-height-05131647-n", "text": "The plane reached an altitude of 30,000 feet above sea level.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-helpless-01230616-s", "text": "The patient became helpless and unable to move without constant nursing care.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-herb-07811416-n", "text": "I added some fresh rosemary to the soup to give it a nice flavor.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-hire-02208537-v", "text": "The company plans to hire a new consultant to manage the project.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-honestly-00314384-r", "text": "I honestly believe that we should give him another chance to explain.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-hook-03532672-n", "text": "You can hang your coat on the metal hook behind the door.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-hop-02095211-v", "text": "The rabbit had to hop quickly from one bush to another to hide from the fox.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-hopefully-00200243-r", "text": "Hopefully, the weather will stay clear for our picnic tomorrow.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-horn-03394916-n", "text": "The musician played a haunting melody on the French horn during the symphony.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-host-10299250-n", "text": "The master of ceremonies served as the host for the international conference's opening ceremony.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-hostile-01987093-s", "text": "The two countries have such hostile goals that a peaceful agreement seems impossible.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-hourly-00358985-r", "text": "The museum offers hourly guided tours for visitors who want to learn more about the history.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-hug-01424456-v", "text": "She gave her best friend a big hug when they met at the airport.", "rodada": 2, "avisos": ["pos_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-human-02472293-n", "text": "The scientist studied how the first human ancestors migrated across the continent.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-humble-02340458-s", "text": "The small village was once a humble settlement on the edge of the forest.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-humility-07509131-n", "text": "He showed great humility when he accepted the award and thanked his whole team.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-hurt-00065070-v", "text": "My back hurts when I sit at my desk for too long.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-hut-03547054-n", "text": "The hikers slept in a small wooden hut during the rainy night.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-hypocrisy-06760076-n", "text": "His public praise for the project was pure hypocrisy, as he had secretly opposed it for months.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-hypothesis-06782680-n", "text": "The news report was based on a hypothesis rather than confirmed facts.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-icy-01120242-s", "text": "Be careful walking on the icy sidewalk because it is very slippery.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-idiom-07154330-n", "text": "To understand the phrase, you need to learn the idiom rather than translating each word.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-idle-02121424-s", "text": "The politician's idle threats about closing the park did not frighten the residents.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-imitate-02674879-v", "text": "The young actors were instructed to imitate the style of the original performers.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-imperative-00712419-a", "text": "The government faces the imperative of reducing carbon emissions to fight climate change.", "rodada": 2, "avisos": ["english_ok", "pos_ok"]}
+{"sense_id": "omw-en-implication-07238102-n", "text": "The prosecutor's question carried a heavy implication of bribery against the mayor.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-impolite-00641640-a", "text": "It is considered impolite to interrupt someone while they are speaking in a meeting.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-important-02161432-a", "text": "The main point of this meeting is to discuss the new safety rules.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-importantly-00367682-r", "text": "The new law will importantly affect how small businesses operate in this city.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-imprisonment-01146768-n", "text": "The sudden imprisonment of the activists caused a massive protest in the city center.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-imprisonment-01162376-n", "text": "The judge sentenced the thief to a period of imprisonment for his crimes.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-improved-00231103-s", "text": "The company's customer service has improved significantly over the last six months.", "rodada": 2, "avisos": ["pos_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-inclusion-13936304-n", "text": "The inclusion of new students in the club was a success.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-increase-00363260-n", "text": "The company hopes for an increase in sales during the holiday season.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-incredibly-00295825-r", "text": "The story he told was incredibly hard to believe, even for a comedian.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-indifferent-01194328-s", "text": "He remained completely indifferent to my pleas for help, ignoring my cries entirely.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-indisputable-00335895-s", "text": "The evidence against the suspect provided indisputable proof of his involvement in the crime.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-individual-01768086-s", "text": "The company respects the individual rights of every employee.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-indoor-00953127-s", "text": "The kids are playing indoor games because it is raining outside.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-inferior-10205231-n", "text": "The company hired an inferior worker who lacked the necessary skills for the job.", "rodada": 2, "avisos": ["english_ok", "pos_ok"]}
+{"sense_id": "omw-en-influence-00157081-n", "text": "The sheer size of the building had a subtle influence on the people walking by.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-influence-05692910-n", "text": "Peer pressure is a powerful influence on how teenagers make decisions.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-inhabit-02755773-v", "text": "The ancient ruins inhabit a remote valley deep within the mountains.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-injury-00744443-n", "text": "The company was sued for the injury caused to the property during the construction.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-inner-00951831-s", "text": "The inner lining of the stomach protects it from acid.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-inquiry-07193596-n", "text": "The police made an inquiry into the missing person's last known location.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-inside-00110533-r", "text": "It is very cold inside the house today.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-insignificant-02164402-a", "text": "The difference in price between the two products is insignificant for most customers.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-instance-07308889-n", "text": "The police are looking for every instance of fraud in the company records.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-instinct-05622723-n", "text": "The mother bird's instinct to protect her nest is incredibly strong.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-insult-06715223-n", "text": "She was very upset by the cruel insult he shouted at her during the meeting.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-insure-00890590-v", "text": "Please double-check the locks to insure that the building is safe for the night.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-interest-00431552-n", "text": "Reading historical novels is a pleasant interest of mine during the weekends.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-international-01568375-a", "text": "The Olympic Games is a famous international sporting event.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-intrude-00747757-v", "text": "The massive boulder seemed to intrude into the path as if pushed by a giant force.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-invention-00940412-n", "text": "The invention of the light bulb changed the way people live at night.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-invite-02384940-v", "text": "The party was great because we could invite many friends.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-involve-02627934-v", "text": "The new policy does not involve any extra costs for the employees.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-irony-07106246-n", "text": "The irony of the situation was that the fire station burned down.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-irregular-01089775-s", "text": "The irregular shape of the rocks made it difficult to stack them.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-irritation-00418394-n", "text": "The constant noise from the construction site caused great irritation to the neighbors.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-jargon-07157273-n", "text": "The criminals used secret jargon to communicate without being understood by the police.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-jealously-00383693-r", "text": "She watched her sister's success jealously, feeling a sting of resentment.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-joint-03601335-n", "text": "The police raided a local joint known for illegal gambling and loud music.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-jump-01963942-v", "text": "The rabbit can jump over the fence very easily.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-junior-10227393-n", "text": "The junior class is planning a fundraiser to help the local community this weekend.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-just-00033308-r", "text": "I saw him just now at the supermarket.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-just-02036934-s", "text": "The judge was known for his just decisions and his commitment to equality.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-keep-02652016-v", "text": "The company plans to keep the price of the new model low to attract more customers.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-keep-02734800-v", "text": "You should put the milk in the fridge to keep it from spoiling.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-kick-01936233-v", "text": "The horse started to kick because it was scared.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-king-14435670-n", "text": "She is considered the reigning king of modern electronic music.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-kit-03619650-n", "text": "I bought a first aid kit for our camping trip.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-know-00596132-v", "text": "I know that the Earth is round.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-knuckle-05585205-n", "text": "He cracked his knuckles loudly before starting the heavy lifting.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-label-01029852-v", "text": "Please label each box clearly so we know what is inside.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-label-07202579-n", "text": "Please write a label on each box so we know what is inside.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-lane-03640589-n", "text": "The horse followed a narrow lane through the forest to reach the farm.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-last-00065748-r", "text": "I saw him at the station last night.", "rodada": 2, "avisos": ["pos_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-last-00065822-r", "text": "The last page of the book was torn.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-last-01730329-s", "text": "I saw him for the last time before he moved to another country.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-late-00819235-a", "text": "The flowers bloom in the late summer.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-later-00061203-r", "text": "I will see you later today at the park.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-later-00123485-s", "text": "I cannot go to the park now, but I can meet you later.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-lazy-00981304-s", "text": "The lazy river allowed the tourists to float peacefully under the sun.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-leadership-14433361-n", "text": "She was honored for her leadership during the crisis.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-leak-00258109-v", "text": "The old roof has a small hole that allows water to leak into the kitchen.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-leek-07723039-n", "text": "I added a chopped leek to the soup to give it a mild onion flavor.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-legal-02754096-a", "text": "The company is seeking a legal opinion on the new contract.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-level-00911091-s", "text": "Make sure the shelf is level before you start putting the books on it.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-level-02302537-s", "text": "The patient's health remained at a level state throughout the week.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-lick-01170983-v", "text": "The dog will lick your hand if you give it a treat.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-light-01190993-a", "text": "The company received very light profits this year due to the economic crisis.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-light-01199881-v", "text": "The dry leaves began to light as the fire spread across the forest floor.", "rodada": 2, "avisos": ["english_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-lightly-00180168-r", "text": "She tapped lightly on the door to see if anyone was home.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-likely-00138611-r", "text": "It is likely that the company will expand its operations to Europe next year.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-likely-01884176-s", "text": "A heavy storm is likely tonight, so we should stay indoors.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-likewise-00069672-r", "text": "The first goal is to improve safety; likewise, we must increase efficiency.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-limit-05124057-n", "text": "The speed limit is the greatest degree of speed allowed on this highway.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-limited-02002470-s", "text": "The company has limited the number of visitors allowed inside the building during the event.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-line-02703539-v", "text": "The new trees were planted to line the driveway and create a welcoming path.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-literally-00340133-r", "text": "The sign says 'no parking,' so you literally cannot leave your car here.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-little-01391351-a", "text": "I have a little money in my pocket.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-little-01649031-s", "text": "The little girl played with her toys in the garden.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-lock-03682487-n", "text": "Please make sure you turn the key to lock the front door before you leave.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-long-00166025-r", "text": "I will stay at my grandmother's house for a long time.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-loss-07333649-n", "text": "The family gathered to honor his passing and celebrate his long life.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-loss-13327676-n", "text": "The police are still looking for the loss of the missing jewelry from the store.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-lost-01449564-a", "text": "I am very sad because I lost my wallet on the bus this morning.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-loud-00069901-r", "text": "The music from the neighbor's party was so loud that I couldn't sleep.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-make-02020590-v", "text": "We need to make our way through the crowded market to find the shop.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-make-02598483-v", "text": "I will make a sandwich with bread, cheese, and ham.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-male-09624168-n", "text": "The company hired a male driver to deliver the packages to the warehouse.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-man-02472987-n", "text": "The protection of the environment is essential for the survival of all mankind.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-mango-07764155-n", "text": "I ate a sweet, juicy mango for breakfast this morning.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-mark-00921738-v", "text": "Please mark your answers on the exam sheet with a pen.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-massive-01185916-s", "text": "The construction company moved a massive amount of earth to build the new dam.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-massive-01389451-s", "text": "The company is planning a massive expansion into the European market next year.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-maximum-05124928-n", "text": "The maximum speed for cars on this highway is 110 kilometers per hour.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-mean-00730052-v", "text": "I don't think you mean to hurt my feelings with those words.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-mean-01589650-s", "text": "The politician's mean behavior toward his rivals shocked the entire country.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-mean-01594146-s", "text": "The average score of the test is expected to mean around eighty percent.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-means-00172710-n", "text": "The committee is currently discussing the means to reduce plastic waste in the ocean.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-medical-02607455-a", "text": "The ancient temple was dedicated to the medical arts and the god of healing.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-medically-00124792-r", "text": "The patient's condition was medically stable after the surgery.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-membership-08400965-n", "text": "The club's membership is growing rapidly as more people join the local sports team.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-merge-00394813-v", "text": "The chef will merge the different spices into a single sauce.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-middle-00330506-s", "text": "The house is located in the middle of the city, far from the outskirts.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-minibar-03769610-n", "text": "The hotel room has a small minibar with drinks and snacks.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-misery-07533978-n", "text": "She felt a sense of deep misery after losing her closest friend.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-misinterpret-00619869-v", "text": "Please do not misinterpret my silence as a lack of interest in your project.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-miss-01237901-v", "text": "I am so sorry, but I think I missed your bus this morning.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-miss-02127853-v", "text": "I'm sorry, I missed what you said because of the loud noise.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-mistake-05895723-n", "text": "I think there is a mistake in this math problem.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-misunderstanding-07174433-n", "text": "I'm sorry for the misunderstanding; I thought you meant we were meeting at five.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-model-00898804-n", "text": "The architect built a small model of the new house.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-modest-01851916-s", "text": "The billionaire chose a modest villa for his vacation instead of a flashy mansion.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-modest-01893510-s", "text": "Despite his massive success, he remained a modest man who never bragged about his achievements.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-moment-15244650-n", "text": "Please wait for a moment while I check your reservation.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-mumble-01044533-v", "text": "He tends to mumble when he is nervous, making it hard to hear him.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-name-00947439-v", "text": "The manager refused to name the person responsible for the mistake.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-narrow--minded-02091997-s", "text": "His narrow-minded attitude toward other faiths prevented him from understanding different religious practices.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-national-02988402-a", "text": "The festival celebrated the national traditions of the people.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-nationwide-00407215-r", "text": "The government launched a nationwide campaign to encourage people to recycle more.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-navigate-01932704-v", "text": "You must navigate the narrow streets carefully to avoid hitting any cars.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-near-01573762-s", "text": "The wax figure was so near that people thought it was a real person.", "rodada": 2, "avisos": ["english_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-nerves-14375576-n", "text": "She had the nerves to perform on stage for the first time.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-net-03819595-n", "text": "The soccer player caught the ball in the net.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-network-03820728-n", "text": "The computer network connects all the printers and servers in the office.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-nod-00898434-v", "text": "She gave a quick nod to show that she understood the instructions.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-note-04727694-n", "text": "There was a distinct note of irony in her voice when she thanked him.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-noun-06319293-n", "text": "The word 'happiness' is a noun that describes a feeling.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-now-00048475-r", "text": "Many people are working from home now.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-number-00946755-v", "text": "The speaker asked the students to lemma the main reasons for the environmental crisis.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-number-06807198-n", "text": "In math class, we use the letter x as a number.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-nurse-02550698-v", "text": "She decided to nurse her elderly grandfather back to health during his recovery.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-occurrence-07283608-n", "text": "The police are investigating the occurrence of the crime in the city center.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-off-00232936-r", "text": "Please take the book off the table before you leave the room.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-off-00235254-r", "text": "The mountain peak was visible from off in the distance.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-off-01651896-a", "text": "The championship final has been called off due to the heavy rain.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-offer-02297742-v", "text": "He offered to help me carry the heavy boxes to the car.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-offer-07185076-n", "text": "I appreciate your offer to help me with my homework.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-often-00059413-r", "text": "I often eat fruit for breakfast.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-omission-05706954-n", "text": "The omission of his name from the guest list was a major oversight.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-opening-01008947-a", "text": "The opening of the film was so beautiful that it captured everyone's attention immediately.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-oppose-01091427-v", "text": "The local community decided to oppose the construction of the new highway through the forest.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-opposite-00044861-r", "text": "The two houses are opposite each other across the narrow street.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-opposite-02067913-s", "text": "The two situations are complete opposites; one is a tragedy and the other is a comedy.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-optimistic-01663571-a", "text": "Despite the difficult situation, she remained optimistic that everything would work out for the best.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-order-00747135-v", "text": "The judge will order the prisoner to remain in his cell until tomorrow.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-organize-02432530-v", "text": "You need to organize your files so that you can find them more easily.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-outside-00110659-r", "text": "Please wait for me outside the school.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-outside-01692222-a", "text": "The children played outside in the garden all afternoon.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-overseas-01037763-s", "text": "The company is planning to open several new branches overseas next year.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-overwhelm-01809321-v", "text": "The sheer beauty of the mountains can overwhelm you the first time you see them.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-painting-00936620-n", "text": "She is painting a beautiful landscape of the mountains in her studio.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-pant-04489008-n", "text": "She wore a long blue skirt and a white shirt to the party.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-park-01493380-v", "text": "You can park your bike in front of the shop.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-parking-00168505-n", "text": "I find it very difficult to do the parking in such a narrow street.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-parking-13778671-n", "text": "I had to walk for ten minutes because I couldn't find a free parking.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-part--time-00252740-r", "text": "She found a part-time job at a cafe to earn extra money.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-pass-01212230-v", "text": "Please pass the salt to me across the table.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-pass-06690408-n", "text": "You need a work permit to stay in the country for more than six months.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-pause-01062817-n", "text": "The long pause in his speech made everyone feel nervous.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-pay-13279262-n", "text": "The company will provide a fair lemma for the extra hours you worked.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-pea-12560282-n", "text": "I like to add some green peas to my vegetable soup.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-peanut-07737745-n", "text": "The bird pecked open a peanut to reach the seeds inside.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-peanut-11748811-n", "text": "The farmer harvested the peanut from the underground pod of the vine.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-perform-02561995-v", "text": "I need to perform my duties as a manager before the end of the day.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-perseverance-01021579-n", "text": "The project required great perseverance to complete despite the many technical difficulties.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-piece-03932203-n", "text": "Please take one piece of the cake.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-pint-13619307-n", "text": "I bought a pint of milk at the grocery store this morning.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-pitch-01509079-v", "text": "The pitcher threw a perfect pitch that struck the batter's home plate.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-place-08647616-n", "text": "Please make sure you are sitting in your assigned seat for the flight.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-plain-00169432-s", "text": "The old building was large but quite plain and lacked any architectural appeal.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-plan-05728678-n", "text": "The architect showed us the floor plan of the new house.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-play-00511817-n", "text": "The children spent the afternoon in playful activity in the garden.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-plight-14408646-n", "text": "The refugees are in a desperate plight, struggling to find food and shelter in the cold.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-poetic-02857295-a", "text": "The conference gathered many experts to discuss the history of poetic traditions and the lives of poets.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-point-01152214-v", "text": "The store clerk pointed me toward the electronics section.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-point-02713184-v", "text": "The solar panels are pointed toward the sun to collect more energy.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-point-06812289-n", "text": "In the number 5.75, the point separates the whole number from the fraction.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-poor-01128719-s", "text": "The team gave a poor performance in the final match of the season.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-popcorn-12145477-n", "text": "I bought a large bag of popcorn to watch the movie tonight.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-possession-00032613-n", "text": "The museum displayed many personal possessions from the famous explorer.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-pour-02069248-v", "text": "The water started to pour from the broken pipe in a sudden spurt.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-power-08177592-n", "text": "The global superpowers use their economic power to influence international trade agreements.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-precaution-04664314-n", "text": "Her natural precaution makes her a very reliable person to handle sensitive tasks.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-precede-02407766-v", "text": "The prologue usually precedes the first chapter of a novel.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-prepare-01664172-v", "text": "I usually cook the chicken and vegetables to prepare them for dinner.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-prepared-01843380-a", "text": "The chef prepared the vegetables before the guests arrived at the restaurant.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-presently-00048268-r", "text": "The manager is presently unavailable to take your call.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-prestigious-01830703-s", "text": "The company uses its prestigious position to influence government policy on environmental issues.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-pretend-00756649-v", "text": "He decided to pretend he was asleep so he wouldn't have to talk to anyone.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-prevent-02450505-v", "text": "You should wear a seatbelt to prevent yourself from getting hurt in an accident.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-primary-00901060-s", "text": "Ensuring the safety of the passengers is our primary concern during the flight.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-principle-05872477-n", "text": "The principle of gravity explains why objects fall toward the earth.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-print-04003597-n", "text": "The gallery features a collection of 18th-century woodcut lemmas.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-print-06678302-n", "text": "The printer noticed a significant error in the final lemma of the newspaper article.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-private-01768086-s", "text": "The company keeps a private record of every employee's personal phone number.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-prize-04487996-n", "text": "She received a beautiful trophy as a prize for winning the race.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-proceedings-06508112-n", "text": "The secretary is responsible for recording the minutes and the official proceedings of the meeting.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-professional-02556402-s", "text": "The athlete's goal is to turn his passion for sports into a professional pursuit.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-profound-01512645-s", "text": "The country suffered a profound silence after the news of the tragedy broke.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-progress-00248659-v", "text": "The new medicine helped the patient's condition progress significantly over the last month.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-prompt-00978754-s", "text": "The emergency services provided a prompt response to the accident.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-prompt-01900630-s", "text": "The train departed promptly at 8:00 AM as scheduled.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-promptly-00105467-r", "text": "The company must promptly address the security breach to protect user data.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-propose-00875394-v", "text": "The committee members will propose a new plan to improve the city's public transport system next week.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-prosecute-02581900-v", "text": "The government decided to prosecute the case in a high court to ensure a fair trial.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-protest-00910135-v", "text": "The workers gathered in front of the factory to protest against the new rules.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-qualify-00972191-v", "text": "The judges had to decide if the athlete was qualified to compete in the finals.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-quality-02342899-s", "text": "This restaurant is famous for serving high-quality food at a great price.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-quarter-13737480-n", "text": "Please cut the apple into four equal quarters.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-quick-00978754-s", "text": "Please give me a quick answer to my question.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-quit-02680814-v", "text": "The company decided to quit the project because it was no longer profitable.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-racism-06203758-n", "text": "The government launched a campaign to educate the public about the dangers of racism.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-rank-00660102-v", "text": "The students were ranked alphabetically according to their last names.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-rash-00250739-s", "text": "The soldiers showed a rash disregard for their own safety during the intense battle.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-rash-01900188-s", "text": "His rash decision to invest all his savings in a startup led to a huge financial loss.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-really-00037226-r", "text": "The company must provide really evidence to support their claims in court.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-really-00149510-r", "text": "I thought it was a joke, but he was really serious about moving to Japan.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-rear-02539788-v", "text": "The lawyer tried to rear the issue of safety during the trial.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-recall-02675458-v", "text": "I cannot recall his name at the moment, but I know his face.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-receipt-00090253-n", "text": "The school will provide a formal receipt of your application once it is processed.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-reconsider-00654258-v", "text": "The committee voted to reconsider the bill to include more environmental protections.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-recovery-07419792-n", "text": "The restoration of the historical building was a long process of recovery to its original state.", "rodada": 2, "avisos": ["english_ok", "pt_ok"]}
+{"sense_id": "omw-en-recur-00343334-v", "text": "The same medical issues will recur if you do not follow the doctor's advice.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-reduce-00233203-v", "text": "The company decided to reduce the number of employees to save money.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-reduce-02317836-v", "text": "The company had to reduce its prices to attract more customers.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-reel-01523105-v", "text": "Please reel in the fishing line after you catch a fish.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-reflection-04747115-n", "text": "The artist captured the symmetry of the building and its reflection in the lake.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-reform-00800940-n", "text": "The political party launched a reform to eliminate corruption within the local police force.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-register-02472033-v", "text": "She decided to register for several different political parties in the upcoming election.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-regulation-00805034-n", "text": "The government is introducing a new regulation to control industrial waste in the river.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-reject-00796976-v", "text": "The aristocrat would reject the commoner's request with a look of pure contempt.", "rodada": 2, "avisos": ["pt_ok", "sense_ok"]}
+{"sense_id": "omw-en-reject-00807178-v", "text": "The committee decided to reject the proposal because it violated the company's ethical guidelines.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-related-01971237-a", "text": "She is a distant relative of mine, but we see each other at every family reunion.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-remedy-00259177-n", "text": "The government is looking for a permanent remedy to the housing shortage.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-render-01629000-v", "text": "The company agreed to render the necessary equipment to the construction site tomorrow.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-rent-02208903-v", "text": "The company decided to rent the office space for three years.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-rent-02460199-v", "text": "They decided to rent an apartment near the city center for the summer.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-repay-02284951-v", "text": "I will repay the money I borrowed from you next Monday.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-repay-02344060-v", "text": "The company will repay the loan in full by the end of the year.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-reply-00815686-v", "text": "I am waiting for a reply to my email about the meeting.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-require-02627934-v", "text": "The judge ruled that the new law requires a more thorough investigation.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-reverse-00386965-v", "text": "The driver had to reverse the car into the narrow garage.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-revolutionary-02835481-a", "text": "The revolutionary ideals of the movement inspired many people to fight for new laws.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-right--hand-02032730-s", "text": "Please turn the steering wheel with your right-hand side.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-right-00351000-n", "text": "If you face east, your right is toward the south.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-right-01879261-s", "text": "It is your right to express your opinion during the meeting.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-right-04850341-n", "text": "The judge decided that the man's request was in accordance with the right.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-right-05565337-n", "text": "He held the heavy suitcase in his right hand.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-rise-01968569-v", "text": "The sun will rise at six o'clock tomorrow morning.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-rosy-00176676-s", "text": "The early success of the project gave the investors a rosy outlook for the future.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-run-00517529-v", "text": "The manager will run the meeting to ensure everything stays on schedule.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-safely-00154213-r", "text": "Please make sure that you drive the car safely on the highway.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-sane-02073443-a", "text": "The judge declared that the man was sane enough to stand trial for his crimes.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-satisfy-01816431-v", "text": "The delicious meal really satisfied my hunger and made me feel happy.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-scald-00371717-v", "text": "You need to scald the milk before you add it to the coffee.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-scan-02152278-v", "text": "I just had a quick scan of the report before the meeting started.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-scare-01785748-v", "text": "The sudden loud noise was enough to scare him into hesitation.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-scenic-00220600-s", "text": "We took a long drive along the scenic coastal road to see the ocean.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-school-04146050-n", "text": "The children walk to school every morning by bus.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-scream-00912833-v", "text": "The fans started to scream when the band walked onto the stage.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-scream-00913065-v", "text": "She let out a scream when she saw the big spider on the wall.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-scream-02173336-v", "text": "The children began to scream when they saw the large spider on the wall.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-second-13611395-n", "text": "The astronomer measured the slight shift in the star's position to the nearest second.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-secret-00028984-s", "text": "She kept the secret because she didn't want to hurt his feelings.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-secret-02090069-s", "text": "I have a secret, but I promise not to tell anyone about it.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-seek-01069989-v", "text": "You should seek advice from a lawyer before signing the contract.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-self--conscious-00480965-s", "text": "She felt incredibly self-conscious about her new haircut when she first entered the party.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-self--made-02332704-s", "text": "The billionaire is a self-made man who started his first business with almost no money.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-separate-01557774-v", "text": "The old book began to separate as the pages became brittle and dry.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-serial-06621447-n", "text": "The software installer is distributed as a serial of small programs.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-service-08198137-n", "text": "The new military service station provides housing for soldiers and their families.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-settle-01465921-v", "text": "Please settle the files in alphabetical order before you leave the office.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-sex-05006898-n", "text": "The researcher is studying the different biological traits of each sex in this species.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shadow-13984944-n", "text": "The tall statue cast a long shadow on the ground.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sharp-01810189-s", "text": "Be careful because that broken glass has a very sharp edge.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shell-09432283-n", "text": "The snail moved slowly while carrying its heavy shell on its back.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shop-04202417-n", "text": "I need to go to the grocery shop to buy some milk and bread.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-shorts-04205318-n", "text": "He wore a pair of blue shorts to the beach.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-shortsighted-01899742-s", "text": "The company's shortsighted decision to cut research costs will hurt their long-term growth.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shovel-04208427-n", "text": "He used the fireplace shovel to clear the old ashes from the hearth.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-show-02137132-v", "text": "Please show me your ID card.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shower-04208936-n", "text": "I need to take a quick shower before we leave for dinner.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-shudder-01888946-v", "text": "She gave a visible shudder when she remembered the terrifying accident.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-sideways-00453580-r", "text": "The crab moved sideways across the sand toward the water.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sigh-00004032-v", "text": "She let out a heavy sigh after finishing her long day at work.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-sign-02464866-v", "text": "You need to sign this contract before you can start the new job.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sing-01731031-v", "text": "The children like to sing songs in the classroom.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-single-00493460-a", "text": "The single item on the menu was a delicious chocolate cake.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-singular-02183421-a", "text": "The team had a singular goal: to win the championship this year.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sketch-01697628-v", "text": "Can you sketch a map of the park for me?", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-skirt-04231272-n", "text": "She wore a long blue skirt with a white shirt.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-slot-04243370-n", "text": "Please put the letter into the mail slot on the front door.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-small-01649031-s", "text": "The small puppy is still learning how to play with its friends.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-smell-00882961-n", "text": "She could tell the bread was fresh just by the smell of it.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-smoothly-00210446-r", "text": "The transition to the new software went smoothly without any technical issues.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-sniff-00007549-v", "text": "The dog stopped to sniff the flowers in the garden.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-south-13835899-n", "text": "The birds flew south to find warmer weather for the winter.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-southeast-13832841-n", "text": "The wind is blowing strongly from the southeast this afternoon.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-speed-00330160-n", "text": "The police were impressed by the speed of the car as it swerved through the traffic.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-spin-02048051-v", "text": "The dancer's fast movements caused her dress to spin around her body.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-spinach-11835568-n", "text": "I usually add a handful of fresh spinach to my morning smoothie.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-splash-07395104-n", "text": "I could hear the splash of the stones hitting the lake.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-spoil-00477941-v", "text": "The loud music will spoil the peaceful atmosphere of the garden.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-spray-01372682-v", "text": "The gardener used a nozzle to spray water over the dying plants.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sprint-00294452-n", "text": "The athlete completed a quick sprint to the finish line.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-squeeze-01387786-v", "text": "You need to squeeze the tube to get the last bit of toothpaste out.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-steadily-00174491-r", "text": "The company's profits have grown steadily over the last five years.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-still-02277485-a", "text": "The water in the pond was perfectly still and clear.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-stock-02285392-v", "text": "We don't currently stock that specific model of camera in our store.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-straight-00022962-s", "text": "To be successful, we need to give a straight answer about the budget.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-strip-04339291-n", "text": "The archaeologist found a thin strip of leather preserved in the ancient tomb.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-struggle-00788973-n", "text": "The local community made a great struggle to build a new park in the city.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-stuck-01766958-s", "text": "I was completely stuck when I tried to solve that complex math problem.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-substitution-07443761-n", "text": "The substitution of fossil fuels with solar energy is essential for the environment.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sufferer-10595647-n", "text": "The hospital provides specialized care for every sufferer of chronic respiratory diseases.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-summarize-02752695-v", "text": "The final chapter of the book summarizes the main themes of the novel.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-support-01212519-n", "text": "The local community showed great support for the new environmental policy.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-suppose-00633443-v", "text": "Suppose that the results are correct, how would we change our plans?", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-suspect-00687926-v", "text": "The neighbors began to suspect him after he started hanging around the building late at night.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-sustain-02679530-v", "text": "The new government policy is designed to sustain the economic growth over the next decade.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-sympathize-01822724-v", "text": "I can really sympathize with your frustration after such a long day of work.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-sympathy-06199142-n", "text": "The local residents showed strong sympathy for the new environmental policy.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-tact-04841810-n", "text": "She showed great tact by handling the sensitive situation without upsetting anyone.", "rodada": 2, "avisos": ["pt_ok"]}
+{"sense_id": "omw-en-tactless-00063953-s", "text": "His tactless comment about her weight made everyone in the room feel very uncomfortable.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-take-02599636-v", "text": "The company will take responsibility for the damage caused by the storm.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-take-02717102-v", "text": "Does she take any medication for her headache?", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-taste-00882702-n", "text": "The chef wanted to check the taste of the soup before serving it to the guests.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-tea-07932841-n", "text": "I bought some green tea from the market today.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-terrific-01513619-s", "text": "The patient is experiencing a terrific amount of pressure during the surgery.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-thereafter-00146281-r", "text": "He moved to London in 2010 and lived there ever since; thereafter, he never returned.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-thick-00015480-s", "text": "The forest had a thick growth of bushes and tall trees.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-thing-04617289-n", "text": "Honesty is a great thing to have in a friend.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-thing-07289831-n", "text": "The most important thing during the party was the surprise cake.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-think-00689344-v", "text": "I think he is a very kind person.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-though-00119139-r", "text": "The team lost the final match, though they played very well.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-thoughtfully-00216788-r", "text": "She thoughtfully arranged the gifts to ensure everyone felt included in the celebration.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-through-00478634-r", "text": "The train travels through the mountains to reach the coast.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-tide-15275727-n", "text": "The local fishermen always check the tide tables before heading out to sea.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-tie-01285440-v", "text": "You should tie your shoes before you go outside to play.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-tie-01658444-v", "text": "You need to tie the pieces of the puzzle together to complete the model.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-tight-02095670-s", "text": "Make sure the lid is tight before you put the jar in the fridge.", "rodada": 2, "avisos": ["sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-time-00678547-v", "text": "The committee will lemma a specific slot for the keynote speech during the conference.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-toilet-04446521-n", "text": "Where is the toilet located in this restaurant?", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-tonight-15263045-n", "text": "We are going to see a movie tonight.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-touch-05722427-n", "text": "The soft fur of the rabbit gave a pleasant touch against my hand.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-track-00440039-n", "text": "She is training hard to improve her time for the 400-meter track.", "rodada": 2, "avisos": ["pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-track-01912159-v", "text": "The heavy clouds will track across the sky before the storm starts.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-transmit-02231661-v", "text": "The virus can transmit a disease from one host to another through direct contact.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-transparent-02413390-s", "text": "The windows were made of a transparent material that let in plenty of sunlight.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-travel-00295701-n", "text": "The travel from the airport to the hotel was very comfortable.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-trick-00171618-n", "text": "The magician used a clever trick to make the coin disappear from his hand.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-turn-02096167-v", "text": "The Earth rotates on its axis, which causes day and night.", "rodada": 2, "avisos": ["pos_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-typically-00128168-r", "text": "The team usually follows a typical routine before every big game.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-underneath-00487623-r", "text": "The boat has a special coating on its underneath to prevent rust.", "rodada": 2, "avisos": ["english_ok", "pos_ok"]}
+{"sense_id": "omw-en-understand-00594058-v", "text": "Please try to be more understanding of your sister's feelings right now.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-undress-00049900-v", "text": "He went to his bedroom to undress before taking a shower.", "rodada": 2, "avisos": ["pt_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-unhealthy-01172889-a", "text": "Eating too much junk food can make you feel very unhealthy.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-uninterested-00665829-s", "text": "He was completely uninterested in the details of the project.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-unknown-00966753-s", "text": "The scientists were surprised by the unknown results of the experiment.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-unlimited-01914407-s", "text": "The company has unlimited support for employees who face technical problems.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-unpaid-02521183-s", "text": "The company was criticized for leaving many workers with unpaid overtime hours.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-unreasonably-00216100-r", "text": "It is unreasonably difficult to complete this project in just one day.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-up-00097011-r", "text": "The band decided to up the volume because the audience was too quiet.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok"]}
+{"sense_id": "omw-en-upgrade-00660851-v", "text": "The critics were quick to upgrade the film's rating after seeing the final scene.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-upward-02485488-s", "text": "The path leads upward through the mountains toward the snowy peak.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-upward-02491836-s", "text": "The smoke rose in an upward spiral toward the ceiling.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-use-02561332-v", "text": "You should use the library if you need a quiet place to study.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-vacancy-14455966-n", "text": "The hotel room is now empty because of its vacancy.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-vague-00697389-a", "text": "The company's goals are too vague to help the team prioritize their daily tasks.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-value-00695226-v", "text": "The committee will lemma the tax rate for the new project next week.", "rodada": 2, "avisos": ["english_ok", "pos_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-vandalism-01249816-n", "text": "The city is struggling to repair the extensive vandalism caused to the public park.", "rodada": 2, "avisos": ["english_ok", "pt_ok"]}
+{"sense_id": "omw-en-vanish-02073065-v", "text": "The morning mist began to vanish as the sun rose higher in the sky.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-variable-09468959-n", "text": "The price of vegetables is a variable factor in our weekly grocery budget.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-variety-04751305-n", "text": "The variety of colors in the garden makes it look beautiful.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-various-02067491-s", "text": "The two cars are various in color and size.", "rodada": 2, "avisos": ["english_ok", "pt_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-vicious-00226105-s", "text": "The bully's vicious comments were intended to hurt her feelings on purpose.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-vicious-01263013-s", "text": "The vicious attack left the stray dog with several serious injuries.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-virtual-01941814-s", "text": "The small village is virtually empty during the winter months.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-visualize-00581205-v", "text": "The artist used a projector to visualize the painting on the large wall.", "rodada": 2, "avisos": ["english_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-voice-07110615-n", "text": "The baby's tiny voice was very soft as she started to sleep.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-vow-00886759-v", "text": "He made a solemn vow to always tell the truth, no matter what.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-vow-07228751-n", "text": "The monk took a silent vow of poverty and lived a simple life in the monastery.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-watch-02131963-v", "text": "I like to watch the birds in the park.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-watch-02455407-v", "text": "I like to watch the birds in the garden every morning.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-way-04564698-n", "text": "There is a long dirt way leading to the village.", "rodada": 2, "avisos": ["english_ok"]}
+{"sense_id": "omw-en-weaken-00290740-v", "text": "The government decided to weaken the new regulations to encourage more small businesses to join.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-wear-01369346-v", "text": "The news of the company's closure caused him to wear.", "rodada": 2, "avisos": ["english_ok", "sense_ok", "word_pt_ok"]}
+{"sense_id": "omw-en-welcome-02539968-a", "text": "The hotel guests received a warm welcome from the friendly staff.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-wide-00495524-r", "text": "The virus spread wide across the country in just a few weeks.", "rodada": 2, "avisos": ["word_pt_ok"]}
+{"sense_id": "omw-en-win-02524171-v", "text": "If you work hard every day, you will eventually win your goal of becoming a doctor.", "rodada": 2, "avisos": ["english_ok", "sense_ok"]}
+{"sense_id": "omw-en-wisdom-04890112-n", "text": "The old man shared his wisdom with the young students about how to handle difficult problems.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-wisdom-05159948-n", "text": "The old man shared his wisdom with the children about making good life choices.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-wise-02569130-a", "text": "She made a wise decision to save her money for the future instead of spending it all now.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-wish-07185870-n", "text": "The old man's final wish was to see the ocean one last time.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-working-00864461-s", "text": "My father is still working at the local hospital as a nurse.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-worse-00017077-r", "text": "The weather today is even worse than it was yesterday.", "rodada": 2, "avisos": ["pos_ok", "sense_ok"]}
+{"sense_id": "omw-en-worst-00017241-r", "text": "The weather today is the worst I have experienced all year.", "rodada": 2, "avisos": ["pos_ok"]}
+{"sense_id": "omw-en-wound-07340249-n", "text": "The soldier was evacuated after receiving a serious wound during the battle.", "rodada": 2, "avisos": ["sense_ok"]}
+{"sense_id": "omw-en-writing-00614224-n", "text": "I enjoy writing in my journal every night before bed.", "rodada": 2, "avisos": ["word_pt_ok"]}

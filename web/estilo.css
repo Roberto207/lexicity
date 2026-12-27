@@ -64,7 +64,7 @@ input { width: 100%; }
 .tem-voz .voz { display: inline-block; }
 .acoes { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
 .sei[aria-pressed="true"] { background: #2e7d4f; color: #fff; border-color: #2e7d4f; }
-.reportar summary { min-height: 44px; display: flex; align-items: center; color: var(--fraco); font-size: 14px; cursor: pointer; }
+.reportar summary, .outros summary { min-height: 44px; display: flex; align-items: center; color: var(--fraco); font-size: 14px; cursor: pointer; }
 .reportar input { margin-bottom: 6px; }
 .pergunta { font-size: 32px; text-align: center; font-weight: 700; }
 .proximo { margin-top: 10px; }

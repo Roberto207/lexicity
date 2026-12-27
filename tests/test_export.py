@@ -6,13 +6,16 @@ import pytest
 from lexicity import export, generate, grammar, queries, scenes
 
 FRIDGE, KITCHEN = "omw-en-fridge-03273913-n", "omw-en-kitchen-03619890-n"
+SUSPECT = {"sense_id": "omw-en-room-04105893-n", "text": "The zzz room is empty.", "pt": "O quarto está vazio.", "word_pt": "quarto"}
 
 
 @pytest.fixture
 def exported(driver, tmp_path, monkeypatch):
-    """Exporta com uma frase aprovada e uma reprovada de um modelo de teste, apagadas no fim."""
+    """Exporta com uma frase aprovada, uma reprovada e uma suspeita de um modelo de teste, apagadas no fim."""
     items = [{"sense_id": FRIDGE, "text": "The zzz milk is in the fridge.", "pt": "O leite.", "word_pt": "geladeira"},
-             {"sense_id": KITCHEN, "text": "Zzz close the door.", "pt": "Feche a porta.", "word_pt": "cozinha"}]
+             {"sense_id": KITCHEN, "text": "Zzz close the door.", "pt": "Feche a porta.", "word_pt": "cozinha"}, SUSPECT]
+    monkeypatch.setattr(generate, "SUSPECTS", tmp_path / "suspeitas.jsonl")
+    generate.SUSPECTS.write_text(json.dumps(SUSPECT) + "\n", encoding="utf-8")
     # O vocabulário dos lugares é gerado em GPU e não existe no grafo do CI; sem ele, cenarios.json falha com razão.
     if not any(p["itens"] for p in export.places(driver)):
         monkeypatch.setattr(export, "check_scenes", lambda places: None)
@@ -41,6 +44,13 @@ def test_m2_only_approved_sentences_leave_the_graph(driver, exported):
     texts = {e["ex"]["text"] for e in exported["dicionario"] if e["ex"]}
     assert texts <= approved and "Zzz close the door." not in texts
     assert next(e for e in exported["dicionario"] if e["id"] == KITCHEN) is not None
+
+
+def test_c4_suspect_sentence_is_hidden_from_cli_and_app(driver, exported):
+    (status,) = driver.execute_query("MATCH (x:Example {text: $t}) RETURN x.status AS s", t=SUSPECT["text"]).records
+    assert status["s"] == "suspeito"
+    assert SUSPECT["text"] not in {x["text"] for s in queries.word_info(driver, "room") for x in s["examples"]}
+    assert SUSPECT["text"] not in {e["ex"]["text"] for e in exported["dicionario"] if e["ex"]}
 
 
 @pytest.mark.parametrize("change", [{"palavra": "zzz"}, {"arte": "zzz"}])

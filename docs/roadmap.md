@@ -7,12 +7,12 @@ Each phase produces something usable on its own, with at least one measured resu
 | 1 | Lexical graph in Neo4j: WordNet, CEFR levels, Portuguese ([spec](../specs/SHIPPED.md)) | Delivered 2026-12-13 |
 | 2 | Generated sentences and place vocabulary, validated against the graph ([spec](../specs/DEFINE.md)) | Delivered 2026-12-23 |
 | 2b | Grammar notes, `a`/`an` by sound, words WordNet lacks ([spec](../specs/FASE_2B.md)) | Delivered 2026-12-23 |
-| 2c | Two LLM judges look for sentences that use the wrong sense ([spec](../specs/CORRECAO_FRASES.md)) | In progress |
+| 2c | Two LLM judges look for sentences that use the wrong sense ([spec](../specs/CORRECAO_FRASES.md)) | Delivered 2026-12-26 |
 | 3 | One trained model | Not started |
 | 4 | Tutor agent | Not started |
 | 5 | City interface ([spec](../specs/MAPA_V2.md)) | City and 3 illustrated places published; 18 places still open as a word list |
 
-The interface was brought forward so that it could be tested on a phone while the sentences are corrected.
+The interface was brought forward so that it could be tested on a phone while the sentences were corrected.
 
 ## Phase 3: one trained model
 
