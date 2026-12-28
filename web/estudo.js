@@ -155,14 +155,16 @@ function sessao(palco, fila) {
       return palco.replaceChildren(conta, el("p", { class: "aviso" }, "Palavra nova: volta amanhã."), cartao(v), seguir);
     }
     const buracos = v.ex?.gap?.length ? lacuna(v.ex.text, v.ex.gap) : null;
-    const pt = traducoes(v).join(", ");
+    // Empréstimos (air fryer) também constam como PT: mostrá-los na dica entregaria a resposta.
+    const aceitas = [v.w, buracos?.resposta].filter(Boolean);
+    const pt = traducoes(v).filter((t) => !acertou(t, aceitas)).join(", ");
     const dicas = buracos ? [el("p", { class: "pergunta-frase", lang: "en" }, buracos.frase),
       v.ex.pt && el("p", {}, v.ex.pt), el("p", { class: "pt" }, pt || v.dp || v.d)]
       : [el("p", { class: "aviso" }, pt ? "Como se diz em inglês?" : "Que palavra é esta?"), el("p", { class: "pergunta-frase" }, pt || v.dp || v.d)];
     const campo = el("input", { "aria-label": "sua resposta", lang: "en", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
     const form = el("form", { onsubmit: (e) => {
       e.preventDefault();
-      const certo = acertou(campo.value, [v.w, buracos?.resposta].filter(Boolean));
+      const certo = acertou(campo.value, aceitas);
       const volta = registrar(v.id, certo);
       form.replaceWith(el("p", { class: certo ? "certo" : "errado" },
         certo ? "✓ Certo! " : `✗ Era “${buracos?.resposta || v.w}”. `, volta), cartao(v), seguir);
