@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from lexicity import export, generate, grammar, ingest, judge, queries, scenes
+from lexicity import export, generate, grammar, ingest, judge, queries, reports, scenes
 
 REPORT = Path(__file__).resolve().parent.parent / "eval" / "fase1_cobertura.md"
 
@@ -47,6 +47,15 @@ def main() -> None:
     p_mark.add_argument("--again", action="store_true", help="segunda rodada, com a regra mais tolerante a sense_ok")
     gen.add_parser("regen", help="monta o arquivo do Kaggle que reescreve as suspeitas")
     gen.add_parser("report", help="grava as taxas de validação e o sorteio da auditoria manual")
+    p_def = sub.add_parser("definitions", help="definições em português por LLM, em duas etapas (Kaggle)")
+    dfn = p_def.add_subparsers(dest="step", required=True)
+    p_dexp = dfn.add_parser("export", help="monta os arquivos que rodam no Kaggle (só synsets sem português)")
+    p_dexp.add_argument("--limit", type=int, help="só os N primeiros synsets, para ensaio")
+    p_dexp.add_argument("--parts", type=int, default=1, help="divide em N arquivos, um por notebook")
+    p_dload = dfn.add_parser("load", help="grava no grafo os .jsonl gerados")
+    p_dload.add_argument("files", type=Path, nargs="+")
+    p_rep = sub.add_parser("reports", help=f"baixa os reportes do app para data/{reports.FILE.name} (acrescenta)")
+    p_rep.add_argument("--mark", action="store_true", help="não baixa: esconde as frases que restaram no arquivo")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)
     sc.add_parser("words", help="monta o arquivo do Kaggle que propõe as palavras")
@@ -72,6 +81,10 @@ def main() -> None:
         found = grammar.article(args.text)
         print(" ou ".join(f"{a} {args.text}" for a in found) or f"pronúncia de '{args.text}' desconhecida")
         return
+    if args.cmd == "reports" and not args.mark:
+        load_dotenv()
+        print(f"{reports.fetch()} reportes em {reports.FILE}")
+        return
     with driver() as d:
         if args.cmd == "ingest":
             ingest.ingest(d)
@@ -79,6 +92,16 @@ def main() -> None:
             print(export.export(d))
         elif args.cmd == "grammar":
             print(f"{grammar.load(d)} notas de gramática no grafo")
+        elif args.cmd == "reports":
+            reports.mark(d)
+        elif args.cmd == "definitions" and args.step == "load":
+            generate.load_definitions(d, args.files)
+        elif args.cmd == "definitions":
+            items = generate.definition_items(d)[: args.limit]
+            for n in range(args.parts):
+                out = generate.BUILD.with_name(f"kaggle_defs_{n + 1}.py")
+                generate.build_script(items[n :: args.parts], generate.GEMMA, out, generate.DEFINITION)
+                print(f"{len(items[n :: args.parts])} synsets; importe no Kaggle: {out}")
         elif args.cmd == "generate" and args.step == "export":
             senses = generate.targets(d, *[generate.Q_MISSING] * args.missing)[: args.limit]
             generate.build_script(generate.example_items(senses), generate.GEMMA, generate.BUILD)

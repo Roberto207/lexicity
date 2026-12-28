@@ -74,21 +74,35 @@ def pt_outside(word_pt: str, pt: str) -> bool:
                    for w in words for t in _pt_words(pt))
 
 
-def _contains(driver, text: str, tokens: list[str], lemma: str, pos: str = "") -> bool:
-    """A frase usa o lema, com uma palavra dele podendo estar flexionada (fridges, living rooms, puts up with)?
-    Aceita outro possessivo (off the top of my head) e, em verbo, o objeto no meio (put his mistake down to)."""
+def positions(driver, text: str, lemma: str, pos: str = "", lemmas_of=None) -> list[list[int]]:
+    """Pares [início, fim] de onde o lema aparece na frase, com uma palavra dele podendo estar flexionada (living rooms).
+    Existe para o validador aceitar a frase e o app abrir a lacuna no lugar certo; vazio se não achar."""
     # Lema com hífen, ponto ou número (well-known, A.M., F1 score) não sobrevive à separação em tokens: procura no texto.
     if re.search(r"[-.\d]", lemma):
-        return bool(re.search(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE))
+        found = re.finditer(rf"(?<![A-Za-z]){re.escape(lemma)}(?:e?s)?(?![A-Za-z])", text, re.IGNORECASE)
+        return [list(m.span()) for m in found]
+    lemmas_of = lemmas_of or (lambda word: lemmas(driver, word))
     parts = lemma.lower().split()
-    words = [t.lower() for t in tokens]
+    tokens = list(TOKEN.finditer(text))
+    words = [t.group().lower() for t in tokens]
+    # Aceita outro possessivo (off the top of my head) e, em verbo, o objeto no meio (put his mistake down to).
     for gap in range(MAX_GAP + 1 if pos == "v" and len(parts) > 1 else 1):
+        spans = []
         for i in range(len(words) - len(parts) - gap + 1):
-            window = [words[i], *words[i + 1 + gap : i + gap + len(parts)]]
-            changed = [(t, p) for t, p in zip(window, parts) if t != p and not {t, p} <= POSSESSIVES]
-            if not changed or (len(changed) == 1 and changed[0][1] in lemmas(driver, changed[0][0])):
-                return True
-    return False
+            used = [i, *range(i + 1 + gap, i + gap + len(parts))]
+            changed = [(words[j], p) for j, p in zip(used, parts) if words[j] != p and not {words[j], p} <= POSSESSIVES]
+            if not changed or (len(changed) == 1 and changed[0][1] in lemmas_of(changed[0][0])):
+                # Objeto no meio parte o lema em dois trechos, para a lacuna não esconder o objeto.
+                split = [used[:1], used[1:]] if gap else [used]
+                spans += [[tokens[g[0]].start(), tokens[g[-1]].end()] for g in split]
+        if spans:
+            return spans
+    return []
+
+
+def _contains(driver, text: str, lemma: str, pos: str = "") -> bool:
+    """A frase usa o lema? Existe para o validador reprovar a frase que não tem a palavra."""
+    return bool(positions(driver, text, lemma, pos))
 
 
 def example(driver, sense_id: str, text: str) -> dict:
@@ -98,7 +112,7 @@ def example(driver, sense_id: str, text: str) -> dict:
     tokens = TOKEN.findall(text)
     if len(tokens) > MAX_WORDS:
         status, reason = "reprovado", "longa"
-    elif not _contains(driver, text, tokens, sense["lemma"], sense["pos"]):
+    elif not _contains(driver, text, sense["lemma"], sense["pos"]):
         status, reason = "reprovado", "sem_o_lema"
     else:
         status, reason = "aprovado", None

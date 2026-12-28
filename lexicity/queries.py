@@ -11,6 +11,12 @@ MAX_DEPTH = 5
 # inexistentes (running → runn) somem na consulta ao grafo; os irregulares vêm de Word.forms.
 _REGULAR = Morphy()
 
+# O que entra no dicionário do app: todo sentido que já teve frase ou está numa cena.
+Q_SHOWN = """
+MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
+WHERE (EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
+   OR EXISTS { (s)<-[:OF_SENSE]-(i:SceneItem) WHERE i.status IN ['aprovado', 'sem_nivel'] })
+"""
 Q_LEMMAS = """
 UNWIND $candidates AS c
 MATCH (w:Word) WHERE w.id STARTS WITH 'en|' + c + '|'

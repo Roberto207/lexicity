@@ -8,6 +8,7 @@ Each phase produces something usable on its own, with at least one measured resu
 | 2 | Generated sentences and place vocabulary, validated against the graph ([spec](../specs/DEFINE.md)) | Delivered 2026-12-23 |
 | 2b | Grammar notes, `a`/`an` by sound, words WordNet lacks ([spec](../specs/FASE_2B.md)) | Delivered 2026-12-23 |
 | 2c | Two LLM judges look for sentences that use the wrong sense ([spec](../specs/CORRECAO_FRASES.md)) | Delivered 2026-12-26 |
+| 5b | Study tab: spaced repetition, gap exercises, sync and definitions in Portuguese ([spec](../specs/ESTUDO.md)) | Delivered (2026-12-27) |
 | 3 | One trained model | Not started |
 | 4 | Tutor agent | Not started |
 | 5 | City interface ([spec](../specs/MAPA_V2.md)) | City and 3 illustrated places published; 18 places still open as a word list |
@@ -20,7 +21,7 @@ Preferred option: a small character-level transformer for verb inflection, train
 
 ## Phase 4: tutor agent
 
-A goal-directed loop with tools (graph query, spaced repetition, exercise generator, answer grader) that keeps a learner model and decides what to teach next. Open question: it needs a model answering live, with no paid API and no local GPU. Spaced repetition and gap exercises built from stored sentences do not depend on that answer.
+A goal-directed loop with tools (graph query, spaced repetition, exercise generator, answer grader) that keeps a learner model and decides what to teach next. Open question: it needs a model answering live, with no paid API and no local GPU. Spaced repetition and gap exercises, which do not depend on that answer, are in the Study tab.
 
 ## Decisions
 

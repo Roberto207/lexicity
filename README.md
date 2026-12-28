@@ -24,6 +24,10 @@ A language model can write thousands of example sentences, but nobody knows whic
 | Places with illustrated scenes | 3 (forest, kitchen, office): 9 scenes, 94 clickable objects |
 | Grammar notes | 29, each with its sources |
 
+## Study tab
+
+Spaced repetition (Leitner boxes) over the places and CEFR levels you pick: new words show their card, reviews ask for the missing word in the sentence. Progress stays on the device; a random code syncs it across devices through one Vercel function and Upstash Redis, with no login. Sentence reports reach the same store and are reviewed by hand (`lexicity reports`). Details in [specs/ESTUDO.md](specs/ESTUDO.md) (in Portuguese).
+
 ## Architecture
 
 ```mermaid
@@ -39,7 +43,7 @@ flowchart LR
 ```
 
 - **Meaning is attached to senses, not words.** `break` is A2 as "separate into pieces" and C2 as "make known a secret", so level, translation and sentence belong to the sense.
-- **Generation runs in batch, before use.** The app never calls a model, so it costs nothing to serve and has no backend.
+- **Generation runs in batch, before use.** The app never calls a model, so it costs nothing to serve. The only server code is the optional sync and report function.
 - **The web app is plain HTML, CSS and JavaScript**, with no framework or build step. The map and scenes are SVG.
 
 ## Measured results

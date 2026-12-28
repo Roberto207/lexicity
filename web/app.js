@@ -52,6 +52,8 @@ function botaoSei(id, aoMudar) {
   const pintar = (b) => { b.textContent = sabe(id) ? "✓ já sei" : "já sei?"; b.setAttribute("aria-pressed", sabe(id)); };
   const botao = el("button", { class: "sei", onclick: () => {
     gravar("lex.sei", sabe(id) ? ler("lex.sei").filter((x) => x !== id) : [...ler("lex.sei"), id]);
+    gravar("lex.seiT", { ...lerObjeto("lex.seiT"), [id]: Date.now() }); // a hora faz o desmarcar também sincronizar
+    agendarSync();
     pintar(botao);
     aoMudar?.();
   } });
@@ -60,10 +62,11 @@ function botaoSei(id, aoMudar) {
 }
 
 function reportar(verbete) {
-  const motivo = el("input", { placeholder: "O que está errado? (opcional)", "aria-label": "motivo" });
+  const motivo = el("input", { placeholder: "O que está errado? (opcional)", maxlength: 300, "aria-label": "motivo" });
   const enviar = el("button", { onclick: () => {
     const outros = ler("lex.reportes").filter((r) => r.sense_id !== verbete.id);
-    gravar("lex.reportes", [...outros, { sense_id: verbete.id, text: verbete.ex.text, motivo: motivo.value.trim() }]);
+    gravar("lex.reportes", [...outros, { sense_id: verbete.id, text: verbete.ex.text, motivo: motivo.value.trim(), pendente: true }]);
+    enviarReportes();
     caixa.replaceChildren(el("summary", {}, "Frase reportada ✓"));
   } }, "Guardar");
   const caixa = el("details", { class: "reportar" }, el("summary", {}, "Reportar frase"), motivo, enviar);
@@ -78,12 +81,13 @@ function cartao(v, lema = v.w, outros = []) {
       el("span", { class: "etiqueta" }, CLASSES[v.p] || v.p), nivel(v) && el("span", { class: "etiqueta nivel" }, nivel(v))),
     el("p", { class: "pt" }, pt.length ? pt.join(", ") : "sem tradução"),
     el("p", { class: "definicao", lang: "en" }, v.d),
+    v.dp && el("p", { class: "definicao" }, v.dp),
     v.ex && el("div", { class: "frase" },
       el("p", { lang: "en" }, v.ex.text, " ", botaoVoz(v.ex.text, "ouvir a frase")), el("p", { class: "pt" }, v.ex.pt)),
     el("div", { class: "acoes" }, botaoSei(v.id), v.ex && reportar(v)),
     outros.length > 0 && el("details", { class: "outros" }, el("summary", {}, `Outros sentidos (${outros.length}) ▾`),
       outros.map(([o, novas]) => el("div", { class: "frase" }, el("p", { class: "pt" }, novas.join(", ")),
-        el("p", { class: "definicao", lang: "en" }, o.d), o.ex && el("p", { lang: "en" }, o.ex.text)))));
+        el("p", { class: "definicao", lang: "en" }, o.d), o.dp && el("p", { class: "definicao" }, o.dp), o.ex && el("p", { lang: "en" }, o.ex.text)))));
 }
 
 // ---------- mapa ----------
@@ -226,7 +230,10 @@ function telaMais() {
     reportes.length > 0 && el("a", { class: "botao", download: "reportes.jsonl",
       href: URL.createObjectURL(new Blob([jsonl], { type: "application/jsonl" })) }, "Baixar reportes"),
     el("h2", {}, "Créditos e licenças"),
-    el("p", {}, "As frases foram escritas por um modelo de linguagem aberto e podem ter erros."),
+    el("p", {}, "As frases foram escritas por um modelo de linguagem aberto e podem ter erros. ",
+      "A definição em português é tradução de máquina."),
+    el("p", {}, "Sem código de sincronização, o progresso fica só neste aparelho. Com código, vão para o servidor os ids das palavras e as datas. ",
+      "Os reportes (frase, palavra e motivo) também são enviados. O endereço IP é usado por cerca de um minuto para limitar abuso."),
     el("ul", {},
       el("li", {}, "WordNet 3.0, via OMW English Wordnet (omw-en:1.4). Copyright 2006 by Princeton University. ",
         el("a", { href: "https://wordnet.princeton.edu/license-and-commercial-use" }, "Licença"), ". “WordNet” é marca da Princeton University; nenhum endosso é implícito."),
@@ -245,12 +252,12 @@ function telaMais() {
 // ---------- rotas e partida ----------
 function desenharRota() {
   const [rota = "", arg, parte] = location.hash.replace(/^#\/?/, "").split("/");
-  const telas = { lugar: () => telaLugar(arg, parte), revisar: () => telaRevisar(arg), busca: telaBusca,
+  const telas = { lugar: () => telaLugar(arg, parte), revisar: () => telaRevisar(arg), busca: telaBusca, estudo: telaEstudo,
     gramatica: () => telaGramatica(Number(arg)), mais: telaMais };
   const conteudo = (telas[rota] || mapa)();
   tela.replaceChildren(conteudo);
   document.body.classList.toggle("na-cidade", conteudo.className === "cidade");
-  const aba = ["busca", "gramatica", "mais"].includes(rota) ? rota : "mapa";
+  const aba = ["estudo", "busca", "gramatica", "mais"].includes(rota) ? rota : "mapa";
   for (const a of document.querySelectorAll("nav a")) a.toggleAttribute("aria-current", a.dataset.aba === aba);
   window.scrollTo(0, 0);
 }
@@ -271,6 +278,10 @@ async function partir() {
   indice = new Map(verbetes.map((v) => [v.id, v]));
   window.addEventListener("hashchange", desenharRota);
   desenharRota();
+  enviarReportes();
+  window.addEventListener("online", () => { enviarReportes(); agendarSync(); });
+  // Redesenha o Estudo com o que veio do servidor, sem interromper uma sessão em andamento.
+  sincronizar().then(() => { if (location.hash.startsWith("#/estudo") && !document.querySelector(".sessao")) desenharRota(); });
 }
 
 if (window.speechSynthesis) {

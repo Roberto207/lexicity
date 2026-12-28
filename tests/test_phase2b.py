@@ -36,7 +36,7 @@ def test_v6_v7_notes_cover_the_topics_and_are_well_formed():
 
 
 def test_phrasal_verb_may_inflect_in_any_word(driver):
-    contains = lambda text, lemma, pos="v": validate._contains(driver, text, validate.TOKEN.findall(text), lemma, pos)
+    contains = lambda text, lemma, pos="v": validate._contains(driver, text, lemma, pos)
     assert contains("She puts up with the noise.", "put up with")
     assert contains("We ran out of milk.", "run out of")
     assert not contains("She puts the box up.", "put up with")

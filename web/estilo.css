@@ -88,3 +88,9 @@ input { width: 100%; }
 .errado { color: var(--erro); }
 .fontes { font-size: 13px; }
 .paginas { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 20px; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.opcoes label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.opcoes input { width: auto; min-height: 0; }
+.estudo summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.estudo .conta + .botao { display: flex; justify-content: center; }
+.pergunta-frase { font-size: 20px; }
