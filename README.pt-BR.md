@@ -24,6 +24,10 @@ Um modelo de linguagem escreve milhares de frases de exemplo, mas ninguém sabe 
 | Lugares com cenários ilustrados | 3 (floresta, cozinha, escritório): 9 cenários, 94 objetos clicáveis |
 | Notas de gramática | 29, cada uma com suas fontes |
 
+## Aba Estudo
+
+Revisão espaçada (caixas de Leitner) sobre os lugares e níveis CEFR que você escolher: palavra nova mostra o cartão, revisão pede a palavra que falta na frase. O progresso fica no aparelho; um código aleatório o sincroniza entre aparelhos por uma função da Vercel e um Redis da Upstash, sem login. Os reportes de frase vão para o mesmo banco e são revisados à mão (`lexicity reports`). Detalhes em [specs/ESTUDO.md](specs/ESTUDO.md).
+
 ## Arquitetura
 
 ```mermaid
@@ -39,7 +43,7 @@ flowchart LR
 ```
 
 - **O significado fica no sentido, não na palavra.** `break` é A2 como "separar em pedaços" e C2 como "revelar um segredo"; por isso nível, tradução e frase pertencem ao sentido.
-- **A geração roda em lote, antes do uso.** O app nunca chama um modelo, então não tem custo por acesso nem backend.
+- **A geração roda em lote, antes do uso.** O app nunca chama um modelo, então não tem custo por acesso. O único código de servidor é a função opcional de sincronização e reportes.
 - **O app web é HTML, CSS e JavaScript puros**, sem framework nem build. O mapa e os cenários são SVG.
 
 ## Resultados medidos

@@ -23,5 +23,7 @@ Graph against vector search uses WordNet's edges as the answer key, so the graph
 
 ## App
 
-- Progress and reports stay in the browser of each device. There is no account or sync.
+- There is no login. Whoever has the sync code can read and change that progress, and a lost code cannot be recovered.
+- Reports and sync share a free Redis quota; abuse can exhaust it, and the app then works only on the device.
+- The study schedule is a fixed Leitner table with right or wrong answers; it was not tuned or measured.
 - Pronunciation uses the voice installed on the device and is hidden when there is no English voice.
