@@ -47,3 +47,13 @@ def test_report_mark_keeps_only_valid_lines_still_in_the_graph(tmp_path, monkeyp
     (call,) = driver.calls.values()
     assert [r["sense_id"] for r in call["rows"]] == ["s1", "s2"] and call["motivo"] == "reporte"
     assert generate.read_jsonl(generate.SUSPECTS) == [good | {"rodada": 0, "avisos": ["reporte"]}]
+
+
+def test_baixar_reportes_acrescenta_e_tira_so_o_baixado(tmp_path, monkeypatch):
+    calls = []
+    item = '{"sense_id": "s", "text": "t"}'
+    monkeypatch.setattr(reports, "_upstash", lambda c: calls.append(c) or ([item, "lixo"] if c.startswith("lrange") else "OK"))
+    path = tmp_path / "reportes.jsonl"
+    reports.fetch(path), reports.fetch(path)
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 2
+    assert calls[1] == f"ltrim/{reports.KEY}/0/-3"

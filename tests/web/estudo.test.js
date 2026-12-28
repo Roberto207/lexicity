@@ -36,3 +36,10 @@ test("lacuna com verbo separado e resposta sem cobrar caixa", () => {
   assert.ok(acertou("  turn  OFF ", [resposta]));
   assert.ok(!acertou("turn", [resposta]));
 });
+
+test("a dica esconde a resposta, com hífen, espaço ou maiúscula", () => {
+  const { mascarar } = require("../../web/estudo.js");
+  assert.equal(mascarar("O Show foi crucial.", ["show", "crucial"]), "O _____ foi _____.");
+  assert.equal(mascarar("Faça o check in; F1-score.", ["check-in", "F1 score"]), "Faça o _____; _____.");
+  assert.equal(mascarar("mostrar e showroom", ["show"]), "mostrar e showroom");
+});

@@ -3,7 +3,8 @@
 import { createHash } from "node:crypto";
 
 const ANO = 60 * 60 * 24 * 365;
-const MAX_PROGRESSO = 1_000_000, MAX_REPORTE = 2048; // bytes
+const MAX_PROGRESSO = 300_000, MAX_REPORTE = 2048; // bytes; o progresso cabe uns 4 mil palavras
+const MAX_REPORTES = 1000, NOVOS_POR_DIA = 5; // lista de reportes; códigos novos por IP
 const POR_MINUTO = { progresso: 30, reporte: 10 };
 
 const sha = (s) => createHash("sha256").update(s).digest("hex");
@@ -11,6 +12,7 @@ const resposta = (status, corpo) => Response.json(corpo, { status, headers: { "c
 const texto = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
 const inteiro = (v) => Number.isInteger(v) && v >= 0;
 const objeto = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const idValido = (id) => /^[\p{L}\p{N}._-]{1,80}$/u.test(id);
 
 /** Manda comandos à Upstash e devolve os resultados; lança se o Redis falhar ou a cota acabar, para virar 503. */
 async function redis(...comandos) {
@@ -25,9 +27,9 @@ async function redis(...comandos) {
 /** Confere o formato do progresso, para a chave não virar depósito de dados arbitrários. */
 function progressoValido(p) {
   return objeto(p) && objeto(p.e) && objeto(p.s) && Object.keys(p).length === 2
-    && Object.entries(p.e).every(([id, r]) => id.length <= 200 && objeto(r) && Object.keys(r).length === 4
+    && Object.entries(p.e).every(([id, r]) => idValido(id) && objeto(r) && Object.keys(r).length === 4
       && inteiro(r.c) && r.c <= 5 && inteiro(r.d) && inteiro(r.n) && inteiro(r.t))
-    && Object.entries(p.s).every(([id, r]) => id.length <= 200 && Array.isArray(r) && r.length === 2
+    && Object.entries(p.s).every(([id, r]) => idValido(id) && Array.isArray(r) && r.length === 2
       && (r[0] === 0 || r[0] === 1) && inteiro(r[1]));
 }
 
@@ -59,12 +61,22 @@ async function atender(request) {
 
   if (tipo === "progresso") {
     if (!progressoValido(dado)) return resposta(400, { erro: "formato" });
+    // Código novo cria uma chave que dura um ano: sem este teto, um visitante só encheria o banco.
+    const [existe] = await redis(["EXISTS", chave]);
+    if (!existe) {
+      const novos = `lex:novo:${sha(ip)}`;
+      const [criados] = await redis(["INCR", novos], ["EXPIRE", novos, 86400, "NX"]);
+      if (criados > NOVOS_POR_DIA) return resposta(429, { erro: "muitos códigos novos" });
+    }
     await redis(["SET", chave, JSON.stringify(dado), "EX", ANO]);
   } else {
     const { sense_id, text, motivo = "" } = dado || {};
     if (!texto(sense_id, 1, 200) || !texto(text, 1, 1000) || !texto(motivo, 0, 500)) return resposta(400, { erro: "formato" });
     const item = JSON.stringify({ sense_id, text, motivo, at: new Date().toISOString() });
-    await redis(["LPUSH", "lex:reportes", item], ["LTRIM", "lex:reportes", 0, 999]);
+    // Cheia, a lista recusa o novo em vez de apagar os antigos; o app guarda o reporte e tenta depois.
+    const [quantos] = await redis(["LLEN", "lex:reportes"]);
+    if (quantos >= MAX_REPORTES) return resposta(503, { erro: "lista cheia" });
+    await redis(["LPUSH", "lex:reportes", item]);
   }
   return resposta(200, { ok: true });
 }

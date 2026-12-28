@@ -41,9 +41,17 @@ function lacuna(texto, gap) {
   return { frase: frase + texto.slice(fim), resposta: gap.map(([a, b]) => texto.slice(a, b)).join(" ") };
 }
 
+/** Esconde as respostas dentro de uma dica (tradução, frase em PT, definição), para ela não entregar a palavra. */
+function mascarar(texto, aceitas) {
+  return aceitas.reduce((saida, a) => {
+    const partes = a.split(/[\s-]+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return saida.replace(new RegExp(`(?<![\\p{L}\\p{N}])${partes.join("[\\s-]*")}(?![\\p{L}\\p{N}])`, "giu"), "_____");
+  }, texto);
+}
+
 /** Compara o digitado com as respostas aceitas, sem cobrar maiúscula, acento, apóstrofo tipográfico ou espaço a mais. */
 function acertou(digitado, aceitas) {
-  const limpo = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ").trim();
+  const limpo = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("’", "'").replace(/[\s-]+/g, " ").trim();
   return aceitas.some((a) => limpo(a) === limpo(digitado));
 }
 
@@ -157,10 +165,11 @@ function sessao(palco, fila) {
     const buracos = v.ex?.gap?.length ? lacuna(v.ex.text, v.ex.gap) : null;
     // Empréstimos (air fryer) também constam como PT: mostrá-los na dica entregaria a resposta.
     const aceitas = [v.w, buracos?.resposta].filter(Boolean);
-    const pt = traducoes(v).filter((t) => !acertou(t, aceitas)).join(", ");
+    const pt = traducoes(v).filter((t) => mascarar(t, aceitas) === t).join(", ");
+    const definicao = mascarar(v.dp || v.d, aceitas);
     const dicas = buracos ? [el("p", { class: "pergunta-frase", lang: "en" }, buracos.frase),
-      v.ex.pt && el("p", {}, v.ex.pt), el("p", { class: "pt" }, pt || v.dp || v.d)]
-      : [el("p", { class: "aviso" }, pt ? "Como se diz em inglês?" : "Que palavra é esta?"), el("p", { class: "pergunta-frase" }, pt || v.dp || v.d)];
+      v.ex.pt && el("p", {}, mascarar(v.ex.pt, aceitas)), el("p", { class: "pt" }, pt || definicao)]
+      : [el("p", { class: "aviso" }, pt ? "Como se diz em inglês?" : "Que palavra é esta?"), el("p", { class: "pergunta-frase" }, pt || definicao)];
     const campo = el("input", { "aria-label": "sua resposta", lang: "en", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
     const form = el("form", { onsubmit: (e) => {
       e.preventDefault();
@@ -206,4 +215,4 @@ function telaEstudo() {
   return el("section", { class: "estudo" }, el("h2", {}, "Estudo"), escolhas, palco);
 }
 
-if (typeof module !== "undefined") module.exports = { diaDe, agendar, montarFila, juntar, lacuna, acertou };
+if (typeof module !== "undefined") module.exports = { diaDe, agendar, montarFila, juntar, lacuna, acertou, mascarar };

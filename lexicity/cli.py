@@ -54,7 +54,7 @@ def main() -> None:
     p_dexp.add_argument("--parts", type=int, default=1, help="divide em N arquivos, um por notebook")
     p_dload = dfn.add_parser("load", help="grava no grafo os .jsonl gerados")
     p_dload.add_argument("files", type=Path, nargs="+")
-    p_rep = sub.add_parser("reports", help=f"baixa os reportes do app para data/{reports.FILE.name} (sobrescreve)")
+    p_rep = sub.add_parser("reports", help=f"baixa os reportes do app para data/{reports.FILE.name} (acrescenta)")
     p_rep.add_argument("--mark", action="store_true", help="não baixa: esconde as frases que restaram no arquivo")
     p_sc = sub.add_parser("scenes", help="vocabulário das cenas por LLM: words -> senses -> load")
     sc = p_sc.add_subparsers(dest="step", required=True)

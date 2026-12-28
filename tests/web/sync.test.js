@@ -13,7 +13,8 @@ global.fetch = async (url, { body }) => {
     if (cmd === "INCR") banco.set(chave, (banco.get(chave) || 0) + 1);
     if (cmd === "SET") banco.set(chave, a);
     if (cmd === "LPUSH") banco.set(chave, [a, ...(banco.get(chave) || [])]);
-    if (cmd === "LTRIM") banco.set(chave, banco.get(chave).slice(a, resto[0] + 1));
+    if (cmd === "EXISTS") return { result: banco.has(chave) ? 1 : 0 };
+    if (cmd === "LLEN") return { result: (banco.get(chave) || []).length };
     return { result: banco.get(chave) ?? null };
   }));
 };
@@ -37,7 +38,7 @@ test("guarda e devolve o progresso sob o hash do código", async () => {
 test("recusa código, formato e tamanho inválidos", async () => {
   assert.equal((await pedir("GET", { codigo: "abc" }))[0], 400);
   assert.equal((await pedir("PUT", { corpo: '{"e":{"a":"lixo"},"s":{}}' }))[0], 400);
-  assert.equal((await pedir("PUT", { corpo: "x".repeat(1_000_001) }))[0], 413);
+  assert.equal((await pedir("PUT", { corpo: "x".repeat(300_001) }))[0], 413);
   assert.equal((await pedir("POST", { corpo: "x".repeat(2049) }))[0], 413);
 });
 
@@ -47,6 +48,15 @@ test("reporte guarda só os campos esperados e há limite por IP", async () => {
   assert.deepEqual(Object.keys(JSON.parse(banco.get("lex:reportes")[0])), ["sense_id", "text", "motivo", "at"]);
   for (let i = 0; i < 9; i += 1) await pedir("POST", { corpo, ip: "2.2.2.2" });
   assert.equal((await pedir("POST", { corpo, ip: "2.2.2.2" }))[0], 429);
+});
+
+test("um IP não cria códigos sem fim nem apaga reportes antigos", async () => {
+  const status = [];
+  for (let i = 0; i < 7; i += 1) status.push((await pedir("PUT", { codigo: `${i}`.repeat(32), corpo: JSON.stringify(PROGRESSO), ip: "4.4.4.4" }))[0]);
+  assert.deepEqual(status, [200, 200, 200, 200, 200, 429, 429]);
+  banco.set("lex:reportes", Array(1000).fill("antigo"));
+  assert.equal((await pedir("POST", { corpo: JSON.stringify({ sense_id: "s", text: "f" }), ip: "5.5.5.5" }))[0], 503);
+  assert.equal(banco.get("lex:reportes")[999], "antigo");
 });
 
 test("Redis fora do ar vira 503", async () => {
