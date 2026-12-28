@@ -1,19 +1,17 @@
 """Exporta o grafo para os JSON que o app web lê (specs/MAPA.md).
 Existe porque o app publicado não tem servidor nem Neo4j: o celular só lê arquivos."""
 import json
+from functools import cache
 from pathlib import Path
 
-from lexicity import grammar, queries, scenes
+from lexicity import grammar, queries, scenes, validate
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 OUT = WEB / "data"  # fora do git (dados de terceiros, ver NOTICE)
 
-# Todo sentido que já teve frase ou está numa cena; só a frase aprovada mais recente sai junto.
-Q_DICTIONARY = """
-MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
-WHERE EXISTS { (s)<-[:ILLUSTRATES]-(:Example) }
-   OR EXISTS { (s)<-[:OF_SENSE]-(i:SceneItem) WHERE i.status IN ['aprovado', 'sem_nivel'] }
-RETURN s.id AS id, w.lemma AS w, y.pos AS p, y.definition AS d, s.cefr AS c,
+# Só a frase aprovada mais recente de cada sentido sai junto.
+Q_DICTIONARY = queries.Q_SHOWN + """
+RETURN s.id AS id, w.lemma AS w, y.pos AS p, y.definition AS d, y.definition_pt AS dp, s.cefr AS c,
        EXISTS { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(e:Word {lang: 'en'}) WHERE e.lemma =~ '[A-Z].*' } AS proper,
        COLLECT { MATCH (y)<-[:IN_SYNSET]-(:Sense)<-[:HAS_SENSE]-(x:Word {lang: 'pt'}) RETURN DISTINCT x.lemma } AS pt,
        head(COLLECT { MATCH (s)<-[:ILLUSTRATES]-(x:Example {status: 'aprovado'})
@@ -25,9 +23,17 @@ ORDER BY toLower(w), id
 def dictionary(driver) -> list[dict]:
     """Um verbete por sentido, com o PT normalizado; é o que a busca, os lugares e a revisão mostram."""
     out = []
+    # As mesmas palavras se repetem em milhares de frases: sem guardar a resposta, o export leva minutos.
+    lemmas_of = cache(lambda word: queries.lemmas(driver, word))
     for record in driver.execute_query(Q_DICTIONARY, routing_="r").records:
         row = record.data()
         row["pt"] = queries.clean_pt(row["pt"], row.pop("proper"))
+        if not row["dp"]:
+            del row["dp"]
+        ex = row["ex"]
+        gap = ex and validate.positions(driver, ex["text"], row["w"], row["p"], lemmas_of)
+        if gap:  # em unidades UTF-16, que é como o JavaScript conta os caracteres
+            ex["gap"] = [[len(ex["text"][:i].encode("utf-16-le")) // 2 for i in pair] for pair in gap]
         out.append(row)
     return out
 

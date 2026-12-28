@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
 
-from lexicity import validate
+from lexicity import queries, validate
 
 PILOT = Path(__file__).resolve().parent.parent / "pilot"
 BUILD = PILOT.parent / "data" / "kaggle_generate.py"
@@ -43,6 +43,21 @@ EXAMPLE = Task("prompt.txt", 0.7, 300, {
     "properties": {k: {"type": "string"} for k in ("text", "pt", "word_pt")}})
 # Prompt próprio dá outra prompt_version, então a frase nova vira outro nó e a suspeita não é apagada.
 REGEN = EXAMPLE._replace(prompt="prompt_regen.txt")
+
+# Temperatura baixa: tradução de definição não pede variedade.
+DEFINITION = Task("prompt_def.txt", 0.2, 300, {
+    "type": "object", "additionalProperties": False, "required": ["d_pt"], "properties": {"d_pt": {"type": "string"}}})
+# Um pedido por synset ainda sem português; o lema e a classe desambiguam a definição.
+Q_DEFINITIONS = queries.Q_SHOWN + """AND y.definition_pt IS NULL
+RETURN y.id AS synset_id, min(w.lemma) AS lemma, y.pos AS pos, y.definition AS definition ORDER BY synset_id
+"""
+Q_ENGLISH = "MATCH (y:Synset) WHERE y.id IN $ids RETURN y.id AS id, y.definition AS definition"
+Q_SAVE_DEFINITIONS = """
+UNWIND $rows AS r
+MATCH (y:Synset {id: r.synset_id})
+SET y.definition_pt = r.d_pt
+RETURN count(y) AS n
+"""
 
 Q_TARGETS = """
 MATCH (w:Word {lang: 'en'})-[:HAS_SENSE]->(s:Sense)-[:IN_SYNSET]->(y:Synset)
@@ -96,6 +111,30 @@ def example_items(senses: list[dict]) -> list[dict]:
              f"definition: {s['definition']}\nCEFR level: {s['cefr']}"} for s in senses]
 
 
+def definition_items(driver) -> list[dict]:
+    """Um pedido de tradução por synset do dicionário que ainda não tem definição em português."""
+    rows = driver.execute_query(Q_DEFINITIONS, routing_="r").records
+    return [{"key": {"synset_id": r["synset_id"]},
+             "user": f"lemma: {r['lemma']}\npart of speech: {r['pos']}\ndefinition: {r['definition']}"} for r in rows]
+
+
+def load_definitions(driver, paths: list[Path]) -> int:
+    """Grava Synset.definition_pt a partir dos .jsonl do Kaggle, para o app mostrar o português.
+    Rejeita vazio, cópia do inglês e texto absurdamente longo; o rejeitado volta no próximo export."""
+    items = [i for p in paths for i in read_jsonl(p)]
+    found = driver.execute_query(Q_ENGLISH, ids=[i["synset_id"] for i in items], routing_="r").records
+    english = {r["id"]: r["definition"] for r in found}
+    rows = []
+    for i in items:
+        text, source = i.get("d_pt"), english.get(i["synset_id"])
+        text = text.strip() if isinstance(text, str) else ""
+        if source and text and text.rstrip(".").casefold() != source.rstrip(".").casefold() and len(text) <= 3 * len(source) + 60:
+            rows.append({"synset_id": i["synset_id"], "d_pt": text})
+    written = driver.execute_query(Q_SAVE_DEFINITIONS, rows=rows).records[0]["n"]
+    print(f"{written} definições gravadas, {len(items) - len(rows)} rejeitadas")
+    return written
+
+
 def build_script(items: list[dict], models: dict, path: Path, task: Task = EXAMPLE) -> None:
     """Monta o arquivo único que sobe para o Kaggle: prompt, itens e modelos à frente do código de GPU.
     Lote grande vai comprimido, porque o Kaggle recusa notebook com mais de 1 MB."""
@@ -115,7 +154,7 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
-def _row(driver, item: dict, defaults: dict, suspects: set) -> dict:
+def _row(driver, item: dict, defaults: dict, suspects: dict) -> dict:
     """Valida um item gerado e o transforma no nó Example; reprovado também é gravado, com o motivo."""
     props = {k: item.get(k, v) for k, v in defaults.items()} | {"corrigida_por": item.get("corrigida_por")}
     if all(isinstance(item.get(k), str) for k in ("text", "pt", "word_pt")):
@@ -124,7 +163,7 @@ def _row(driver, item: dict, defaults: dict, suspects: set) -> dict:
         props["pt_status"] = validate.pt_status(driver, item["sense_id"], item["word_pt"])
         props["pt_fora_da_frase"] = validate.pt_outside(item["word_pt"], item["pt"])
         if props["status"] == "aprovado" and (item["sense_id"], item["text"]) in suspects:
-            props |= {"status": "suspeito", "motivo": "juiz"}
+            props |= {"status": "suspeito", "motivo": suspects[item["sense_id"], item["text"]]}
     else:
         props |= {"status": "reprovado", "motivo": "json_invalido", "raw": str(item.get("raw", ""))}
     key = f"{item['sense_id']}|{props['model']}|{props['prompt_version']}"
@@ -139,7 +178,8 @@ def load(driver, path: Path) -> int:
                 "run_id": str(uuid.uuid4()), "at": datetime.now(timezone.utc).isoformat()}
     fixes = {f["sense_id"]: f | {"corrigida_por": "claude"} for f in read_jsonl(FIXES)}
     items = [i | fixes.get(i["sense_id"], {}) for i in read_jsonl(path)]
-    suspects = {(s["sense_id"], s["text"]) for s in read_jsonl(SUSPECTS)} if SUSPECTS.exists() else set()
+    suspects = {(s["sense_id"], s["text"]): "reporte" if "reporte" in s.get("avisos", []) else "juiz"
+                for s in read_jsonl(SUSPECTS)} if SUSPECTS.exists() else {}
     driver.execute_query(Q_CONSTRAINT)
     written = 0
     for i in range(0, len(items), CHUNK):

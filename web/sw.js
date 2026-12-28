@@ -1,7 +1,7 @@
 // Service worker: guarda o app e os dados para funcionar sem rede.
 // Rede primeiro, para frases corrigidas chegarem no deploy seguinte; o cache só vale quando ela falha.
-const CACHE = "lexicity-v3";
-const ARQUIVOS = ["./", "index.html", "app.js", "cidade.js", "cenarios.js", "cenarios.json", "estilo.css", "manifest.webmanifest", "icone.svg", "icone-192.png",
+const CACHE = "lexicity-v4";
+const ARQUIVOS = ["./", "index.html", "app.js", "estudo.js", "cidade.js", "cenarios.js", "cenarios.json", "estilo.css", "manifest.webmanifest", "icone.svg", "icone-192.png",
   "data/lugares.json", "data/dicionario.json", "data/gramatica.json"];
 
 /** Guarda o app e toda arte citada em cenarios.json, para os cenários abrirem sem rede. */
@@ -18,6 +18,7 @@ self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) =
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.location.origin)) return;
+  if (new URL(e.request.url).pathname.startsWith("/api/")) return; // progresso nunca vai para o cache
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

@@ -37,7 +37,7 @@ ORDER BY sense_id
 Q_MARK = """
 UNWIND $rows AS r
 MATCH (:Sense {id: r.sense_id})<-[:ILLUSTRATES]-(x:Example {text: r.text})
-SET x += CASE WHEN x.status = 'aprovado' THEN {status: 'suspeito', motivo: 'juiz'} ELSE {} END
+SET x += CASE WHEN x.status = 'aprovado' THEN {status: 'suspeito', motivo: $motivo} ELSE {} END
 RETURN DISTINCT r.sense_id AS sense_id, r.text AS text
 """
 # Os outros sentidos da palavra, para o gerador saber o que evitar.
@@ -127,7 +127,13 @@ def mark(driver, items_file: Path, answers: Path, again: bool = False) -> int:
     rows = [{"sense_id": r["sense_id"], "text": r["text"], "rodada": 1 + again,
              "avisos": sorted(set().union(*flags[r["n"]].values()))}
             for r in asked if hide(list(flags[r["n"]].values()), again) and (r["sense_id"], r["text"]) not in read_by_hand]
-    found = {(r["sense_id"], r["text"]) for r in driver.execute_query(Q_MARK, rows=rows).records}
+    return hide_rows(driver, rows, "juiz")
+
+
+def hide_rows(driver, rows: list[dict], motivo: str) -> int:
+    """Marca no grafo e acrescenta a SUSPECTS os pares (sense_id, text) que ainda são frase do grafo.
+    Existe porque juízes e reportes de visitantes escondem a frase do mesmo jeito."""
+    found = {(r["sense_id"], r["text"]) for r in driver.execute_query(Q_MARK, rows=rows, motivo=motivo).records}
     old = generate.read_jsonl(generate.SUSPECTS) if generate.SUSPECTS.exists() else []
     known = {(r["sense_id"], r["text"]) for r in old}
     new = [r for r in rows if (r["sense_id"], r["text"]) in found - known]
