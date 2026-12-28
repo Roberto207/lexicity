@@ -1,6 +1,6 @@
 # Aba Estudo, sincronização e definições em português
 
-**Estado:** em entrega (2026-12-27). Branch `estudo`, PR 6.
+**Estado:** entregue (2026-12-27). Branch `estudo`, PR 6.
 
 ## Problema
 O app servia como dicionário: a revisão era um embaralhamento sem agenda, o progresso ficava só no aparelho,
